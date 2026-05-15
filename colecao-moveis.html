@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Móveis e Acessórios – Elements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #1a1a1a; --white: #ffffff; --gray-bg: #f5f5f5; --gray-border: #e5e5e5;
+      --gray-text: #717171; --gold: #e6ae4c; --red: #e53935; --green: #2e7d32;
+      --radius-sm: 6px; --radius: 10px; --radius-lg: 16px;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,.08); --shadow: 0 2px 12px rgba(0,0,0,.10);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,.14); --trans: .2s ease; --max: 1280px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito Sans', 'Segoe UI', sans-serif; color: var(--black); background: #fff; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; }
+    .topbar { background: #111; color: rgba(255,255,255,.8); font-size: .78rem; font-weight: 600; text-align: center; padding: 9px 16px; letter-spacing: .02em; }
+    .topbar strong { color: var(--gold); }
+    .header { background: #f5f5f5; border-bottom: 1px solid var(--gray-border); position: sticky; top: 0; z-index: 300; }
+    .header-inner { max-width: 1500px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 40px; height: 64px; }
+    .main-nav { display: flex; align-items: center; }
+    .nav-item { position: relative; }
+    .nav-item > a, .nav-item > button { font-size: .95rem; font-weight: 600; color: #111; padding: 0 18px; height: 64px; display: flex; align-items: center; gap: 5px; background: none; border: none; cursor: pointer; white-space: nowrap; transition: color var(--trans); font-family: inherit; }
+    .nav-item > a:hover, .nav-item > button:hover { color: #000; }
+    .nav-chevron { font-size: .55rem; color: #888; transition: transform var(--trans); }
+    .nav-item.open .nav-chevron { transform: rotate(180deg); }
+    .dropdown { position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid var(--gray-border); border-radius: 0 0 var(--radius) var(--radius); box-shadow: 0 8px 24px rgba(0,0,0,.10); min-width: 200px; opacity: 0; pointer-events: none; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease; z-index: 400; }
+    .nav-item.open .dropdown { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .dropdown a { display: block; padding: 11px 20px; font-size: .84rem; color: #333; font-weight: 500; border-bottom: 1px solid #f2f2f2; transition: background var(--trans); }
+    .dropdown a:last-child { border-bottom: none; }
+    .dropdown a:hover { background: var(--gray-bg); color: #111; }
+    .logo-center { display: flex; align-items: center; justify-content: center; }
+    .logo-center a { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; font-weight: 900; color: #111; letter-spacing: .04em; text-transform: uppercase; }
+    .logo-center img { height: 34px; width: auto; }
+    .header-right { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+    .header-right .corp-link { font-size: .95rem; font-weight: 600; color: #111; padding: 0 14px; height: 64px; display: flex; align-items: center; transition: color var(--trans); white-space: nowrap; }
+    .icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #333; font-size: 1rem; background: none; border: none; cursor: pointer; transition: background var(--trans); text-decoration: none; }
+    .icon-btn:hover { background: var(--gray-bg); color: #111; }
+    .cart-count { position: relative; }
+    .cart-count sup { position: absolute; top: 5px; right: 5px; background: var(--purple); color: #fff; font-size: .5rem; font-weight: 800; width: 14px; height: 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .breadcrumb-bar { border-bottom: 1px solid var(--gray-border); background: #fff; }
+    .breadcrumb-inner { max-width: var(--max); margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 6px; }
+    .breadcrumb-inner a, .breadcrumb-inner span { font-size: .75rem; color: var(--gray-text); }
+    .breadcrumb-inner a:hover { color: #111; text-decoration: underline; }
+    .breadcrumb-inner .sep { font-size: .65rem; color: #ccc; }
+    .breadcrumb-inner .current { color: #111; font-weight: 700; }
+    .col-banner { background: #1a1a1a; overflow: hidden; }
+    .col-banner-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 36px 24px; gap: 32px; }
+    .col-banner-text { flex: 1; }
+    .col-banner-text h1 { font-size: 1.9rem; font-weight: 900; color: #fff; line-height: 1.15; }
+    .col-banner-text p { font-size: .9rem; color: rgba(255,255,255,.7); line-height: 1.65; margin-top: 10px; max-width: 560px; }
+    .col-banner-img { flex-shrink: 0; width: 320px; height: 180px; overflow: hidden; border-radius: var(--radius-lg); }
+    .col-banner-img img { width: 100%; height: 100%; object-fit: cover; }
+    .col-body { max-width: var(--max); margin: 0 auto; padding: 28px 24px 60px; display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start; }
+    .sidebar { position: sticky; top: 72px; }
+    .filter-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .filter-header h3 { font-size: .88rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; color: #111; }
+    .filter-clear { font-size: .75rem; font-weight: 700; color: var(--gray-text); border: none; background: none; cursor: pointer; }
+    .filter-clear:hover { color: #111; }
+    .filter-group { border-bottom: 1px solid var(--gray-border); padding: 14px 0; }
+    .filter-group:last-child { border-bottom: none; }
+    .filter-group-title { font-size: .8rem; font-weight: 800; color: #111; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; padding-bottom: 10px; }
+    .filter-group-title .fg-arrow { font-size: .6rem; color: #888; transition: transform var(--trans); }
+    .filter-group.collapsed .fg-arrow { transform: rotate(-90deg); }
+    .filter-options { display: flex; flex-direction: column; gap: 6px; overflow: hidden; transition: max-height .28s ease; max-height: 300px; }
+    .filter-group.collapsed .filter-options { max-height: 0; }
+    .filter-opt { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: .82rem; color: #333; padding: 2px 0; }
+    .filter-opt:hover { color: #111; }
+    .filter-opt input[type="checkbox"] { width: 15px; height: 15px; accent-color: #111; cursor: pointer; flex-shrink: 0; }
+    .filter-opt-count { margin-left: auto; font-size: .72rem; color: #bbb; }
+    .color-opts { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 2px; }
+    .color-swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: border-color var(--trans), transform var(--trans); }
+    .color-swatch:hover { transform: scale(1.15); }
+    .color-swatch.active { border-color: #111; }
+    .sort-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
+    .sort-count { font-size: .82rem; color: var(--gray-text); }
+    .sort-count strong { color: #111; }
+    .sort-right { display: flex; align-items: center; gap: 10px; }
+    .view-btns { display: flex; gap: 4px; }
+    .view-btn { width: 32px; height: 32px; border: 1px solid var(--gray-border); border-radius: var(--radius-sm); background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #888; font-size: .75rem; transition: all var(--trans); }
+    .view-btn.active { background: var(--purple); color: #fff; border-color: #111; }
+    .view-btn:hover:not(.active) { border-color: #999; color: #333; }
+    .sort-select { font-family: inherit; font-size: .82rem; font-weight: 600; color: #111; border: 1px solid var(--gray-border); border-radius: var(--radius-sm); background: #fff; padding: 6px 28px 6px 10px; appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 9px center; }
+    .sort-select:focus { outline: none; border-color: #999; }
+    .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .prod-grid.list-view { grid-template-columns: 1fr; }
+    .pcard { border-radius: var(--radius); border: 1px solid var(--gray-border); background: #fff; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow var(--trans), transform var(--trans); cursor: pointer; color: inherit; text-decoration: none; }
+    .pcard:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .pcard-img { position: relative; background: #fff; aspect-ratio: 1/1; overflow: hidden; }
+    .pcard-img img { width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform .35s ease; padding: 8px; }
+    .pcard:hover .pcard-img img { transform: scale(1.05); }
+    .pcard-wish { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.85); border: none; display: flex; align-items: center; justify-content: center; font-size: .85rem; color: #888; opacity: 0; transition: opacity var(--trans); cursor: pointer; }
+    .pcard:hover .pcard-wish { opacity: 1; }
+    .pcard-wish:hover { color: var(--red); }
+    .badge-pct { position: absolute; top: 8px; left: 8px; background: var(--red); color: #fff; font-size: .68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+    .badge-label { position: absolute; bottom: 8px; left: 8px; background: var(--purple); color: #fff; font-size: .62rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; letter-spacing: .04em; text-transform: uppercase; }
+    .badge-label.gold { background: var(--gold); }
+    .badge-unavail { position: absolute; inset: 0; background: rgba(255,255,255,.7); display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 800; color: #999; letter-spacing: .06em; text-transform: uppercase; }
+    .pcard-body { padding: 12px 14px 14px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .pcard-colors { display: flex; gap: 5px; margin-bottom: 2px; }
+    .pvar { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,.12); cursor: pointer; transition: transform var(--trans); }
+    .pvar:hover { transform: scale(1.2); }
+    .pvar.active { outline: 2px solid #111; outline-offset: 2px; }
+    .pcard-name { font-size: .87rem; font-weight: 800; color: #111; line-height: 1.3; }
+    .pcard-spec { font-size: .72rem; color: var(--gray-text); margin-top: 1px; }
+    .pcard-old { font-size: .75rem; color: var(--gray-text); text-decoration: line-through; margin-top: 6px; }
+    .pcard-new { font-size: 1.35rem; font-weight: 900; color: #6734ff; line-height: 1.1; }
+    .pcard-pix { font-size: .74rem; color: var(--green); font-weight: 700; }
+    .pcard-inst { font-size: .74rem; color: var(--gray-text); }
+    .pcard-stars { font-size: .72rem; color: #f5a623; margin-top: 3px; }
+    .pcard-stars span { color: var(--gray-text); font-size: .7rem; margin-left: 3px; }
+    .pcard-btn { display: block; text-align: center; background: var(--purple); color: #fff; padding: 10px; border-radius: var(--radius-sm); font-weight: 800; font-size: .82rem; margin-top: 10px; transition: background var(--trans); border: none; width: 100%; }
+    .pcard-btn:hover { background: #333; }
+    .pcard-btn.unavail { background: #ccc; cursor: not-allowed; }
+    .list-view .pcard { flex-direction: row; }
+    .list-view .pcard-img { aspect-ratio: unset; width: 200px; flex-shrink: 0; }
+    .pagination { display: flex; justify-content: center; gap: 6px; margin-top: 36px; }
+    .page-btn { width: 36px; height: 36px; border-radius: var(--radius-sm); border: 1px solid var(--gray-border); background: #fff; font-size: .82rem; font-weight: 700; color: #555; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all var(--trans); }
+    .page-btn:hover { border-color: #999; color: #111; }
+    .page-btn.active { background: var(--purple); color: #fff; border-color: #111; }
+    .trust-strip { background: #fff; padding: 36px 24px; border-top: 1px solid var(--gray-border); border-bottom: 1px solid var(--gray-border); }
+    .trust-strip-inner { margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 50px; max-width: 1500px; padding: 0 32px; }
+    .trust-item { display: flex; align-items: center; gap: 18px; color: #111; justify-content: center; }
+    .trust-item .ti-icon { flex-shrink: 0; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
+    .trust-item .ti-icon svg { width: 64px; height: 64px; }
+    .trust-item .ti-text { display: flex; flex-direction: column; gap: 4px; line-height: 1.2; }
+    .trust-item .ti-text strong { font-size: 1rem; font-weight: 800; color: #111; }
+    .trust-item .ti-text span { font-size: .85rem; color: #555; font-weight: 500; }
+    @media (max-width: 900px) { .trust-strip-inner { grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 0 16px; } }
+    @media (max-width: 520px) { .trust-strip-inner { grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 12px; } .trust-item .ti-icon, .trust-item .ti-icon svg { width: 32px; height: 32px; } }
+    footer { background: #111; color: rgba(255,255,255,.7); padding: 50px 32px 0; margin-top: 40px; }
+    .footer-inner { max-width: var(--max); margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1fr 1.1fr 1fr 1.2fr 1.1fr; gap: 36px; padding-bottom: 40px; }
+    .footer-brand p { font-size: .8rem; color: rgba(255,255,255,.6); line-height: 1.6; margin-top: 10px; max-width: 220px; }
+    .footer-brand .brand-logo { font-size: 1.3rem; font-weight: 900; color: #fff; }
+    .footer-col h4 { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 22px; letter-spacing: 0; text-transform: none; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a { font-size: .85rem; color: rgba(255,255,255,.7); transition: color .2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-contact-line { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: rgba(255,255,255,.75); margin-bottom: 10px; }
+    .footer-contact-line svg { width: 16px; height: 16px; opacity: .8; flex-shrink: 0; }
+    .footer-hour-title { font-size: 1rem; font-weight: 800; color: #fff; margin: 18px 0 8px; }
+    .solicitar-btn { display: inline-block; padding: 9px 18px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; font-size: .82rem; font-weight: 700; border-radius: 8px; cursor: pointer; transition: background .2s; text-decoration: none; margin-top: 6px; }
+    .solicitar-btn:hover { background: rgba(255,255,255,.1); }
+    .app-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .app-badge { display: inline-flex; align-items: center; gap: 8px; background: #000; border: 1px solid rgba(255,255,255,.2); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: .68rem; line-height: 1.1; transition: background .2s; }
+    .app-badge:hover { background: #222; }
+    .app-badge .ab-icon { font-size: 1.3rem; line-height: 1; }
+    .app-badge small { display: block; font-size: .62rem; opacity: .7; font-weight: 500; }
+    .app-badge strong { font-size: .8rem; font-weight: 700; }
+    .footer-pay-title, .footer-cert-title { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .footer-cert-title { margin-top: 18px; }
+    .pay-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .pay-badge { background: #fff; color: #111; border-radius: 4px; padding: 5px 9px; font-size: .65rem; font-weight: 800; letter-spacing: .02em; }
+    .cert-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cert-badge { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 6px; padding: 6px 10px; font-size: .65rem; font-weight: 700; color: rgba(255,255,255,.85); letter-spacing: .02em; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding: 22px 0; text-align: center; }
+    .footer-bottom p { font-size: .82rem; color: rgba(255,255,255,.55); }
+    .footer-tagline { padding: 14px 0 22px; text-align: center; font-size: .9rem; color: #fff; font-weight: 700; }
+    .fab-wrap { position: fixed; bottom: 24px; right: 22px; display: flex; flex-direction: column; gap: 10px; z-index: 500; }
+    .fab-wa { width: 50px; height: 50px; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 16px rgba(37,211,102,.4); transition: transform var(--trans); }
+    .fab-wa:hover { transform: scale(1.1); }
+    #btt { width: 38px; height: 38px; border-radius: 50%; background: var(--purple); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .9rem; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity var(--trans), transform var(--trans); }
+    #btt.show { opacity: 1; pointer-events: auto; }
+    #btt:hover { transform: scale(1.08); }
+    .mobile-filter-btn { display: none; align-items: center; gap: 7px; font-size: .82rem; font-weight: 700; color: #111; border: 1px solid var(--gray-border); background: #fff; padding: 8px 14px; border-radius: var(--radius-sm); cursor: pointer; margin-bottom: 16px; }
+    @media (max-width: 1100px) { .col-body { grid-template-columns: 220px 1fr; } .prod-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 860px) { .nav-item > a, .nav-item > button { padding: 0 9px; font-size: .78rem; } .header-right .corp-link { display: none; } .footer-top { grid-template-columns: 1fr 1fr; } .col-banner-img { display: none; } }
+    @media (max-width: 700px) { .main-nav { display: none; } .header-inner { grid-template-columns: auto 1fr auto; } .col-body { grid-template-columns: 1fr; } .sidebar { position: static; } .sidebar-filters { display: none; } .sidebar-filters.open { display: block; } .mobile-filter-btn { display: flex !important; } .prod-grid { grid-template-columns: repeat(2,1fr); gap: 10px; } .footer-top { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 420px) { .prod-grid { grid-template-columns: 1fr 1fr; } .footer-top { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="topbar">Frete <strong>GRÁTIS</strong> Sul, Sudeste e Brasília acima de R$500 &nbsp;|&nbsp; <strong>10% OFF</strong> pagando no Pix &nbsp;|&nbsp; 10x sem juros no cartão</div>
+
+<header class="header">
+  <div class="header-inner">
+    <nav class="main-nav">
+      <div class="nav-item" id="nav-cadeiras">
+        <button onclick="toggleNav('nav-cadeiras')">Cadeiras <span class="nav-chevron">▼</span></button>
+        <div class="dropdown">
+          <a href="colecao.html">Cadeiras Ergonômicas</a>
+          <a href="colecao-gamer.html">Cadeiras Gamer</a>
+          <a href="colecao-altos.html">Cadeiras para Altos</a>
+          <a href="openbox.html">OpenBox</a>
+        <a href="colecao-todas.html">Ver Todas</a>
+        </div>
+      </div>
+      <div class="nav-item" id="nav-acessorios">
+        <button onclick="toggleNav('nav-acessorios')">Acessórios <span class="nav-chevron">▼</span></button>
+        <div class="dropdown">
+          <a href="colecao-suportes.html">Suportes de Monitor</a>
+          <a href="colecao-moveis.html" style="font-weight:800;color:#111">Organizador de Fios</a>
+          <a href="#">Decoração e Iluminação</a>
+          <a href="#">Peças de Reposição</a>
+        </div>
+      </div>
+      <div class="nav-item" id="nav-moveis">
+        <button onclick="toggleNav('nav-moveis')">Móveis <span class="nav-chevron">▼</span></button>
+        <div class="dropdown">
+          <a href="colecao-moveis.html" style="font-weight:800;color:#111">Ver Todos</a>
+          <a href="colecao-gaveteiros.html">Gaveteiro</a>
+          <a href="colecao-armarios.html">Armários</a>
+          <a href="colecao-corporativa.html">Corporativa</a>
+          <a href="colecao-banquetas.html">Banqueta</a>
+        </div>
+      </div>
+      <div class="nav-item" id="nav-mesas">
+        <button onclick="toggleNav('nav-mesas')">Mesas <span class="nav-chevron">▼</span></button>
+        <div class="dropdown">
+          <a href="colecao-mesas.html">Ver Todas as Mesas</a>
+        </div>
+      </div>
+    </nav>
+    <div class="logo-center">
+      <a href="index.html">
+        <img src="https://loja.elements.com.br/cdn/shop/files/Prancheta_1_6_1_1.png?v=1720108403&width=300" alt="Elements" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<span style=\'font-size:1rem;font-weight:900;letter-spacing:.06em\'>△7 ELEMENTS</span>')">
+      </a>
+    </div>
+    <div class="header-right">
+      <a href="#" class="corp-link">Venda Corporativa</a>
+      <a href="#" class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
+      <a href="#" class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      <a href="carrinho.html" class="icon-btn cart-count"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><sup>0</sup></a>
+    </div>
+  </div>
+</header>
+
+<div class="breadcrumb-bar">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Home</a><span class="sep">›</span>
+    <span class="current">Móveis e Acessórios</span>
+  </div>
+</div>
+
+<div class="col-banner">
+  <div class="col-banner-inner">
+    <div class="col-banner-text">
+      <h1>Móveis e Acessórios</h1>
+      <p>Gaveteiro, armários, banquetas e organizadores de cabos Elements. Design italiano, materiais premium e funcionalidade para completar seu ambiente de trabalho com personalidade.</p>
+    </div>
+    <div class="col-banner-img">
+      <img src="https://loja.elements.com.br/cdn/shop/files/Banners_varios_Banner_Cadeira_Mesas.jpg?v=1768249122&width=640" alt="Móveis Elements" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<div class="col-body">
+  <aside class="sidebar">
+    <button class="mobile-filter-btn" onclick="document.getElementById('sf').style.display=document.getElementById('sf').style.display==='block'?'none':'block'">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="18" x2="12" y2="18"/></svg>
+      Filtrar
+    </button>
+    <div id="sf">
+      <div class="filter-header"><h3>Filtros</h3><button class="filter-clear" onclick="document.querySelectorAll('#sf input').forEach(c=>c.checked=false)">Limpar tudo</button></div>
+
+      <div class="filter-group" id="fg1">
+        <div class="filter-group-title" onclick="document.getElementById('fg1').classList.toggle('collapsed')">Categoria <span class="fg-arrow">▾</span></div>
+        <div class="filter-options">
+          <label class="filter-opt"><input type="checkbox"> Gaveteiro <span class="filter-opt-count">1</span></label>
+          <label class="filter-opt"><input type="checkbox"> Armário / Rack <span class="filter-opt-count">3</span></label>
+          <label class="filter-opt"><input type="checkbox"> Banqueta <span class="filter-opt-count">3</span></label>
+          <label class="filter-opt"><input type="checkbox"> Organizador de Cabos <span class="filter-opt-count">1</span></label>
+        </div>
+      </div>
+
+      <div class="filter-group" id="fg2">
+        <div class="filter-group-title" onclick="document.getElementById('fg2').classList.toggle('collapsed')">Status <span class="fg-arrow">▾</span></div>
+        <div class="filter-options">
+          <label class="filter-opt"><input type="checkbox"> Disponível <span class="filter-opt-count">2</span></label>
+        </div>
+      </div>
+
+      <div class="filter-group" id="fg3">
+        <div class="filter-group-title" onclick="document.getElementById('fg3').classList.toggle('collapsed')">Cores <span class="fg-arrow">▾</span></div>
+        <div class="filter-options">
+          <div class="color-opts">
+            <div class="color-swatch" style="background:#f0f0f0;border:2px solid #ddd" title="Branco" onclick="this.classList.toggle('active')"></div>
+            <div class="color-swatch" style="background:#555" title="Chumbo" onclick="this.classList.toggle('active')"></div>
+            <div class="color-swatch" style="background:#1a1a1a" title="Preto" onclick="this.classList.toggle('active')"></div>
+            <div class="color-swatch" style="background:#2563eb" title="Azul" onclick="this.classList.toggle('active')"></div>
+            <div class="color-swatch" style="background:#8B6355" title="Carvalho" onclick="this.classList.toggle('active')"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="sort-bar">
+      <div class="sort-count"><strong>8</strong> produtos encontrados</div>
+      <div class="sort-right">
+        <div class="view-btns">
+          <button class="view-btn active" id="gvb" onclick="setView('grid')"><svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor"><rect x="0" y="0" width="6" height="6"/><rect x="8" y="0" width="6" height="6"/><rect x="0" y="8" width="6" height="6"/><rect x="8" y="8" width="6" height="6"/></svg></button>
+          <button class="view-btn" id="lvb" onclick="setView('list')"><svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor"><rect x="0" y="0" width="14" height="3"/><rect x="0" y="5.5" width="14" height="3"/><rect x="0" y="11" width="14" height="3"/></svg></button>
+        </div>
+        <select class="sort-select" onchange="sortP(this.value)">
+          <option value="">Relevância</option>
+          <option value="pa">Menor Preço</option>
+          <option value="pd">Maior Preço</option>
+          <option value="dc">Maior Desconto</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="prod-grid" id="pg">
+
+<a class="pcard" href="produto.html?id=gaveteiro-alpi" data-price="799" data-discount="0">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/r_gaveteiro_alpi_chumbo_0002-2_7ad2d697-5397-4df8-93d3-78dd1e1f1b3c.jpg?v=1726690747" alt="Gaveteiro Alpi" loading="lazy">
+          <button class="pcard-wish">♡</button>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-colors">
+            <div class="pvar active" style="background:linear-gradient(135deg,#555 50%,#8B6355 50%)" title="Chumbo & Carvalho"></div>
+            <div class="pvar" style="background:linear-gradient(135deg,#f0f0f0 50%,#8B6355 50%)" title="Branco & Carvalho"></div>
+          </div>
+          <div class="pcard-name">Gaveteiro Elements Alpi</div>
+          <div class="pcard-spec">3 gavetas · Rodízios com trava · MDF premium</div>
+          <div class="pcard-stars">★★★★★ <span>(24 avaliações)</span></div>
+          <div class="pcard-old"></div>
+          <div class="pcard-new">R$ 799,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst"></div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+<a class="pcard" href="produto.html?id=appennini-low" data-price="2110" data-discount="0">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/r_armario_apennini_peq_branco_0008_copiar.webp?v=1737632914" alt="Appennini Low" loading="lazy">
+          <button class="pcard-wish">♡</button>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-colors">
+            <div class="pvar active" style="background:linear-gradient(135deg,#f0f0f0 50%,#8B6355 50%)" title="Branco & Carvalho"></div>
+            <div class="pvar" style="background:linear-gradient(135deg,#555 50%,#8B6355 50%)" title="Chumbo & Carvalho"></div>
+            <div class="pvar" style="background:#111" title="Preto"></div>
+          </div>
+          <div class="pcard-name">Rack para Sala Elements Appennini Low</div>
+          <div class="pcard-spec">Design italiano · 2 prateleiras · Portas deslizantes</div>
+          <div class="pcard-stars">★★★★★ <span>(18 avaliações)</span></div>
+          <div class="pcard-old"></div>
+          <div class="pcard-new">R$ 2.110,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst"></div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+<a class="pcard" href="produto.html?id=appennini-mid" data-price="2499" data-discount="0">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/armario_apennini_medio_branco_elements-clean-moderno.webp?v=1737727052" alt="Appennini Mid" loading="lazy">
+          <button class="pcard-wish">♡</button>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-colors">
+            <div class="pvar active" style="background:linear-gradient(135deg,#f0f0f0 50%,#8B6355 50%)" title="Branco & Carvalho"></div>
+            <div class="pvar" style="background:linear-gradient(135deg,#555 50%,#8B6355 50%)" title="Chumbo & Carvalho"></div>
+            <div class="pvar" style="background:#111" title="Preto"></div>
+          </div>
+          <div class="pcard-name">Aparador de Sala Elements Appennini Mid</div>
+          <div class="pcard-spec">Design italiano · 3 prateleiras · Portas deslizantes</div>
+          <div class="pcard-stars">★★★★★ <span>(12 avaliações)</span></div>
+          <div class="pcard-old"></div>
+          <div class="pcard-new">R$ 2.499,90</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst"></div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+<a class="pcard" href="produto.html?id=appennini-large" data-price="2999" data-discount="0">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/armario_apennini_grande_branco_moderno-elements-clean.webp?v=1737727313" alt="Appennini Large" loading="lazy">
+          <button class="pcard-wish">♡</button>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-colors">
+            <div class="pvar active" style="background:linear-gradient(135deg,#f0f0f0 50%,#8B6355 50%)" title="Branco & Carvalho"></div>
+            <div class="pvar" style="background:linear-gradient(135deg,#555 50%,#8B6355 50%)" title="Chumbo & Carvalho"></div>
+            <div class="pvar" style="background:#111" title="Preto"></div>
+          </div>
+          <div class="pcard-name">Armário para Escritório Elements Appennini Large</div>
+          <div class="pcard-spec">Design italiano · 4 prateleiras · Portas deslizantes</div>
+          <div class="pcard-stars">★★★★★ <span>(9 avaliações)</span></div>
+          <div class="pcard-old"></div>
+          <div class="pcard-new">R$ 2.999,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst"></div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+<a class="pcard" href="produto.html?id=banqueta-yoco" data-price="1199" data-discount="0">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/BanquetaYokoBanco-Azul.webp?v=1757447956" alt="Banqueta Yoco" loading="lazy">
+          <span class="badge-label gold">Disponível</span>
+          <button class="pcard-wish">♡</button>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-colors">
+            <div class="pvar active" style="background:#2563eb" title="Azul"></div>
+            <div class="pvar" style="background:#8a8a8a" title="Cinza"></div>
+          </div>
+          <div class="pcard-name">Banqueta Elements Yoco</div>
+          <div class="pcard-spec">Base giratória 360° · Espuma premium</div>
+          <div class="pcard-stars">★★★★★ <span>(31 avaliações)</span></div>
+          <div class="pcard-old"></div>
+          <div class="pcard-new">R$ 1.199,00</div>
+          <div class="pcard-pix">R$ 1.079,10 à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x de R$ 133,22 sem juros</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+<a class="pcard" href="produto.html?id=mesa-yoco" data-price="2349" data-discount="0">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/BanquetaYokoMesa-Azul-1.webp?v=1757448250" alt="Mesa Yoco" loading="lazy">
+          <button class="pcard-wish">♡</button>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-colors">
+            <div class="pvar active" style="background:#2563eb" title="Azul"></div>
+            <div class="pvar" style="background:#8a8a8a" title="Cinza"></div>
+          </div>
+          <div class="pcard-name">Mesa Banqueta Elements Yoco</div>
+          <div class="pcard-spec">Kit Mesa + Banqueta giratória · Lounge</div>
+          <div class="pcard-stars">★★★★★ <span>(8 avaliações)</span></div>
+          <div class="pcard-old"></div>
+          <div class="pcard-new">R$ 2.349,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst"></div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+<a class="pcard" href="produto.html?id=banqueta-mush" data-price="405" data-discount="45">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/banqueta-elements-branco.png?v=1747680325" alt="Banqueta Mush" loading="lazy">
+          <span class="badge-pct">45% OFF</span>
+          <button class="pcard-wish">♡</button>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-colors">
+            <div class="pvar active" style="background:#f0f0f0;border-color:#ccc" title="Branco"></div>
+            <div class="pvar" style="background:#111" title="Preto"></div>
+            <div class="pvar" style="background:#6734ff" title="Roxo"></div>
+          </div>
+          <div class="pcard-name">Banqueta com Balanço Elements Mush</div>
+          <div class="pcard-spec">Movimento ergonômico · Ativa musculatura core</div>
+          <div class="pcard-stars">★★★★★ <span>(52 avaliações)</span></div>
+          <div class="pcard-old">R$ 740,00</div>
+          <div class="pcard-new">R$ 405,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst"></div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+<a class="pcard" href="produto.html?id=spine-cable" data-price="324" data-discount="0">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/elements-organizador-spine-02.png?v=1704393612" alt="Spine Cable" loading="lazy">
+          <span class="badge-label gold">Disponível</span>
+          <button class="pcard-wish">♡</button>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-colors">
+            <div class="pvar active" style="background:#111" title="Preto"></div>
+            <div class="pvar" style="background:#f0f0f0;border-color:#ccc" title="Branco"></div>
+          </div>
+          <div class="pcard-name">Organizador de Cabos Elements Vertebra — Spine Cable</div>
+          <div class="pcard-spec">Organiza até 10 cabos · Adesivo + parafuso</div>
+          <div class="pcard-stars">★★★★★ <span>(87 avaliações)</span></div>
+          <div class="pcard-old"></div>
+          <div class="pcard-new">R$ 324,00</div>
+          <div class="pcard-pix">R$ 291,60 à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x de R$ 36,00 sem juros</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="pagination">
+      <button class="page-btn active">1</button>
+      <button class="page-btn">›</button>
+    </div>
+  </main>
+</div>
+
+<div class="trust-strip">
+  <div class="trust-strip-inner">
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip_frete)"> <circle cx="11.5674" cy="40.5" r="3.75" stroke="#1E1E1E" stroke-width="1.5"></circle> <circle cx="33.5674" cy="40.5" r="3.75" stroke="#1E1E1E" stroke-width="1.5"></circle> <path d="M3.49342 1.44445C3.49342 1.44445 5.27419 1.85266 5.98107 2.65511C6.82459 3.61266 6.72837 5.80064 6.72837 5.80064L6.68252 30.9624C6.68252 30.9624 6.94582 32.3869 7.48278 32.9941C8.01318 33.594 9.22229 33.8621 9.22229 33.8621L38.3235 33.8001C38.3235 33.8001 39.2972 33.9937 39.8148 34.3778C40.2777 34.7213 40.8076 35.5376 40.8076 35.5376" stroke="#1E1E1E" stroke-width="1.5" stroke-linecap="round"></path> <rect x="11.8174" y="2.75" width="25.5" height="27.5" rx="3.25" stroke="#1E1E1E" stroke-width="1.5"></rect> <mask id="mask_frete" fill="white"> <rect x="20.0674" y="2" width="9" height="8" rx="1"></rect> </mask> <rect x="20.0674" y="2" width="9" height="8" rx="1" stroke="#1E1E1E" stroke-width="3" mask="url(#mask_frete)"></rect> </g> <defs> <clipPath id="clip_frete"> <rect width="45" height="45" fill="white"></rect> </clipPath> </defs> </svg> </div>
+      <div class="ti-text"><strong>Frete Grátis</strong><span>Para todo o Brasil</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip_garantia)"> <path d="M20.7539 2.20215C21.462 0.965925 23.2451 0.965924 23.9531 2.20215C24.8731 3.80886 26.9494 4.32109 28.5107 3.32617C29.7123 2.56036 31.2914 3.38866 31.3438 4.8125C31.4117 6.66283 33.0124 8.08131 34.8574 7.92578C36.2772 7.80606 37.2902 9.2735 36.6748 10.5586C35.8752 12.2285 36.6339 14.2276 38.3398 14.9473C39.6523 15.5011 39.8671 17.271 38.7256 18.123C37.2415 19.23 36.9833 21.3531 38.1592 22.7832C39.0643 23.8837 38.4316 25.5519 37.0244 25.7754C35.1961 26.0661 33.9819 27.8251 34.3584 29.6377C34.6484 31.0326 33.3136 32.2154 31.9639 31.7598C30.2097 31.1672 28.3154 32.1611 27.8066 33.9414C27.415 35.3112 25.6835 35.7381 24.7002 34.707C23.4223 33.3672 21.2847 33.3672 20.0068 34.707C19.0235 35.7381 17.2921 35.3112 16.9004 33.9414C16.3916 32.1611 14.4974 31.1672 12.7432 31.7598C11.3934 32.2154 10.0587 31.0326 10.3486 29.6377C10.7252 27.8251 9.5109 26.0661 7.68262 25.7754C6.27541 25.5519 5.64277 23.8837 6.54785 22.7832C7.72378 21.3531 7.46558 19.23 5.98145 18.123C4.83997 17.271 5.05476 15.5011 6.36719 14.9473C8.07314 14.2276 8.83181 12.2285 8.03223 10.5586C7.41681 9.2735 8.4298 7.80606 9.84961 7.92578C11.6946 8.08131 13.2953 6.66282 13.3633 4.8125C13.4156 3.38866 14.9948 2.56036 16.1963 3.32617C17.7577 4.32109 19.8339 3.80886 20.7539 2.20215Z" stroke="#1E1E1E" stroke-width="1.4"></path> <path d="M31.757 32C31.757 32 31.9742 43.8492 31.757 43.9815C31.4905 44.1439 28.2535 42.1294 28.2535 42.1294L23.2135 39.1281L17.8135 42.1294C17.8135 42.1294 14.3942 44.2169 13.9995 43.9815C13.6711 43.7856 13.9995 32 13.9995 32" stroke="#1E1E1E" stroke-width="1.4"></path> <circle cx="22.3535" cy="18.5" r="11.8" fill="#FEFEFE" stroke="#1E1E1E" stroke-width="1.4"></circle> <path d="M18.5457 22.25V14.33L19.0617 14.894H16.6497V13.85H19.7337V22.25H18.5457ZM25.0031 22.346C24.3471 22.346 23.7591 22.178 23.2391 21.842C22.7271 21.506 22.3191 21.018 22.0151 20.378C21.7191 19.738 21.5711 18.962 21.5711 18.05C21.5711 17.138 21.7191 16.362 22.0151 15.722C22.3191 15.082 22.7271 14.594 23.2391 14.258C23.7591 13.922 24.3471 13.754 25.0031 13.754C25.6511 13.754 26.2351 13.922 26.7551 14.258C27.2751 14.594 27.6831 15.082 27.9791 15.722C28.2751 16.362 28.4231 17.138 28.4231 18.05C28.4231 18.962 28.2751 19.738 27.9791 20.378C27.6831 21.018 27.2751 21.506 26.7551 21.842C26.2351 22.178 25.6511 22.346 25.0031 22.346ZM25.0031 21.278C25.4431 21.278 25.8271 21.158 26.1551 20.918C26.4911 20.678 26.7511 20.318 26.9351 19.838C27.1271 19.358 27.2231 18.762 27.2231 18.05C27.2231 17.338 27.1271 16.742 26.9351 16.262C26.7511 15.782 26.4911 15.422 26.1551 15.182C25.8271 14.942 25.4431 14.822 25.0031 14.822C24.5631 14.822 24.1751 14.942 23.8391 15.182C23.5031 15.422 23.2391 15.782 23.0471 16.262C22.8631 16.742 22.7711 17.338 22.7711 18.05C22.7711 18.762 22.8631 19.358 23.0471 19.838C23.2391 20.318 23.5031 20.678 23.8391 20.918C24.1751 21.158 24.5631 21.278 25.0031 21.278Z" fill="#1E1E1E"></path> </g> <defs> <clipPath id="clip_garantia"> <rect width="45" height="45" fill="white"></rect> </clipPath> </defs> </svg> </div>
+      <div class="ti-text"><strong>Até 10 anos</strong><span>De garantia</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" stroke="#1E1E1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="39" height="27" rx="2.5"/><line x1="3" y1="19" x2="42" y2="19"/><rect x="9" y="28" width="11" height="5" rx="1"/></svg></div>
+      <div class="ti-text"><strong>Parcelamento</strong><span>Em até 10x sem juros</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M22.509 24.9976L31.7463 34.2349L27.0079 38.9734C24.5671 41.4141 20.6098 41.4141 18.169 38.9734L13.3512 34.1555L22.509 24.9976Z" stroke="#1E1E1E" stroke-width="1.5"></path> <path d="M22.509 19.4558L31.7463 10.2185L27.0079 5.48007C24.5671 3.0393 20.6098 3.03929 18.169 5.48007L13.3512 10.2979L22.509 19.4558Z" stroke="#1E1E1E" stroke-width="1.5"></path> <path d="M23.4721 22.1388L33.7058 32.3725L39.5201 26.5582C41.9608 24.1175 41.9606 20.1602 39.5201 17.7194L33.7058 11.9051L23.4721 22.1388Z" stroke="#1E1E1E" stroke-width="1.5"></path> <path d="M21.5279 22.1388L11.2942 32.3725L5.47989 26.5582C3.0392 24.1175 3.03937 20.1602 5.47989 17.7194L11.2942 11.9051L21.5279 22.1388Z" stroke="#1E1E1E" stroke-width="1.5"></path> </svg> </div>
+      <div class="ti-text"><strong>10% OFF</strong><span>Pagando no PIX</span></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="openbox.html">Open Box</a></li>
+          <li><a href="#">A Elements</a></li>
+          <li><a href="#">Venda Corporativa | Para Empresas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Políticas</h4>
+        <ul>
+          <li><a href="#">Política de Pontos</a></li>
+          <li><a href="#">Política de Indicação</a></li>
+          <li><a href="#">Política de Entrega</a></li>
+          <li><a href="#">Política de Cookies</a></li>
+          <li><a href="#">Política de Garantia</a></li>
+          <li><a href="#">Política de Pagamento</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Política de Entrega Expressa</a></li>
+          <li><a href="#">Política de Troca e Devolução</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">Comparar Modelos</a></li>
+          <li><a href="guia-de-compras.html">Guia de Compras</a></li>
+          <li><a href="#">Onde Comprar</a></li>
+          <li><a href="#">Central de Ajuda</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Fale conosco</h4>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          0800 067 0017
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          (48) 3374-6010
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          atendimento@elements.com.br
+        </div>
+        <div class="footer-hour-title">Horário de atendimento</div>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.7);margin-bottom:14px">Segunda à sexta das 09:00 às 18:00</p>
+        <a href="#" class="solicitar-btn">Solicitar Atendimento</a>
+      </div>
+      <div class="footer-col">
+        <h4>Baixe nosso aplicativo</h4>
+        <div class="app-badges">
+          <a href="#" class="app-badge"><span class="ab-icon"></span><span><small>Disponível na</small><strong>App Store</strong></span></a>
+          <a href="#" class="app-badge"><span class="ab-icon">▶</span><span><small>Disponível na</small><strong>Google Play</strong></span></a>
+        </div>
+        <div class="footer-pay-title">Pagamento</div>
+        <div class="pay-row">
+          <span class="pay-badge">AMEX</span>
+          <span class="pay-badge">ELO</span>
+          <span class="pay-badge">MASTER</span>
+          <span class="pay-badge">VISA</span>
+          <span class="pay-badge">PIX</span>
+        </div>
+        <div class="footer-cert-title">Certificados de segurança</div>
+        <div class="cert-row">
+          <span class="cert-badge">Shopify Secure</span>
+          <span class="cert-badge">GeoTrust</span>
+          <span class="cert-badge">PCI</span>
+          <span class="cert-badge">Google</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026, Centro de Tecnologia Elements - CNPJ 25.098.466/0001-00. Todos os direitos reservados.</p>
+    </div>
+    <div class="footer-tagline">Viva sem medo!</div>
+  </div>
+</footer>
+
+<div class="fab-wrap">
+  <a class="fab-wa" href="#">💬</a>
+  <a id="btt" href="#">↑</a>
+</div>
+
+<script>
+  function toggleNav(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.nav-item')) document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('open'));
+  });
+  function setView(mode) {
+    const g = document.getElementById('pg');
+    const gb = document.getElementById('gvb');
+    const lb = document.getElementById('lvb');
+    if (mode === 'list') { g.classList.add('list-view'); gb.classList.remove('active'); lb.classList.add('active'); }
+    else { g.classList.remove('list-view'); lb.classList.remove('active'); gb.classList.add('active'); }
+  }
+  function sortP(v) {
+    const g = document.getElementById('pg');
+    const cards = [...g.querySelectorAll('.pcard')];
+    cards.sort((a,b) => {
+      if (v==='pa') return +a.dataset.price - +b.dataset.price;
+      if (v==='pd') return +b.dataset.price - +a.dataset.price;
+      if (v==='dc') return +b.dataset.discount - +a.dataset.discount;
+      return 0;
+    });
+    cards.forEach(c => g.appendChild(c));
+  }
+  document.querySelectorAll('.page-btn').forEach(b => b.addEventListener('click', function() {
+    document.querySelectorAll('.page-btn').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+  }));
+  const btt = document.getElementById('btt');
+  window.addEventListener('scroll', () => btt.classList.toggle('show', scrollY > 500));
+(function(){const c=JSON.parse(localStorage.getItem('elements_cart')||'[]');const n=c.reduce((s,i)=>s+i.qty,0);const el=document.querySelector('.cart-count sup');if(el&&n>0)el.textContent=n;})();
+</script>
+<script src="pcard-hover.js?v=2" defer></script>
+<script src="mobile-menu.js?v=1" defer></script>
+</body>
+</html>
+
+

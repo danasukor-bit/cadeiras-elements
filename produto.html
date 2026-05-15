@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto – Elements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --purple:#6734ff;--purple-dark:#5620b0;
+      --black:#1a1a1a;--gray-bg:#f5f5f5;--gray-border:#e5e5e5;--gray-text:#717171;
+      --red:#e53935;--green:#2e7d32;--gold:#e6ae4c;
+      --radius:8px;--trans:.18s ease;--max:1280px;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Nunito Sans','Segoe UI',sans-serif;color:var(--black);background:#fff;overflow-x:hidden}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    button{cursor:pointer;font-family:inherit}
+
+.topbar{background:#111;color:rgba(255,255,255,.8);font-size:.75rem;font-weight:600;text-align:center;padding:8px 16px}
+    .topbar strong{color:var(--gold)}
+
+.header{background:#f5f5f5;border-bottom:1px solid var(--gray-border);position:sticky;top:0;z-index:300}
+    .header-inner{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;height:64px}
+    .main-nav{display:flex;align-items:center}
+    .nav-item{position:relative}
+    .nav-item>button{font-size:.95rem;font-weight:600;color:#111;padding:0 18px;height:64px;display:flex;align-items:center;gap:6px;background:none;border:none;cursor:pointer;white-space:nowrap;font-family:inherit;transition:color var(--trans)}
+    .nav-item>button:hover{color:#000}
+    .nav-chevron{font-size:.5rem;color:#888;transition:transform var(--trans)}
+    .nav-item.open .nav-chevron{transform:rotate(180deg)}
+    .dropdown{position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--gray-border);border-radius:0 0 var(--radius) var(--radius);box-shadow:0 8px 24px rgba(0,0,0,.1);min-width:200px;opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease;z-index:400}
+    .nav-item.open .dropdown{opacity:1;pointer-events:auto;transform:translateY(0)}
+    .dropdown a{display:block;padding:10px 18px;font-size:.82rem;color:#333;font-weight:500;border-bottom:1px solid #f2f2f2;transition:background var(--trans)}
+    .dropdown a:last-child{border-bottom:none}
+    .dropdown a:hover{background:var(--gray-bg)}
+    .logo-center{display:flex;align-items:center;justify-content:center}
+    .logo-center a{display:flex;align-items:center;gap:8px;font-size:1.15rem;font-weight:900;color:#111;letter-spacing:.05em;text-transform:uppercase}
+    .logo-center img{height:34px;width:auto}
+    .header-right{display:flex;align-items:center;justify-content:flex-end;gap:2px}
+    .corp-link{font-size:.95rem;font-weight:600;color:#111;padding:0 18px;height:64px;display:flex;align-items:center;white-space:nowrap}
+    .corp-link:hover{color:#000;opacity:.7}
+    .icon-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#111;background:none;border:none;cursor:pointer;transition:background var(--trans)}
+    .icon-btn:hover{background:rgba(0,0,0,.06)}
+    .cart-count{position:relative}
+    .cart-count sup{position:absolute;top:4px;right:4px;background:var(--purple);color:#fff;font-size:.55rem;font-weight:800;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1}
+
+.trust-bar{border-bottom:1px solid var(--gray-border);padding:14px 0}
+    .trust-bar-inner{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;justify-content:center;gap:48px;flex-wrap:wrap}
+    .tbi{display:flex;align-items:center;gap:12px}
+    .tbi-icon{color:#555;flex-shrink:0}
+    .tbi-icon svg{display:block}
+    .tbi-text strong{display:block;font-size:.84rem;font-weight:800;color:#111}
+    .tbi-text span{font-size:.76rem;color:var(--gray-text)}
+
+.breadcrumb{max-width:var(--max);margin:0 auto;padding:12px 24px;font-size:.75rem;color:var(--gray-text);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+    .breadcrumb a{color:var(--gray-text);transition:color var(--trans)}
+    .breadcrumb a:hover{color:#111}
+    .breadcrumb span{color:#ccc}
+
+.prod-wrap{max-width:1600px;margin:0 auto;padding:24px 32px 48px;display:grid;grid-template-columns:80px 600px 1fr;gap:24px;align-items:start}
+
+    /* LEFT: VERTICAL THUMBS */
+    .thumb-col{display:flex;flex-direction:column;gap:3px;padding-top:0}
+    .thumb{width:70px;height:70px;border-radius:8px;border:1px solid var(--gray-border);overflow:hidden;background:#fff;cursor:pointer;flex-shrink:0;transition:border-color var(--trans)}
+    .thumb.active{border-color:#111;border-width:1.5px}
+    .thumb:hover{border-color:#888}
+    .thumb img{width:100%;height:100%;object-fit:contain;padding:3px}
+
+    /* CENTER: MAIN IMAGE */
+    .main-img-wrap{border-radius:12px;overflow:hidden;background:#fff;width:600px;height:600px;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+    .frete-pill{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:7px 14px;border-radius:999px;font-size:.74rem;font-weight:800;letter-spacing:.04em;z-index:5;box-shadow:0 4px 12px rgba(22,163,74,.3);white-space:nowrap}
+    .main-img-wrap img{width:100%;height:100%;object-fit:contain;padding:20px;transition:transform .3s ease}
+    .main-img-wrap:hover img{transform:scale(1.04)}
+    .zoom-btn{position:absolute;bottom:14px;right:14px;background:rgba(255,255,255,.85);border:1px solid #ddd;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:.9rem;backdrop-filter:blur(4px)}
+
+    /* RIGHT: INFO */
+    .prod-info{display:flex;flex-direction:column;gap:14px;padding:20px 20px 30px}
+
+    .prod-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .prod-title{font-size:2rem;font-weight:800;line-height:1.18;color:#111;flex:1;letter-spacing:-.01em}
+    .share-btn{background:none;border:none;color:#666;font-size:1rem;flex-shrink:0;padding:2px;cursor:pointer}
+
+    .prod-stars{display:flex;align-items:center;gap:10px;margin-top:4px}
+    .stars-purple{color:var(--purple);font-size:1.15rem;letter-spacing:2px}
+    .review-link{font-size:.95rem;color:#111;font-weight:500;text-decoration:underline;cursor:pointer}
+
+    /* Open Box info */
+    .ob-desc{font-size:.8rem;color:#444;line-height:1.65}
+    .prod-note{font-size:.86rem;color:#555;line-height:1.6;margin:8px 0}
+    .prod-note-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:#111;text-decoration:underline;cursor:pointer;margin-top:6px}
+    .prod-note-link .info-i{width:18px;height:18px;border-radius:50%;background:#ddd;color:#333;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-style:italic;font-weight:800}
+    .ob-desc a{color:var(--purple);text-decoration:underline;font-weight:700}
+
+    /* Pricing */
+    .price-old-row{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+    .price-old{font-size:.95rem;color:var(--gray-text);text-decoration:line-through;font-weight:600}
+    .price-discount-pill{background:var(--purple);color:#fff;font-size:.78rem;font-weight:800;padding:5px 12px;border-radius:999px;letter-spacing:.02em}
+    .price-new-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+    .price-pix-main{font-size:1.75rem;font-weight:900;color:var(--purple);line-height:1}
+    .price-pix-label{font-size:.92rem;font-weight:500;color:#222}
+    .price-inst-line{font-size:.88rem;color:#222;margin-top:6px}
+    .price-inst-line a{color:#111;text-decoration:underline;font-size:.85rem;font-weight:600;display:block;margin-top:4px}
+    .trust-pills{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+    .trust-pill{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;font-size:.95rem;font-weight:700;line-height:1}
+    .trust-pill.dark{background:#111;color:#fff}
+    .trust-pill.purple{background:var(--purple);color:#fff}
+    .trust-pill svg{width:22px;height:22px;flex-shrink:0}
+
+    /* Variants */
+    .var-row{display:flex;flex-direction:column;gap:8px}
+    .var-label{font-size:.84rem;font-weight:700;color:#111}
+    .swatch-grid{display:flex;gap:8px;flex-wrap:wrap}
+    .sw{width:48px;height:48px;border-radius:8px;border:1.5px solid var(--gray-border);cursor:pointer;transition:border-color var(--trans),transform var(--trans);outline:2px solid transparent;outline-offset:2px;flex-shrink:0}
+    .sw.active{outline-color:#111}
+    .sw.active{border-color:#111;outline-color:#111}
+    .sw:hover{transform:scale(1.08)}
+    .cond-sw{width:32px;height:32px;border-radius:4px;border:2px solid var(--gray-border);background:#fff;cursor:pointer;transition:border-color var(--trans);outline:2px solid transparent;outline-offset:2px}
+    .cond-sw.active{border-color:#111;outline-color:#111}
+
+    /* Qty + Buy */
+    .qty-buy-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .qty-wrap{display:flex;align-items:center;border:1.5px solid var(--gray-border);border-radius:var(--radius);overflow:hidden;flex-shrink:0}
+    .qty-btn{width:42px;height:48px;background:none;border:none;font-size:1.2rem;font-weight:700;color:#333;transition:background var(--trans)}
+    .qty-btn:hover{background:var(--gray-bg)}
+    .qty-num{width:48px;text-align:center;font-size:1rem;font-weight:700;border:none;outline:none;background:#fff}
+    .btn-add-cart{width:100%;background:var(--purple);color:#fff;padding:26px;border-radius:var(--radius-lg);font-size:1.25rem;font-weight:800;border:none;transition:background var(--trans),transform var(--trans);margin-top:18px;letter-spacing:.01em}
+    .btn-add-cart:hover{background:var(--purple-dark);transform:translateY(-1px)}
+    .btn-buy{display:none}
+    
+    .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:800;opacity:0;pointer-events:none;transition:opacity .3s ease}
+    .cart-overlay.open{opacity:1;pointer-events:auto}
+    .cart-drawer{position:fixed;top:0;right:0;width:520px;max-width:96vw;height:100vh;background:#fff;z-index:900;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 48px rgba(0,0,0,.16)}
+    .cart-drawer.open{transform:translateX(0)}
+    .drawer-head{padding:20px 24px;border-bottom:1px solid var(--gray-border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+    .drawer-title{font-size:1.05rem;font-weight:900;color:#111;display:flex;align-items:center;gap:10px}
+    .drawer-badge{background:var(--purple);color:#fff;font-size:.68rem;font-weight:900;min-width:22px;height:22px;border-radius:999px;padding:0 6px;display:flex;align-items:center;justify-content:center}
+    .drawer-close{width:32px;height:32px;border-radius:6px;background:#111;border:none;cursor:pointer;font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;color:#fff;transition:background var(--trans)}
+    .drawer-close:hover{background:#333}
+    .drawer-body{flex:1;overflow-y:auto;padding:0}
+    .drawer-empty{text-align:center;padding:72px 32px;color:var(--gray-text)}
+    .drawer-empty-icon{font-size:3rem;opacity:.15;margin-bottom:16px}
+    .drawer-empty p{font-size:.88rem;line-height:1.65;color:#555}
+    .drawer-empty a{color:var(--purple);text-decoration:underline;font-weight:700;font-size:.84rem;display:inline-block;margin-top:14px}
+    .di{display:flex;gap:16px;padding:22px 24px;border-bottom:1px solid var(--gray-border)}
+    .di:last-child{border-bottom:none}
+    .di-img{width:96px;height:96px;border-radius:8px;border:1px solid var(--gray-border);background:#f8f8f8;overflow:hidden;flex-shrink:0}
+    .di-img img{width:100%;height:100%;object-fit:contain;padding:7px}
+    .di-info{flex:1;min-width:0}
+    .di-name{font-size:.9rem;font-weight:800;line-height:1.35;margin-bottom:8px;color:#111}
+    .di-price{font-size:1.25rem;font-weight:900;color:var(--purple);margin-bottom:3px;line-height:1.1}
+    .di-pix{font-size:.74rem;color:var(--gray-text);margin-bottom:2px}
+    .di-inst{font-size:.72rem;color:var(--gray-text);margin-bottom:4px;line-height:1.4}
+    .di-color{font-size:.72rem;color:var(--gray-text)}
+    .di-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;flex-shrink:0;min-width:48px;padding-top:2px}
+    .di-qty-num{font-size:1rem;font-weight:900;color:#111;text-align:right}
+    .di-remove{font-size:.72rem;color:var(--gray-text);cursor:pointer;background:none;border:none;padding:0;font-family:inherit;text-decoration:underline;text-underline-offset:2px}
+    .di-remove:hover{color:var(--red)}
+    .drawer-foot{padding:20px 24px;border-top:1px solid var(--gray-border);flex-shrink:0;background:#fff}
+    .drawer-subtotal{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;margin-bottom:14px}
+    .drawer-subtotal .lbl{color:var(--gray-text);font-weight:600}
+    .drawer-subtotal .val{font-weight:900;font-size:1rem}
+    .drawer-checkout-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:17px;background:var(--purple);color:#fff;border:none;border-radius:var(--radius);font-size:1rem;font-weight:900;cursor:pointer;transition:background var(--trans),transform .1s;font-family:inherit;letter-spacing:.01em}
+    .drawer-checkout-btn:hover{background:var(--purple-dark);transform:translateY(-1px)}
+    .drawer-view-cart{display:block;text-align:center;margin-top:12px;font-size:.78rem;color:var(--gray-text);cursor:pointer;transition:color var(--trans);text-decoration:none}
+    .drawer-view-cart:hover{color:#111;text-decoration:underline}
+
+    /* Share */
+    .share-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .share-label{font-size:.78rem;font-weight:700;color:#555}
+    .share-link{display:flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;color:#333;padding:6px 12px;border:1px solid var(--gray-border);border-radius:999px;transition:background var(--trans)}
+    .share-link:hover{background:var(--gray-bg)}
+
+    /* Shipping */
+    .ship-box{background:var(--gray-bg);border-radius:var(--radius);padding:14px 16px}
+    .ship-label{font-size:.78rem;font-weight:700;color:#555;margin-bottom:8px}
+    .ship-row{display:flex;gap:6px}
+    .ship-input{flex:1;padding:9px 11px;border:1.5px solid var(--gray-border);border-radius:var(--radius);font-size:.82rem;font-family:inherit;outline:none;background:#fff}
+    .ship-input:focus{border-color:#111}
+    .ship-btn{padding:9px 14px;background:#111;color:#fff;border:none;border-radius:var(--radius);font-size:.8rem;font-weight:700;transition:background var(--trans)}
+    .ship-btn:hover{background:#333}
+    .ship-result{font-size:.78rem;color:var(--gray-text);margin-top:6px}
+
+.section-full{width:100%;margin:32px 0 0;overflow:hidden;background:#fff;display:block}
+    .section-full img{width:100%;height:auto;display:block}
+
+    .about-section{width:100%;max-width:none;margin:0;padding:60px 80px;display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center;background:#fff}
+    .about-section .about-text h2{font-size:1.5rem!important;font-weight:900;line-height:1.25;color:#111;margin-bottom:14px}
+    .about-section .about-text p{font-size:.92rem!important;color:#333;line-height:1.65;margin-bottom:12px}
+    .about-section .about-text p strong{font-weight:800;color:#111}
+    .about-swatches{display:flex;gap:8px;margin:6px 0 14px}
+    .about-swatches .sw-mini{width:24px;height:24px;border-radius:6px;border:1.5px solid rgba(0,0,0,.18);display:inline-block}
+    .about-img{position:relative}
+    .about-img>img{width:100%;height:auto;display:block;border-radius:var(--radius-lg)}
+    @media (max-width:860px){.about-section{grid-template-columns:1fr;padding:32px 20px;gap:24px}.about-section .about-text h2{font-size:1.25rem!important}}
+
+    .safety-section{background:#fff;border-top:1px solid var(--gray-border);padding:44px 24px;text-align:center}
+    .safety-inner{max-width:820px;margin:0 auto}
+    .safety-inner h2{font-size:1.55rem;font-weight:900;color:#111;margin-bottom:18px}
+    .safety-logos{display:flex;justify-content:center;align-items:center;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+    .safety-logos img{height:46px;width:auto}
+    .safety-inner p{font-size:.95rem;color:#222;line-height:1.7}
+    .safety-inner p strong{font-weight:800;color:#111}
+    @media (max-width:860px){.safety-section{padding:28px 18px}.safety-inner h2{font-size:1.2rem}.safety-logos img{height:34px}.safety-inner p{font-size:.86rem}}
+
+    .feat-grid-section{max-width:1400px;margin:32px auto;padding:0 24px}
+    .feat-grid{display:grid;gap:12px}
+    .feat-grid.g4{grid-template-columns:repeat(4,1fr)}
+    .feat-grid.g3{grid-template-columns:repeat(3,1fr)}
+    .feat-grid.g2{grid-template-columns:repeat(2,1fr)}
+    .feat-grid.g1{grid-template-columns:1fr;max-width:800px;margin:0 auto}
+    .feat-grid img{width:100%;height:auto;object-fit:contain;display:block;background:#fff;border-radius:var(--radius)}
+
+.tabs-section{max-width:var(--max);margin:0 auto;padding:32px 24px}
+    .tabs-nav{display:flex;border-bottom:2px solid var(--gray-border);margin-bottom:24px;overflow-x:auto;gap:0}
+    .tab-btn{padding:10px 20px;font-size:.84rem;font-weight:700;color:var(--gray-text);background:none;border:none;border-bottom:2.5px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap;transition:color var(--trans),border-color var(--trans)}
+    .tab-btn.active{color:#111;border-bottom-color:#111}
+    .tab-panel{display:none}
+    .tab-panel.active{display:block}
+    .specs-grid{display:grid;grid-template-columns:1fr 1fr;width:100%}
+    .spec-item{padding:18px 22px;display:flex;flex-direction:column;gap:6px}
+    .spec-item:nth-child(4n+1),.spec-item:nth-child(4n+2){background:var(--gray-bg)}
+    .spec-key{font-size:.95rem;font-weight:800;color:#111}
+    .spec-val{font-size:.88rem;color:#333}
+    @media (max-width:700px){.specs-grid{grid-template-columns:1fr}.spec-item:nth-child(4n+1),.spec-item:nth-child(4n+2){background:transparent}.spec-item:nth-child(odd){background:var(--gray-bg)}}
+    .adj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+    .adj-card{background:var(--gray-bg);border-radius:var(--radius);padding:14px}
+    .adj-icon{font-size:1.4rem;margin-bottom:6px}
+    .adj-card h4{font-size:.82rem;font-weight:800;margin-bottom:4px}
+    .adj-card p{font-size:.76rem;color:var(--gray-text);line-height:1.5}
+    .medidas-wrap img{max-width:640px;border-radius:var(--radius);box-shadow:0 2px 12px rgba(0,0,0,.09)}
+    .warranty-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:var(--radius);padding:18px 22px;max-width:600px}
+    .warranty-box h3{font-size:.95rem;font-weight:900;color:var(--green);margin-bottom:8px}
+    .warranty-box p{font-size:.82rem;color:#333;line-height:1.7}
+    .warranty-box ul{margin-top:6px;padding-left:16px}
+    .warranty-box li{font-size:.82rem;color:#555;line-height:1.7}
+
+.reviews-section{max-width:var(--max);margin:0 auto;padding:32px 24px;border-top:1px solid var(--gray-border)}
+    .reviews-section h2{font-size:1.05rem;font-weight:900;margin-bottom:16px}
+    .reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+    .rcard{border:1px solid var(--gray-border);border-radius:var(--radius);padding:16px}
+    .rcard-stars{color:var(--purple);font-size:.88rem;margin-bottom:5px}
+    .rcard-title{font-size:.84rem;font-weight:800;margin-bottom:4px}
+    .rcard-text{font-size:.79rem;color:#444;line-height:1.6;margin-bottom:8px}
+    .rcard-author{font-size:.72rem;color:var(--gray-text)}
+
+.related-section{max-width:var(--max);margin:0 auto;padding:0 24px 48px}
+    .related-section h2{font-size:1.05rem;font-weight:900;margin-bottom:16px}
+    .related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .rpcard{border:1px solid var(--gray-border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:box-shadow var(--trans),transform var(--trans)}
+    .rpcard:hover{box-shadow:0 6px 24px rgba(0,0,0,.12);transform:translateY(-2px)}
+    .rpcard-img{aspect-ratio:1/1;background:var(--gray-bg);overflow:hidden}
+    .rpcard-img img{width:100%;height:100%;object-fit:contain;padding:8px;transition:transform .3s ease}
+    .rpcard:hover .rpcard-img img{transform:scale(1.04)}
+    .rpcard-body{padding:10px}
+    .rpcard-ob{font-size:.65rem;color:var(--purple);font-weight:800;margin-bottom:2px}
+    .rpcard-name{font-size:.79rem;font-weight:800;margin-bottom:2px}
+    .rpcard-price{font-size:.95rem;font-weight:900}
+
+.trust-strip { background: #fff; padding: 20px 24px; border-top: 1px solid var(--gray-border); border-bottom: 1px solid var(--gray-border); }
+    .trust-strip-inner { margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; max-width: 1500px; padding: 0 32px; }
+    .trust-item { display: flex; align-items: center; gap: 14px; color: #111; justify-content: center; }
+    .trust-item .ti-icon { flex-shrink: 0; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; }
+    .trust-item .ti-icon svg { width: 42px; height: 42px; }
+    .trust-item .ti-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+    .trust-item .ti-text strong { font-size: .9rem; font-weight: 800; color: #111; }
+    .trust-item .ti-text span { font-size: .76rem; color: #555; font-weight: 500; }
+    footer { background: #111; color: rgba(255,255,255,.7); padding: 50px 32px 0; margin-top: 40px; }
+    .footer-inner { max-width: var(--max); margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1fr 1.1fr 1fr 1.2fr 1.1fr; gap: 36px; padding-bottom: 40px; }
+    .footer-brand p { font-size: .8rem; color: rgba(255,255,255,.6); line-height: 1.6; margin-top: 10px; max-width: 220px; }
+    .footer-brand .brand-logo { font-size: 1.3rem; font-weight: 900; color: #fff; }
+    .footer-col h4 { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 22px; letter-spacing: 0; text-transform: none; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a { font-size: .85rem; color: rgba(255,255,255,.7); transition: color .2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-contact-line { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: rgba(255,255,255,.75); margin-bottom: 10px; }
+    .footer-contact-line svg { width: 16px; height: 16px; opacity: .8; flex-shrink: 0; }
+    .footer-hour-title { font-size: 1rem; font-weight: 800; color: #fff; margin: 18px 0 8px; }
+    .solicitar-btn { display: inline-block; padding: 9px 18px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; font-size: .82rem; font-weight: 700; border-radius: 8px; cursor: pointer; transition: background .2s; text-decoration: none; margin-top: 6px; }
+    .solicitar-btn:hover { background: rgba(255,255,255,.1); }
+    .app-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .app-badge { display: inline-flex; align-items: center; gap: 8px; background: #000; border: 1px solid rgba(255,255,255,.2); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: .68rem; line-height: 1.1; transition: background .2s; }
+    .app-badge:hover { background: #222; }
+    .app-badge .ab-icon { font-size: 1.3rem; line-height: 1; }
+    .app-badge small { display: block; font-size: .62rem; opacity: .7; font-weight: 500; }
+    .app-badge strong { font-size: .8rem; font-weight: 700; }
+    .footer-pay-title, .footer-cert-title { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .footer-cert-title { margin-top: 18px; }
+    .pay-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .pay-badge { background: #fff; color: #111; border-radius: 4px; padding: 5px 9px; font-size: .65rem; font-weight: 800; letter-spacing: .02em; }
+    .cert-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cert-badge { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 6px; padding: 6px 10px; font-size: .65rem; font-weight: 700; color: rgba(255,255,255,.85); letter-spacing: .02em; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding: 22px 0; text-align: center; }
+    .footer-bottom p { font-size: .82rem; color: rgba(255,255,255,.55); }
+    .footer-tagline { padding: 14px 0 22px; text-align: center; font-size: .9rem; color: #fff; font-weight: 700; }
+    .sticky-buy{position:fixed;bottom:14px;left:50%;transform:translateX(-50%) translateY(140%);background:#fff;border:1px solid var(--gray-border);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.10);display:flex;align-items:center;gap:18px;padding:14px 20px;width:min(95vw,1080px);z-index:550;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+    .sticky-buy.show{transform:translateX(-50%) translateY(0)}
+    .sticky-buy-img{width:72px;height:72px;border-radius:10px;background:#f5f5f5;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .sticky-buy-img img{width:100%;height:100%;object-fit:contain;padding:4px}
+    .sticky-buy-info{flex:1;min-width:0}
+    .sticky-buy-name{font-size:1rem;font-weight:800;color:#111;line-height:1.25;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sticky-buy-price{font-size:.88rem;color:#555;line-height:1.3}
+    .sticky-buy-price strong{font-size:1.32rem;color:var(--purple);font-weight:900;margin-right:8px}
+    .sticky-buy-inst{font-size:.82rem;color:#777;line-height:1.3;margin-top:2px}
+    .sticky-buy-qty{display:flex;align-items:center;border:1px solid var(--gray-border);border-radius:10px;flex-shrink:0}
+    .sticky-buy-qty button{width:38px;height:42px;background:none;border:none;font-size:1.15rem;color:#111;cursor:pointer}
+    .sticky-buy-qty input{width:40px;height:42px;border:none;text-align:center;font-size:1rem;font-weight:700;color:#111;outline:none;background:none;font-family:inherit}
+    .sticky-buy-btn{background:var(--purple);color:#fff;border:none;padding:0 30px;height:50px;border-radius:10px;font-size:.98rem;font-weight:800;cursor:pointer;flex-shrink:0;transition:background var(--trans)}
+    .sticky-buy-btn:hover{background:#5620b0}
+    @media(max-width:700px){.sticky-buy{gap:10px;padding:8px 10px;border-radius:12px}.sticky-buy-img{width:48px;height:48px}.sticky-buy-name{font-size:.78rem}.sticky-buy-price strong{font-size:.92rem}.sticky-buy-inst{display:none}.sticky-buy-qty{display:none}.sticky-buy-btn{padding:0 14px;height:42px;font-size:.82rem}}
+    .fab-wrap{position:fixed;bottom:22px;right:20px;display:flex;flex-direction:column;gap:10px;z-index:500}
+    .fab-wa{width:46px;height:46px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 4px 14px rgba(37,211,102,.4);transition:transform var(--trans)}
+    .fab-wa:hover{transform:scale(1.1)}
+    #btt{width:34px;height:34px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;opacity:0;pointer-events:none;transition:opacity var(--trans)}
+    #btt.show{opacity:1;pointer-events:auto}
+
+@media(max-width:1440px){.prod-wrap{grid-template-columns:72px 520px 1fr;gap:18px}.main-img-wrap{width:520px;height:520px}.prod-title{font-size:1.65rem}}
+    @media(max-width:1200px){.prod-wrap{grid-template-columns:64px 440px 1fr;gap:14px}.main-img-wrap{width:440px;height:440px}.prod-title{font-size:1.45rem}.thumb{width:60px;height:60px}}
+    @media(max-width:1024px){.prod-wrap{grid-template-columns:56px 380px 1fr;gap:12px}.main-img-wrap{width:380px;height:380px}.prod-title{font-size:1.3rem}}
+    @media(max-width:860px){.prod-wrap{grid-template-columns:56px 1fr;padding-left:0}.prod-info{grid-column:1/-1;padding-left:24px;padding-right:24px}.prod-title{font-size:1.4rem}.feat-grid.g4{grid-template-columns:repeat(2,1fr)}.related-grid{grid-template-columns:repeat(2,1fr)}.footer-top{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.main-nav{display:none}.header-inner{grid-template-columns:auto 1fr auto}.prod-wrap{grid-template-columns:1fr;padding:0 16px 48px}.thumb-col{flex-direction:row;overflow-x:auto;padding-bottom:4px}.thumb{flex-shrink:0}.main-img-wrap{position:static}.prod-info{padding:0}.feat-grid.g4,.feat-grid.g3{grid-template-columns:repeat(2,1fr)}.related-grid{grid-template-columns:repeat(2,1fr)}.footer-top{grid-template-columns:1fr 1fr}.trust-bar-inner{gap:24px}}
+  </style>
+</head>
+<body>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <div class="drawer-title">Carrinho <span class="drawer-badge" id="drawerBadge">0</span></div>
+    <button class="drawer-close" onclick="closeCartDrawer()">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none">
+    <div class="drawer-subtotal">
+      <span class="lbl">Subtotal</span>
+      <span class="val" id="drawerSubtotal">R$ 0,00</span>
+    </div>
+    <button class="drawer-checkout-btn" onclick="location.href='pagamento.html'">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Comprar agora
+    </button>
+    <a class="drawer-view-cart" href="carrinho.html">Ver carrinho completo →</a>
+
+  </div>
+</div>
+
+
+<header class="header">
+  <div class="header-inner">
+    <nav class="main-nav">
+      <div class="nav-item" id="nc"><button onclick="toggleNav('nc')">Cadeiras <span class="nav-chevron">▼</span></button><div class="dropdown"><a href="colecao.html">Cadeiras Ergonômicas</a><a href="colecao-gamer.html">Cadeiras Gamer</a><a href="colecao-altos.html">Cadeiras para Altos</a><a href="openbox.html">OpenBox</a><a href="colecao-todas.html">Ver Todas</a></div></div>
+      <div class="nav-item" id="na"><button onclick="toggleNav('na')">Acessórios <span class="nav-chevron">▼</span></button><div class="dropdown"><a href="colecao-suportes.html">Suportes de Monitor</a><a href="colecao-moveis.html">Organizador de Fios</a><a href="#">Decoração e Iluminação</a><a href="#">Peças de Reposição</a></div></div>
+      <div class="nav-item" id="nm"><button onclick="toggleNav('nm')">Móveis <span class="nav-chevron">▼</span></button><div class="dropdown"><a href="colecao-moveis.html">Ver Todos</a><a href="colecao-gaveteiros.html">Gaveteiro</a><a href="colecao-armarios.html">Armários</a><a href="colecao-corporativa.html">Corporativa</a><a href="colecao-banquetas.html">Banqueta</a></div></div>
+      <div class="nav-item" id="nme"><button onclick="toggleNav('nme')">Mesas <span class="nav-chevron">▼</span></button><div class="dropdown"><a href="colecao-mesas.html">Ver Todas as Mesas</a></div></div>
+    </nav>
+    <div class="logo-center"><a href="index.html"><img src="https://loja.elements.com.br/cdn/shop/files/Prancheta_1_6_1_1.png?v=1720108403&width=300" alt="Elements" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<span style=\'font-size:.95rem;font-weight:900;letter-spacing:.06em\'>△7 ELEMENTS</span>')"></a></div>
+    <div class="header-right">
+      <a href="#" class="corp-link">Venda Corporativa</a>
+      <a href="#" class="icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
+      <a href="#" class="icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      <a href="carrinho.html" class="icon-btn cart-count" onclick="openCartDrawer(event)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><sup id="cartBadge">0</sup></a>
+    </div>
+  </div>
+</header>
+
+<div class="trust-strip">
+  <div class="trust-strip-inner">
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip_frete_top)"> <circle cx="11.5674" cy="40.5" r="3.75" stroke="#1E1E1E" stroke-width="1.5"></circle> <circle cx="33.5674" cy="40.5" r="3.75" stroke="#1E1E1E" stroke-width="1.5"></circle> <path d="M3.49342 1.44445C3.49342 1.44445 5.27419 1.85266 5.98107 2.65511C6.82459 3.61266 6.72837 5.80064 6.72837 5.80064L6.68252 30.9624C6.68252 30.9624 6.94582 32.3869 7.48278 32.9941C8.01318 33.594 9.22229 33.8621 9.22229 33.8621L38.3235 33.8001C38.3235 33.8001 39.2972 33.9937 39.8148 34.3778C40.2777 34.7213 40.8076 35.5376 40.8076 35.5376" stroke="#1E1E1E" stroke-width="1.5" stroke-linecap="round"></path> <rect x="11.8174" y="2.75" width="25.5" height="27.5" rx="3.25" stroke="#1E1E1E" stroke-width="1.5"></rect> <mask id="mask_frete_top" fill="white"> <rect x="20.0674" y="2" width="9" height="8" rx="1"></rect> </mask> <rect x="20.0674" y="2" width="9" height="8" rx="1" stroke="#1E1E1E" stroke-width="3" mask="url(#mask_frete_top)"></rect> </g> <defs> <clipPath id="clip_frete_top"> <rect width="45" height="45" fill="white"></rect> </clipPath> </defs> </svg></div>
+      <div class="ti-text"><strong>Frete Grátis</strong><span>Para todo o Brasil</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip_garantia_top)"> <path d="M20.7539 2.20215C21.462 0.965925 23.2451 0.965924 23.9531 2.20215C24.8731 3.80886 26.9494 4.32109 28.5107 3.32617C29.7123 2.56036 31.2914 3.38866 31.3438 4.8125C31.4117 6.66283 33.0124 8.08131 34.8574 7.92578C36.2772 7.80606 37.2902 9.2735 36.6748 10.5586C35.8752 12.2285 36.6339 14.2276 38.3398 14.9473C39.6523 15.5011 39.8671 17.271 38.7256 18.123C37.2415 19.23 36.9833 21.3531 38.1592 22.7832C39.0643 23.8837 38.4316 25.5519 37.0244 25.7754C35.1961 26.0661 33.9819 27.8251 34.3584 29.6377C34.6484 31.0326 33.3136 32.2154 31.9639 31.7598C30.2097 31.1672 28.3154 32.1611 27.8066 33.9414C27.415 35.3112 25.6835 35.7381 24.7002 34.707C23.4223 33.3672 21.2847 33.3672 20.0068 34.707C19.0235 35.7381 17.2921 35.3112 16.9004 33.9414C16.3916 32.1611 14.4974 31.1672 12.7432 31.7598C11.3934 32.2154 10.0587 31.0326 10.3486 29.6377C10.7252 27.8251 9.5109 26.0661 7.68262 25.7754C6.27541 25.5519 5.64277 23.8837 6.54785 22.7832C7.72378 21.3531 7.46558 19.23 5.98145 18.123C4.83997 17.271 5.05476 15.5011 6.36719 14.9473C8.07314 14.2276 8.83181 12.2285 8.03223 10.5586C7.41681 9.2735 8.4298 7.80606 9.84961 7.92578C11.6946 8.08131 13.2953 6.66282 13.3633 4.8125C13.4156 3.38866 14.9948 2.56036 16.1963 3.32617C17.7577 4.32109 19.8339 3.80886 20.7539 2.20215Z" stroke="#1E1E1E" stroke-width="1.4"></path> <path d="M31.757 32C31.757 32 31.9742 43.8492 31.757 43.9815C31.4905 44.1439 28.2535 42.1294 28.2535 42.1294L23.2135 39.1281L17.8135 42.1294C17.8135 42.1294 14.3942 44.2169 13.9995 43.9815C13.6711 43.7856 13.9995 32 13.9995 32" stroke="#1E1E1E" stroke-width="1.4"></path> <circle cx="22.3535" cy="18.5" r="11.8" fill="#FEFEFE" stroke="#1E1E1E" stroke-width="1.4"></circle> <path d="M18.5457 22.25V14.33L19.0617 14.894H16.6497V13.85H19.7337V22.25H18.5457ZM25.0031 22.346C24.3471 22.346 23.7591 22.178 23.2391 21.842C22.7271 21.506 22.3191 21.018 22.0151 20.378C21.7191 19.738 21.5711 18.962 21.5711 18.05C21.5711 17.138 21.7191 16.362 22.0151 15.722C22.3191 15.082 22.7271 14.594 23.2391 14.258C23.7591 13.922 24.3471 13.754 25.0031 13.754C25.6511 13.754 26.2351 13.922 26.7551 14.258C27.2751 14.594 27.6831 15.082 27.9791 15.722C28.2751 16.362 28.4231 17.138 28.4231 18.05C28.4231 18.962 28.2751 19.738 27.9791 20.378C27.6831 21.018 27.2751 21.506 26.7551 21.842C26.2351 22.178 25.6511 22.346 25.0031 22.346ZM25.0031 21.278C25.4431 21.278 25.8271 21.158 26.1551 20.918C26.4911 20.678 26.7511 20.318 26.9351 19.838C27.1271 19.358 27.2231 18.762 27.2231 18.05C27.2231 17.338 27.1271 16.742 26.9351 16.262C26.7511 15.782 26.4911 15.422 26.1551 15.182C25.8271 14.942 25.4431 14.822 25.0031 14.822C24.5631 14.822 24.1751 14.942 23.8391 15.182C23.5031 15.422 23.2391 15.782 23.0471 16.262C22.8631 16.742 22.7711 17.338 22.7711 18.05C22.7711 18.762 22.8631 19.358 23.0471 19.838C23.2391 20.318 23.5031 20.678 23.8391 20.918C24.1751 21.158 24.5631 21.278 25.0031 21.278Z" fill="#1E1E1E"></path> </g> <defs> <clipPath id="clip_garantia_top"> <rect width="45" height="45" fill="white"></rect> </clipPath> </defs> </svg></div>
+      <div class="ti-text"><strong>Até 10 anos</strong><span>De garantia</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" stroke="#1E1E1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="39" height="27" rx="2.5"/><line x1="3" y1="19" x2="42" y2="19"/><rect x="9" y="28" width="11" height="5" rx="1"/></svg></div>
+      <div class="ti-text"><strong>Parcelamento</strong><span>Em até 10x sem juros</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M22.509 24.9976L31.7463 34.2349L27.0079 38.9734C24.5671 41.4141 20.6098 41.4141 18.169 38.9734L13.3512 34.1555L22.509 24.9976Z" stroke="#1E1E1E" stroke-width="1.5"></path> <path d="M22.509 19.4558L31.7463 10.2185L27.0079 5.48007C24.5671 3.0393 20.6098 3.03929 18.169 5.48007L13.3512 10.2979L22.509 19.4558Z" stroke="#1E1E1E" stroke-width="1.5"></path> <path d="M23.4721 22.1388L33.7058 32.3725L39.5201 26.5582C41.9608 24.1175 41.9606 20.1602 39.5201 17.7194L33.7058 11.9051L23.4721 22.1388Z" stroke="#1E1E1E" stroke-width="1.5"></path> <path d="M21.5279 22.1388L11.2942 32.3725L5.47989 26.5582C3.0392 24.1175 3.03937 20.1602 5.47989 17.7194L11.2942 11.9051L21.5279 22.1388Z" stroke="#1E1E1E" stroke-width="1.5"></path> </svg></div>
+      <div class="ti-text"><strong>10% OFF</strong><span>Pagando no PIX</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="breadcrumb" id="breadcrumb"></div>
+
+<div class="prod-wrap">
+
+<div class="thumb-col" id="thumbCol"></div>
+
+<div class="main-img-wrap" id="mainImgWrap">
+    <span class="frete-pill">🚚 FRETE GRÁTIS SUL E SUDESTE</span>
+    <img id="mainImg" src="" alt="">
+    <div class="zoom-btn">🔍</div>
+  </div>
+
+<div class="prod-info">
+    <div class="prod-title-row">
+      <h1 class="prod-title" id="prodTitle"></h1>
+      <button class="share-btn" title="Compartilhar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      </button>
+    </div>
+
+    <div class="prod-stars">
+      <span class="stars-purple">★★★★★</span>
+      <span class="review-link" id="reviewCount"></span>
+    </div>
+
+    <div class="prod-note" id="prodNote" style="display:none"></div>
+    <div class="prod-note-link" id="prodNoteLink" style="display:none"><span class="info-i">i</span><span>Ver mais informações sobre o produto</span></div>
+
+    <div class="ob-desc" id="obDesc"></div>
+
+    <div>
+      <div class="price-old-row">
+        <span class="price-old" id="priceOld"></span>
+        <span class="price-discount-pill" id="priceDiscount" style="display:none"></span>
+      </div>
+      <div class="price-new-row">
+        <span class="price-pix-main" id="priceNew"></span>
+        <span class="price-pix-label" id="pricePix"></span>
+      </div>
+      <div class="price-inst-line" id="priceInst"></div>
+    </div>
+
+<div class="var-row" id="colorRow">
+      <div class="var-label">Cor: <span id="colorName" style="font-weight:400;color:var(--gray-text)"></span></div>
+      <div class="swatch-grid" id="colorSwatches"></div>
+    </div>
+
+<div class="var-row" id="condRow">
+      <div class="var-label">Condição: <span style="font-weight:400;color:var(--gray-text)" id="condName">Bom</span></div>
+      <div class="swatch-grid">
+        <div class="cond-sw active" title="Bom" onclick="this.parentElement.querySelectorAll('.cond-sw').forEach(e=>e.classList.remove('active'));this.classList.add('active');document.getElementById('condName').textContent='Bom'"></div>
+      </div>
+    </div>
+
+<div>
+      <div class="var-label" style="margin-bottom:8px">Quantidade:</div>
+      <div class="qty-buy-row">
+        <div class="qty-wrap">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <input class="qty-num" id="qtyNum" type="text" value="1" readonly>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <div class="trust-pills">
+          <span class="trust-pill dark">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="11" r="8" fill="var(--purple)"/><circle cx="14" cy="11" r="8" stroke="#fff" stroke-width="1.5"/><text x="14" y="14.5" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Arial,sans-serif">6</text><path d="M9 17l-2 9 7-3 7 3-2-9" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            Até 6 anos de Garantia
+          </span>
+          <span class="trust-pill purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2" fill="currentColor"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            Atende a NR-17
+          </span>
+        </div>
+      </div>
+      <button class="btn-add-cart" onclick="addToCart(false)">Adicionar ao carrinho</button>
+    </div>
+
+<div class="share-row">
+      <span class="share-label">Compartilhar:</span>
+      <a href="#" class="share-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2.001c-5.514 0-9.998 4.484-9.998 9.998 0 1.76.461 3.413 1.268 4.85L2 22l5.283-1.383a9.953 9.953 0 0 0 4.716 1.185c5.514 0 9.998-4.484 9.998-9.998s-4.484-9.803-9.998-9.803z" fill="none" stroke="#25d366" stroke-width="1.5"/></svg>
+        WhatsApp
+      </a>
+      <a href="#" class="share-link" onclick="navigator.clipboard.writeText(location.href);this.textContent='✓ Copiado!';setTimeout(()=>this.textContent='Copiar link',2000);return false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copiar link
+      </a>
+    </div>
+
+<div class="ship-box">
+      <div class="ship-label">Calcular frete e prazo de entrega:</div>
+      <div class="ship-row">
+        <input class="ship-input" type="text" placeholder="Digite seu CEP" maxlength="9" id="cepInput">
+        <button class="ship-btn" onclick="calcFrete()">Calcular</button>
+      </div>
+      <div class="ship-result" id="freteResult"></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section-full" id="videoWrap" style="display:none;margin:0;padding:0;">
+  <div id="videoBox" style="position:relative;width:100%;padding-bottom:42%;overflow:hidden;background:#000;cursor:pointer;" onclick="playVideo()">
+    <img id="videoThumb" src="" alt="Ver vídeo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    <div id="videoPlayOverlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.2);transition:background .2s;">
+      <div style="width:88px;height:88px;border-radius:50%;background:#ff0000;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.4);">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-full" id="banner1Wrap" style="display:none">
+  <img id="banner1Img" src="" alt="" loading="lazy">
+</div>
+
+<div class="feat-grid-section" id="featGridWrap" style="display:none">
+  <div class="feat-grid" id="featGrid"></div>
+</div>
+
+<div class="section-full" id="banner2Wrap" style="display:none">
+  <img id="banner2Img" src="" alt="" loading="lazy">
+</div>
+
+<section class="about-section" id="aboutWrap" style="display:none">
+  <div class="about-text">
+    <h2 id="aboutTitle"></h2>
+    <div id="aboutBody"></div>
+  </div>
+  <div class="about-img">
+    <img id="aboutImg" src="" alt="" loading="lazy">
+  </div>
+</section>
+
+<section class="safety-section" id="safetyWrap" style="display:none">
+  <div class="safety-inner">
+    <h2 id="safetyTitle"></h2>
+    <div class="safety-logos">
+      <img src="https://loja.elements.com.br/cdn/shop/t/107/assets/nr17_logo.png?v=141635272616254507061772115082" alt="NR-17">
+      <img src="https://cdn.shopify.com/s/files/1/0710/6638/6731/files/bifma_logo_7a211855-95fa-476e-aa3d-ce358175fa36.png?v=1762973046" alt="BIFMA">
+    </div>
+    <p id="safetyText"></p>
+  </div>
+</section>
+
+<section class="tabs-section">
+  <div class="tabs-nav">
+    <button class="tab-btn active" onclick="switchTab('specs',this)">Especificações</button>
+    <button class="tab-btn" onclick="switchTab('adj',this)">Ajustes</button>
+    <button class="tab-btn" onclick="switchTab('medidas',this)">Medidas</button>
+    <button class="tab-btn" onclick="switchTab('warranty',this)">Garantia Open Box</button>
+  </div>
+  <div class="tab-panel active" id="tab-specs"><div class="specs-grid" id="specsTable"></div></div>
+  <div class="tab-panel" id="tab-adj"><div class="adj-grid" id="adjGrid"></div></div>
+  <div class="tab-panel" id="tab-medidas"><div class="medidas-wrap"><img id="medidasImg" src="" alt="Medidas" loading="lazy"></div></div>
+  <div class="tab-panel" id="tab-warranty">
+    <div class="warranty-box">
+      <h3>⚠️ Garantia Open Box — 90 dias</h3>
+      <p>Produtos Open Box possuem <strong>90 dias de garantia</strong> contra defeitos de fabricação.</p>
+      <p style="margin-top:8px"><strong>Não cobertos:</strong></p>
+      <ul>
+        <li>Marcas estéticas e arranhões em plásticos</li>
+        <li>Danos em tecido, couro ou malha</li>
+        <li>Desgaste natural ou uso inadequado</li>
+      </ul>
+      <p style="margin-top:10px">Suporte: <strong>atendimento@elements.com.br</strong> | <strong>0800 067 0017</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <h2 id="reviewsTitle"></h2>
+  <div class="reviews-grid" id="reviewsGrid"></div>
+</section>
+
+<section class="related-section">
+  <h2>Outros clientes compraram junto</h2>
+  <div class="related-grid" id="relatedGrid"></div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="openbox.html">Open Box</a></li>
+          <li><a href="#">A Elements</a></li>
+          <li><a href="#">Venda Corporativa | Para Empresas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Políticas</h4>
+        <ul>
+          <li><a href="#">Política de Pontos</a></li>
+          <li><a href="#">Política de Indicação</a></li>
+          <li><a href="#">Política de Entrega</a></li>
+          <li><a href="#">Política de Cookies</a></li>
+          <li><a href="#">Política de Garantia</a></li>
+          <li><a href="#">Política de Pagamento</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Política de Entrega Expressa</a></li>
+          <li><a href="#">Política de Troca e Devolução</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">Comparar Modelos</a></li>
+          <li><a href="guia-de-compras.html">Guia de Compras</a></li>
+          <li><a href="#">Onde Comprar</a></li>
+          <li><a href="#">Central de Ajuda</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Fale conosco</h4>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          0800 067 0017
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          (48) 3374-6010
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          atendimento@elements.com.br
+        </div>
+        <div class="footer-hour-title">Horário de atendimento</div>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.7);margin-bottom:14px">Segunda à sexta das 09:00 às 18:00</p>
+        <a href="#" class="solicitar-btn">Solicitar Atendimento</a>
+      </div>
+      <div class="footer-col">
+        <h4>Baixe nosso aplicativo</h4>
+        <div class="app-badges">
+          <a href="#" class="app-badge"><span class="ab-icon"></span><span><small>Disponível na</small><strong>App Store</strong></span></a>
+          <a href="#" class="app-badge"><span class="ab-icon">▶</span><span><small>Disponível na</small><strong>Google Play</strong></span></a>
+        </div>
+        <div class="footer-pay-title">Pagamento</div>
+        <div class="pay-row">
+          <span class="pay-badge">AMEX</span>
+          <span class="pay-badge">ELO</span>
+          <span class="pay-badge">MASTER</span>
+          <span class="pay-badge">VISA</span>
+          <span class="pay-badge">PIX</span>
+        </div>
+        <div class="footer-cert-title">Certificados de segurança</div>
+        <div class="cert-row">
+          <span class="cert-badge">Shopify Secure</span>
+          <span class="cert-badge">GeoTrust</span>
+          <span class="cert-badge">PCI</span>
+          <span class="cert-badge">Google</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026, Centro de Tecnologia Elements - CNPJ 25.098.466/0001-00. Todos os direitos reservados.</p>
+    </div>
+    <div class="footer-tagline">Viva sem medo!</div>
+  </div>
+</footer>
+
+<div class="sticky-buy" id="stickyBuy">
+  <div class="sticky-buy-img"><img id="stickyBuyImg" src="" alt=""></div>
+  <div class="sticky-buy-info">
+    <div class="sticky-buy-name" id="stickyBuyName"></div>
+    <div class="sticky-buy-price"><strong id="stickyBuyPrice"></strong><span id="stickyBuyPix"></span></div>
+    <div class="sticky-buy-inst" id="stickyBuyInst"></div>
+  </div>
+  <div class="sticky-buy-qty">
+    <button type="button" onclick="stickyQty(-1)">−</button>
+    <input id="stickyQtyNum" type="text" value="1" readonly>
+    <button type="button" onclick="stickyQty(1)">+</button>
+  </div>
+  <button class="sticky-buy-btn" onclick="addToCart(true)">Adicionar ao Carrinho</button>
+</div>
+
+<div class="fab-wrap"><a class="fab-wa" href="#">💬</a><a id="btt" href="#">↑</a></div>
+
+<script>
+const CDN='https://loja.elements.com.br/cdn/shop/files/';
+
+const PRODUCTS={
+  sophy:{
+    title:'Cadeira Ergonômica Elements Sophy',
+    discount:'20% OFF',
+    priceOld:'R$ 3.500,00',
+    priceNew:'R$ 2.799,00',
+    pricePix:'R$ 2.519,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 2.799,00 em <strong>10x</strong> sem juros de R$ 310,00',
+    reviews:99,
+    note:'Agora, alguns dos modelos não estão mais disponíveis no site e são exclusivos de parceiros. Ainda assim, você tem o benefício de garantia Elements.',
+    obDesc:'',
+    // colors com imagens associadas para troca funcionar
+    colors:[{name:'Azul',bg:'#1e3a8a',images:[CDN+'sophy_azul_vista_0002.png?v=1778700207&width=900',CDN+'sophy_azul_vista_0001.png?v=1778700207&width=900',CDN+'sophy_azul_vista_0005.png?v=1778700207&width=900',CDN+'sophy_azul_vista_0006.png?v=1778700207&width=900',CDN+'Cadeira-ergonomica-Sophy-Ambientada_copia.jpg?v=1776388463&width=900',CDN+'Cadeira-Sophy-medidas-19.jpg?v=1776388463&width=900']},{name:'Grafite',bg:'#444',images:[CDN+'sophy_grafite_vista_0004.png?v=1778700207&width=900',CDN+'sophy_grafite_vista_0006.png?v=1778700207&width=900',CDN+'sophy_grafite_vista_0007.png?v=1778700207&width=900',CDN+'Cadeira-ergonomica-Sophy-Black-1.jpg?v=1776388463&width=900',CDN+'Cadeira-ergonomica-Sophy-Black-2.jpg?v=1776388463&width=900',CDN+'Cadeira-ergonomica-Sophy-Black-3.jpg?v=1776388463&width=900',CDN+'Cadeira-Sophy-medidas-19.jpg?v=1776388463&width=900']}],
+    videoId:'R4k-c4wnKgk',
+    banner1:null,
+    featureImgs:[],
+    banner2:null,
+    medidasImg:CDN+'Cadeira-ergonomica-Sophy-Dimencoes.webp?width=900',
+    specs:[['Material do encosto','Mesh Premium'],['Revestimento apoio de cabeça','Mesh Premium'],['Material do assento','Tela mesh premium'],['Estrutura','Nylon injetado'],['Apoio de cabeça','Ajuste de altura, profundidade e angulação'],['Almofada dos braços','Pu injetado'],['Estrutura braços','Nylon'],['Mecanismo','Multifuncional'],['Cilindro de gás','80mm - Classe 4'],['Base','Piramidal com reforço diamantado'],['Rodas','Nylon especial - 60 mm'],['Revestimento','Mesh Premium'],['Pistão','Classe 4'],['Peso (Com suporte)','20,5 Kg'],['Peso suportado','150 kg'],['Altura máxima recomendada','1,95 m'],['Garantia Estendida','2 Anos'],['Certificação','BIFMA / NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça',desc:'7 níveis e 4 posições de ângulo'},{icon:'📐',title:'Encosto 150°',desc:'Trava em qualquer posição'},{icon:'⬆️',title:'Altura do assento',desc:'50 a 57 cm'},{icon:'↔️',title:'Profundidade',desc:'46 a 51 cm'},{icon:'🦷',title:'Lombar',desc:'Tensão ajustável'},{icon:'💪',title:'Braços 4D',desc:'Altura, largura, profundidade e ângulo'}],
+    aboutTitle:'Máxima Robustez',
+    aboutBody:'<p>Com um design moderno e elegante, a <strong>Sophy</strong> é confeccionada com materiais de alta qualidade, ideal para ambientes de trabalho, como escritórios, home office e coworkings.</p><p style="font-weight:800;color:#111;margin-bottom:4px">Disponível em 2 cores</p><div class="about-swatches"><span class="sw-mini" style="background:#8a8a8a"></span><span class="sw-mini" style="background:#111"></span></div><p style="font-weight:800;color:#111;margin-bottom:2px">Revestimento</p><p style="font-size:.84rem!important;color:#555;margin-top:0">(Apoio de cabeça, encosto e assento)</p><p><strong>O Mesh</strong> na sua composição possui Nylon e Poliester</p>',
+    aboutImg:CDN+'sophy_azul_vista_0005.png?v=1778700207&width=900',
+    safetyTitle:'Sinônimo de Segurança',
+    safetyText:'<strong>A Cadeira ergonômica Sophy</strong> possui <strong>certificação BIFMA</strong> e <strong>está em conformidade com os requisitos da norma NR-17</strong>. Isso garante que o produto foi desenvolvido seguindo padrões reconhecidos de qualidade, segurança e ergonomia, oferecendo suporte adequado para reduzir desconfortos e prevenir lesões causadas por postura inadequada.',
+    reviewsList:[{name:'Douglas Stanczyk',stars:5,title:'Cadeira confortável e fácil montagem',text:'Cadeira muito boa e de fácil montagem! Montei ela em menos de 10 min, manual, parafusos e chave bem organizados! Excelente!'},{name:'Orides',stars:5,title:'Showroom com experiência e produto ótimo',text:'Fui até o showroom da Elements para experimentar a cadeira. Depois do ótimo atendimento, tomei a minha decisão e comprei a Sophy. Não me arrependo.'},{name:'Valterzab',stars:5,title:'Braço super funcional',text:'Os braços 4D fazem toda a diferença. Posicionamento perfeito para o trabalho.'},{name:'Anônimo',stars:5,title:'Ótima',text:'A qualidade dos materiais é muito boa. Esteticamente muito bonita. Recomendo.'},{name:'Adrian Pereira de Souza Matos',stars:5,title:'Cadeira excelente',text:'Confortável, bem construída. Vale cada centavo. Recomendo demais.'}],
+  },
+  magna:{
+    title:'Cadeira Gamer Magna - Open Box – Preto / Bom',
+    discount:'19% OFF',
+    priceOld:'R$ 2.443,33',
+    priceNew:'R$ 2.199,00',
+    pricePix:'R$ 1.979,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 2.199,00 em <strong>10x</strong> sem juros de R$ 219,90',
+    reviews:3,
+    obDesc:'Os produtos <a href="#">Open Box</a> são itens revisados tecnicamente, 100% funcionais. Podem apresentar marcas de uso ou sinais de montagem.',
+    colors:[{name:'Grafite',bg:'#444',images:[CDN+'Cadeira-Magna-Grafite-1.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Grafite-2.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Grafite-3.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Grafite-4.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Grafite-5.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Grafite-6.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Grafite-7.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Grafite-8.jpg?v=1768325437&width=900',CDN+'Cadeira_Magna-ambientada.jpg?v=1770302132&width=900',CDN+'Cadeira-ergonomica-Magna-Dimencoes.webp?v=1768325437&width=900',CDN+'Cadeira_Magna-Destaques-19.jpg?v=1768325437&width=900',CDN+'Cadeira_Magna-Destaques-20.jpg?v=1768325437&width=900']},{name:'Preta',bg:'#111',images:[CDN+'Cadeira-Magna-Preta-10.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Preta-11.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Preta-12.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Preta-13.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Preta-14.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Preta-15.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Preta-16.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Preta-9.jpg?v=1768325437&width=900',CDN+'Cadeira-Magna-Grafite-1.jpg?v=1768325437&width=900',CDN+'Cadeira_Magna-ambientada.jpg?v=1770302132&width=900',CDN+'Cadeira-ergonomica-Magna-Dimencoes.webp?v=1768325437&width=900',CDN+'Cadeira_Magna-Destaques-19.jpg?v=1768325437&width=900']}],
+    videoId:'irUmLjGs9fE',
+    banner1:CDN+'Banner_Magna_LP.png?width=1920',featureImgs:[CDN+'Magna_Especs-52.png?width=900',CDN+'Magna_Especs-54.png?width=900',CDN+'Magna_Especs-55.png?width=900',CDN+'Magna_Especs-57.png?width=900'],banner2:null,
+    medidasImg:CDN+'Cadeira-ergonomica-Magna-Dimencoes.webp?width=900',
+    specs:[['Tipo','Cadeira Gamer'],['Encosto','Espuma D45 + couro sintético'],['Assento','Espuma D45'],['Base','Metal cromado'],['Rodízios','Nylon 60mm'],['Reclinação','até 160°'],['Pistão','Classe 4'],['Altura do assento','46–54 cm'],['Peso suportado','150 kg'],['Altura recomendada','até 1,95m'],['Peso líquido','22 kg'],['Certificação','NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça',desc:'Travesseiro cervical ajustável'},{icon:'📐',title:'Encosto 160°',desc:'Para descanso completo'},{icon:'⬆️',title:'Altura do assento',desc:'46 a 54 cm'},{icon:'💪',title:'Braços 3D',desc:'Altura, largura e ângulo'},{icon:'🦷',title:'Lombar',desc:'Almofada removível'},{icon:'↩️',title:'Rocking',desc:'Balanço com tensão ajustável'}],
+    reviewsList:[{name:'Marcos R.',stars:5,title:'Ótima gamer!',text:'Cadeira top para longas sessões. Confortável e bem construída.'},{name:'Felipe A.',stars:5,title:'Open Box impecável',text:'Chegou sem nenhum defeito. Economia real de 19%.'},{name:'Thiago L.',stars:4,title:'Muito boa',text:'Pequeno arranhão no encosto mas não compromete.'}],
+  },
+  'ob-albari':{
+    title:'Cadeira Ergonômica Elements Albari - Open Box – Cinza / Bom',
+    discount:'29% OFF',
+    priceOld:'R$ 1.387,78',
+    priceNew:'R$ 1.099,00',
+    pricePix:'R$ 989,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.099,00 em <strong>10x</strong> sem juros de R$ 109,90',
+    reviews:4,
+    obDesc:'Os produtos <a href="#">Open Box</a> são itens revisados tecnicamente, 100% funcionais. Podem apresentar marcas de uso ou sinais de montagem.',
+    colors:[
+      {name:'Preto',bg:'#111',images:[CDN+'cadeira-ergonomica-Albari-Preta.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-Preta-2.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-Preta-3.jpg?v=1769109953&width=900']},
+      {name:'Cinza',bg:'#8a8a8a',images:[CDN+'cadeira-ergonomica-Albari-cinza.jpg?v=1767903231&width=900',CDN+'cadeira-ergonomica-Albari-Ambientada.jpg?v=1769115380&width=900',CDN+'ALBARI-_Material_Encosto-100.jpg?v=1769115380&width=900']},
+    ],
+    banner1:null,
+    featureImgs:[CDN+'ALBARI-_Funcionalidade_Bracos_copia-100.jpg?v=1769115380&width=900',CDN+'ALBARI-_Funcionalidade_Encosto_copia_2-100.jpg?v=1769115380&width=900',CDN+'ALBARI-_Material_Encosto-100.jpg?v=1769115380&width=900',CDN+'ALBARI-_Funcionalidade_Assento_copia_3-100.jpg?v=1769115380&width=900'],
+    banner2:null,
+    medidasImg:CDN+'Albari_-_Cotas_-_Rev00.png?v=1765567104&width=900',
+    specs:[['Encosto','Malha respirável'],['Assento','Espuma D40'],['Apoio de cabeça','Ajustável'],['Estrutura','Nylon injetado'],['Base','Nylon'],['Rodízios','PU 60mm'],['Mecanismo','Reclinável 135°'],['Pistão','Classe 4'],['Altura do assento','44–54 cm'],['Largura do assento','48 cm'],['Peso suportado','130 kg'],['Peso recomendado','até 110 kg'],['Altura recomendada','até 1,85m'],['Peso líquido','17 kg'],['Certificação','NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça',desc:'Regulagem de altura'},{icon:'📐',title:'Encosto 135°',desc:'Reclinável com trava'},{icon:'⬆️',title:'Altura do assento',desc:'44 a 54 cm'},{icon:'💪',title:'Braços 1D',desc:'Altura ajustável'},{icon:'🦷',title:'Lombar',desc:'Suporte fixo integrado'},{icon:'🌬️',title:'Malha respirável',desc:'Maior ventilação'}],
+    reviewsList:[{name:'Ana C.',stars:5,title:'Excelente!',text:'Open Box chegou perfeita, sem defeitos visíveis.'},{name:'Roberto M.',stars:5,title:'Recomendo!',text:'Confortável e de fácil montagem.'},{name:'Carla S.',stars:4,title:'Muito boa',text:'Pequeno arranhão na base, funciona perfeitamente.'},{name:'Pedro H.',stars:5,title:'Top demais',text:'Acabou com minha dor nas costas.'}],
+  },
+  astra:{
+    title:'Cadeira Ergonômica Elements Astra - Open Box – Preto / Bom',
+    discount:'17% OFF',
+    priceOld:'R$ 1.087,78',
+    priceNew:'R$ 999,00',
+    pricePix:'R$ 899,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 999,00 em <strong>10x</strong> sem juros de R$ 99,90',
+    reviews:6,
+    obDesc:'Os produtos <a href="#">Open Box</a> são itens revisados tecnicamente, 100% funcionais. Podem apresentar marcas de uso ou sinais de montagem.',
+    colors:[
+      {name:'Branco & Cinza',bg:'linear-gradient(135deg,#fff 50%,#aaa 50%)',images:[CDN+'cadeira-de-escritorio-ergonomica-elements-astra-preta-e-cinza-06_eef76edc-4a7d-4b0d-9bc5-e99910133f99.png?v=1736514586&width=900',CDN+'cadeira-de-escritorio-ergonomica-elements-astra-branca-e-azul-06_bac55811-0b2f-4275-8417-b7fe47916ee2.png?v=1736514586&width=900']},
+      {name:'Preto',bg:'#111',images:[CDN+'Novo_Projeto_-_2024-12-04T164215.072_5cda1c99-f918-47bb-bbfb-2d6cacf9c136.jpg?v=1736514586&width=900',CDN+'cadeira-de-escritorio-ergonomica-elements-astra-preta-setup-03_3_af8fe747-d1d6-48f3-9e49-adb0d8409323.png?v=1741368451&width=900',CDN+'Astra_e_Mish_Ambientada_-_08-02-2024-21.jpg?v=1737720832&width=900']},
+      {name:'Cinza',bg:'#8a8a8a',images:[CDN+'cadeira-de-escritorio-ergonomica-elements-astra-preta-e-cinza-06_eef76edc-4a7d-4b0d-9bc5-e99910133f99.png?v=1736514586&width=900']},
+    ],
+    banner1:null,featureImgs:[CDN+'Designsemnome-2024-06-08T104457.275_add16666-7882-4997-9ee2-42515cff8d79.png?v=1753892990&width=900'],banner2:null,
+    medidasImg:CDN+'Novo_Projeto_-_2024-12-04T164653.680.jpg?v=1733341641&width=900',
+    specs:[['Encosto','Malha + espuma'],['Assento','Espuma D40'],['Apoio de cabeça','Ajustável'],['Estrutura','Nylon injetado'],['Base','Nylon'],['Rodízios','PU 60mm'],['Mecanismo','Reclinável 120°'],['Pistão','Classe 4'],['Altura do assento','43–52 cm'],['Largura do assento','46 cm'],['Peso suportado','120 kg'],['Peso recomendado','até 100 kg'],['Altura recomendada','até 1,80m'],['Peso líquido','15 kg'],['Certificação','NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça',desc:'Altura ajustável'},{icon:'📐',title:'Encosto 120°',desc:'Reclinável com trava'},{icon:'⬆️',title:'Altura do assento',desc:'43 a 52 cm'},{icon:'💪',title:'Braços 2D',desc:'Altura e ângulo'},{icon:'🦷',title:'Lombar',desc:'Almofada removível'},{icon:'🌬️',title:'Encosto combinado',desc:'Malha + espuma'}],
+    reviewsList:[{name:'Beatriz N.',stars:5,title:'Ótima cadeira!',text:'Chegou perfeita. Open Box sem nenhum defeito visível.'},{name:'Lucas P.',stars:5,title:'Recomendo',text:'Excelente para escritório.'},{name:'Renata M.',stars:5,title:'Compra certa',text:'Desconto real do Open Box. Produto impecável.'},{name:'Carlos A.',stars:4,title:'Muito boa',text:'Apenas arranhão na embalagem, produto perfeito.'},{name:'Fernanda L.',stars:5,title:'Amei!',text:'Bonita e confortável.'},{name:'Gabriel T.',stars:5,title:'Top',text:'Montagem fácil e desconto real.'}],
+  },
+  'astra-pro':{
+    title:'Cadeira Ergonômica Elements Astra Pro - Open Box – Preto / Bom',
+    discount:'16% OFF',
+    priceOld:'R$ 1.500,00',
+    priceNew:'R$ 1.399,00',
+    pricePix:'R$ 1.259,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.399,00 em <strong>10x</strong> sem juros de R$ 139,90',
+    reviews:4,
+    obDesc:'Os produtos <a href="#">Open Box</a> são itens revisados tecnicamente, 100% funcionais.',
+    colors:[
+      {name:'Preto',bg:'#111',images:[CDN+'cadeira-ergonomica-astra-pro-preta.jpg?v=1730387283&width=900',CDN+'cadeira-ergonomica-astra-pro-01.jpg?v=1740414539&width=900']},
+      {name:'Cinza',bg:'#aaa',images:[CDN+'cadeira-ergonomica-astra-pro-01.jpg?v=1740414539&width=900']},
+      {name:'Cinza & Branco',bg:'linear-gradient(135deg,#aaa 50%,#fff 50%)',images:[CDN+'cadeira-ergonomica-astra-pro-preta.jpg?v=1730387283&width=900']},
+    ],
+    banner1:null,featureImgs:[],banner2:null,
+    medidasImg:CDN+'cadeira-ergonomica-astra-pro-preta.jpg?v=1730387283&width=900',
+    specs:[['Encosto','Malha Premium'],['Assento','Espuma D45'],['Apoio de cabeça','3D ajustável'],['Estrutura','Alumínio + nylon'],['Base','Alumínio'],['Rodízios','PU silencioso 65mm'],['Mecanismo','Multifuncional 150°'],['Pistão','Classe 4'],['Altura do assento','46–55 cm'],['Profundidade do assento','46–51 cm'],['Peso suportado','140 kg'],['Peso recomendado','até 120 kg'],['Altura recomendada','até 1,90m'],['Peso líquido','19 kg'],['Certificação','BIFMA / NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça 3D',desc:'Altura, inclinação e rotação'},{icon:'📐',title:'Encosto 150°',desc:'Multifuncional com trava'},{icon:'⬆️',title:'Altura do assento',desc:'46 a 55 cm'},{icon:'↔️',title:'Profundidade',desc:'46 a 51 cm'},{icon:'🦷',title:'Lombar ajustável',desc:'Tensão e altura'},{icon:'💪',title:'Braços 4D',desc:'Altura, largura, profundidade e ângulo'}],
+    reviewsList:[{name:'Mariana O.',stars:5,title:'Upgrade total',text:'Muito mais confortável que a Astra.'},{name:'Diego C.',stars:5,title:'Excelente!',text:'Open Box perfeito. Economizei bem.'},{name:'Amanda R.',stars:4,title:'Muito boa',text:'Pequena marca no braço, funciona perfeitamente.'},{name:'Thiago B.',stars:5,title:'Recomendo',text:'Melhor investimento do home office.'}],
+  },
+  'vertta-pro':{
+    title:'Cadeira Ergonômica Elements Vertta Pro - Open Box – Cinza & Preto / Bom',
+    discount:'32% OFF',
+    priceOld:'R$ 2.499,90',
+    priceNew:'R$ 1.899,00',
+    pricePix:'R$ 1.709,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.899,00 em <strong>10x</strong> sem juros de R$ 189,90',
+    reviews:3,
+    obDesc:'Os produtos <a href="#">Open Box</a> são itens revisados tecnicamente, 100% funcionais.',
+    colors:[
+      {name:'Preta',bg:'#111',images:[CDN+'cadeira-de-escritorio-elements-vertta-pro-preta_6d181993-1861-401d-a1e6-db5084cffe5e.jpg?v=1737033159&width=900',CDN+'4_3f3b6c77-b550-4139-bbcb-aeed0d3c1d23.jpg?v=1737033159&width=900']},
+      {name:'Cinza',bg:'#8a8a8a',images:[CDN+'Novo_Projeto_-_2025-01-16T101211.496.jpg?v=1737033159&width=900',CDN+'Vertta_Pro_Cinza_e_Preto--11_copiar.png?v=1737033159&width=900',CDN+'Vertta_Pro_Cinza_e_Preto--10_copiar.png?v=1737033159&width=900',CDN+'Vertta_Pro_Cinza_e_Preto--8_copiar.png?v=1737033159&width=900']},
+    ],
+    banner1:null,
+    featureImgs:[CDN+'Vertta_Pro_Cinza_e_Preto--11_copiar.png?v=1737033159&width=900',CDN+'Vertta_Pro_Cinza_e_Preto--10_copiar.png?v=1737033159&width=900',CDN+'Vertta_Pro_Cinza_e_Preto--8_copiar.png?v=1737033159&width=900',CDN+'Vertta_Pro_Cinza_e_Preto--6_copiar.png?v=1737033159&width=900'],
+    banner2:null,
+    medidasImg:CDN+'Vertta_Pro_Cinza_e_Preto--3_copiar.png?v=1737033159&width=900',
+    specs:[['Encosto','Malha 3D Premium'],['Assento','Espuma D50'],['Apoio de cabeça','5D ajustável'],['Estrutura','Alumínio fundido'],['Base','Alumínio polido'],['Rodízios','PU silencioso 65mm'],['Mecanismo','Multifuncional 155°'],['Pistão','Classe 4, 5 cm'],['Altura do assento','46–57 cm'],['Largura do assento','52 cm'],['Profundidade do assento','46–53 cm'],['Peso suportado','150 kg'],['Peso recomendado','até 130 kg'],['Altura recomendada','até 1,95m'],['Peso líquido','22 kg'],['Certificação','BIFMA / NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça 5D',desc:'5 dimensões de ajuste'},{icon:'📐',title:'Encosto 155°',desc:'Trava contínua'},{icon:'⬆️',title:'Altura do assento',desc:'Pistão 5 cm, 46 a 57 cm'},{icon:'↔️',title:'Profundidade',desc:'46 a 53 cm'},{icon:'🦷',title:'Lombar 2D',desc:'Altura e tensão'},{icon:'💪',title:'Braços 5D',desc:'Altura, largura, profundidade, ângulo e rotação'}],
+    reviewsList:[{name:'Rodrigo M.',stars:5,title:'Top de linha!',text:'32% de desconto no Open Box é incrível.'},{name:'Isabela F.',stars:5,title:'Impecável',text:'Chegou como nova. Nenhum defeito.'},{name:'André P.',stars:5,title:'Vale muito',text:'Open Box perfeito. Muito satisfeito.'}],
+  },
+  aniara:{
+    title:'Cadeira Ergonômica Elements Aniara - Open Box – Cinza / Bom',
+    discount:'43% OFF',
+    priceOld:'R$ 4.943,33',
+    priceNew:'R$ 3.115,70',
+    pricePix:'R$ 2.804,15 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 3.115,70 em <strong>10x</strong> sem juros de R$ 311,57',
+    reviews:2,
+    obDesc:'Os produtos <a href="#">Open Box</a> são itens revisados tecnicamente, 100% funcionais.',
+    colors:[{name:'Cinza',bg:'#8a8a8a',images:[CDN+'cadeira-ergonomica-Aniara-Cinza-5_copia.png?v=1767634147&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-5_060e5269-2417-4d43-a455-38270c5471fa.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-6_ac980954-dc2c-4293-aca8-90b9c34349f8.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-7_e2e58e00-0289-4176-9c1b-70b9a3eb97a4.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-8_a4772229-ab9a-4496-9f21-b4818613c265.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Ambientada_copia.png?v=1767642615&width=900',CDN+'cadeira-ergonomica-Aniara-Ambientada.jpg?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Dimencoes.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-preto.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Vector-Branco-Verde-2.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Vector-Branco-Verde-3.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Vector-Roxo-Preto-4.png?v=1769189157&width=900']},{name:'Preto',bg:'#111',images:[CDN+'cadeira-ergonomica-Aniara-preto.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Vector-Roxo-Preto-4.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-5_copia.png?v=1767634147&width=900',CDN+'cadeira-ergonomica-Aniara-Ambientada_copia.png?v=1767642615&width=900',CDN+'cadeira-ergonomica-Aniara-Ambientada.jpg?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Dimencoes.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-5_060e5269-2417-4d43-a455-38270c5471fa.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-6_ac980954-dc2c-4293-aca8-90b9c34349f8.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-7_e2e58e00-0289-4176-9c1b-70b9a3eb97a4.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-8_a4772229-ab9a-4496-9f21-b4818613c265.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Vector-Branco-Verde-2.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Vector-Branco-Verde-3.png?v=1769189157&width=900']},{name:'Branco & Verde',bg:'linear-gradient(135deg,#fff 50%,#16a34a 50%)',images:[CDN+'cadeira-ergonomica-Vector-Branco-Verde-2.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Vector-Branco-Verde-3.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-5_copia.png?v=1767634147&width=900',CDN+'cadeira-ergonomica-Aniara-Ambientada_copia.png?v=1767642615&width=900',CDN+'cadeira-ergonomica-Aniara-Ambientada.jpg?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Dimencoes.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-5_060e5269-2417-4d43-a455-38270c5471fa.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-6_ac980954-dc2c-4293-aca8-90b9c34349f8.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-7_e2e58e00-0289-4176-9c1b-70b9a3eb97a4.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-8_a4772229-ab9a-4496-9f21-b4818613c265.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-preto.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Vector-Roxo-Preto-4.png?v=1769189157&width=900']},{name:'Roxo & Preto',bg:'linear-gradient(135deg,#6734ff 50%,#111 50%)',images:[CDN+'cadeira-ergonomica-Vector-Roxo-Preto-4.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-5_copia.png?v=1767634147&width=900',CDN+'cadeira-ergonomica-Aniara-Ambientada_copia.png?v=1767642615&width=900',CDN+'cadeira-ergonomica-Aniara-Ambientada.jpg?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Dimencoes.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-5_060e5269-2417-4d43-a455-38270c5471fa.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-6_ac980954-dc2c-4293-aca8-90b9c34349f8.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-7_e2e58e00-0289-4176-9c1b-70b9a3eb97a4.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-Cinza-8_a4772229-ab9a-4496-9f21-b4818613c265.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Aniara-preto.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Vector-Branco-Verde-2.png?v=1769189157&width=900',CDN+'cadeira-ergonomica-Vector-Branco-Verde-3.png?v=1769189157&width=900']}],
+    videoId:'n3Zo6wOpB0Q',
+    banner1:CDN+'Banner_Aniara_Video-8.png?width=1920',featureImgs:[CDN+'Aniara_Especs-24-100_614e7801-3f9e-4f5f-a97d-626ca4280e53.jpg?width=900',CDN+'CAniara_Especs-25-100.jpg?width=900',CDN+'CAniara_Especs-26-100.jpg?width=900',CDN+'CAniara_Especs-27-100.jpg?width=900'],banner2:null,
+    medidasImg:CDN+'Aniara_-_Cotas_-_Rev00-01_copiar.jpg?width=900',
+    specs:[['Encosto','Malha Premium ultra-respirável'],['Assento','Espuma D50 viscoelástica'],['Apoio de cabeça','4D totalmente articulado'],['Estrutura','Alumínio aeronáutico'],['Base','Alumínio polido 5 pontas'],['Rodízios','PU Premium 65mm'],['Mecanismo','Multifuncional 160°'],['Pistão','Classe 4, 6 cm'],['Altura do assento','44–58 cm'],['Largura do assento','54 cm'],['Profundidade do assento','46–54 cm'],['Peso suportado','160 kg'],['Peso recomendado','até 140 kg'],['Altura recomendada','até 1,95m'],['Peso líquido','25 kg'],['Certificação','BIFMA / NR-17 / ANSI']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça 4D',desc:'Altura, inclinação, lateral e profundidade'},{icon:'📐',title:'Encosto 160°',desc:'Trava contínua premium'},{icon:'⬆️',title:'Altura do assento',desc:'Pistão 6 cm, 44 a 58 cm'},{icon:'↔️',title:'Assento deslizante',desc:'46 a 54 cm'},{icon:'🦷',title:'Lombar Premium 3D',desc:'Altura, profundidade e tensão'},{icon:'💪',title:'Braços 5D',desc:'Altura, largura, profundidade, ângulo e rotação'}],
+    reviewsList:[{name:'Marcelo V.',stars:5,title:'A melhor do mercado',text:'43% de desconto e chegou praticamente nova.'},{name:'Cristiane B.',stars:5,title:'Simplesmente perfeita',text:'Produto impecável, entrega rápida.'}],
+  },
+  aiven:{
+    title:'Cadeira Ergonômica Elements Aiven',
+    discount:'13% OFF',
+    priceOld:'R$ 1.943,33',
+    priceNew:'R$ 1.699,00',
+    pricePix:'R$ 1.529,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.699,00 em <strong>10x</strong> sem juros de R$ 188,78',
+    reviews:142,
+    obDesc:'',
+    colors:[{name:'Cinza',bg:'#8a8a8a',images:[CDN+'cadeira-ergonomica-elements-Aiven-Cinzacopia.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Cinza-01.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Cinza-02.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-ambientada.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-dimencoes.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Maiyang-beige-3copia2.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Maiyang-beige-3copia.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Preta-24.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Preta-25.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Preta-26copia.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Preta-26.jpg?v=1767897609&width=900']},{name:'Preto',bg:'#111',images:[CDN+'cadeira-ergonomica-elements-Aiven-Preta-24.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Preta-25.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Preta-26copia.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Preta-26.jpg?v=1767897609&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Cinzacopia.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-ambientada.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-dimencoes.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Cinza-01.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Cinza-02.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Maiyang-beige-3copia2.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Maiyang-beige-3copia.jpg?v=1767897608&width=900']},{name:'Bege',bg:'#d4b896',images:[CDN+'cadeira-ergonomica-elements-Aiven-Maiyang-beige-3copia2.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Maiyang-beige-3copia.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Cinzacopia.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-ambientada.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-dimencoes.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Cinza-01.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Cinza-02.jpg?v=1767897628&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Preta-24.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Preta-25.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Preta-26copia.jpg?v=1767897608&width=900',CDN+'cadeira-ergonomica-elements-Aiven-Preta-26.jpg?v=1767897609&width=900']}],
+    videoId:'QHo1StRIRls',
+    banner1:CDN+'Banner_Cadeira_Arven-1-100.jpg?width=1920',
+    featureImgs:[CDN+'Aiven_especs-69-100.jpg?width=900',CDN+'Aiven_especs-71.png?width=900',CDN+'Aiven_especs-72.png?width=900',CDN+'Aiven_especs-74-100.jpg?width=900'],
+    banner2:null,
+    medidasImg:CDN+'cadeira-ergonomica-elements-Aiven-dimencoes.jpg?width=900',
+    specs:[['Encosto','Malha respirável'],['Assento','Espuma D45'],['Apoio de cabeça','Ajustável'],['Estrutura','Nylon injetado'],['Base','Nylon'],['Rodízios','PU 60mm'],['Mecanismo','Reclinável 135°'],['Pistão','Classe 4'],['Altura do assento','45–55 cm'],['Largura do assento','50 cm'],['Peso suportado','130 kg'],['Peso recomendado','até 110 kg'],['Altura recomendada','até 1,90m'],['Peso líquido','19 kg'],['Certificação','NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça',desc:'Altura ajustável'},{icon:'📐',title:'Encosto 135°',desc:'Reclinável com trava'},{icon:'⬆️',title:'Altura do assento',desc:'45 a 55 cm'},{icon:'💪',title:'Braços 3D',desc:'Altura, largura e ângulo'},{icon:'🦷',title:'Lombar',desc:'Suporte ajustável'},{icon:'🌬️',title:'Malha respirável',desc:'Ventilação contínua'}],
+    reviewsList:[{name:'Lucas A.',stars:5,title:'Cadeira excelente',text:'Custo-benefício imbatível. Confortável o dia todo.'},{name:'Marina S.',stars:5,title:'Recomendo!',text:'Acabamento bem feito e montagem fácil.'},{name:'Carlos B.',stars:4,title:'Muito boa',text:'Boa cadeira, pequena demora na entrega.'}],
+  },
+  samaia:{
+    title:'Cadeira Ergonômica Elements Samaia',
+    discount:'',
+    priceOld:'',
+    priceNew:'R$ 1.369,00',
+    pricePix:'R$ 1.232,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.369,00 em <strong>10x</strong> sem juros de R$ 152,12',
+    reviews:87,
+    obDesc:'',
+    colors:[{name:'Preto',bg:'#111',images:[CDN+'cadeira-ergonomica-Samaia-Preta.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-Preta-2.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-Preta-3.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-Preta-4.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-Branca_e_Cinza-5_copia_2.jpg?v=1768321825&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-8copia3.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-Dimencoes.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-5copia.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-6copia.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-7copia.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-8copia2.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-6.jpg?v=1771965615&width=900']},{name:'Cinza',bg:'#8a8a8a',images:[CDN+'cadeira-ergonomica-Samaia-Branca_e_Cinza-5_copia_2.jpg?v=1768321825&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-8copia3.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-5copia.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-6copia.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-7copia.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-8copia2.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-6.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-7.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-8.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-Cinza.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-Dimencoes.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-Preta.jpg?v=1771965615&width=900']},{name:'Branco e Cinza',bg:'linear-gradient(135deg,#fff 50%,#aaa 50%)',images:[CDN+'cadeira-ergonomica-Samaia-Branca_e_Cinza-5_copia_2.jpg?v=1768321825&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-8copia3.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-5copia.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-6copia.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-7copia.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-8copia2.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-6.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-7.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-BrancaeCinza-8.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-Dimencoes.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-Cinza.jpg?v=1771965615&width=900',CDN+'cadeira-ergonomica-Samaia-Preta.jpg?v=1771965615&width=900']}],
+    videoId:'t9gM6UTcUBQ',
+    banner1:CDN+'Banner_Site_Samaia-17_270623b2-3456-4456-b15a-548ced6d5974.png?width=1920',
+    featureImgs:[CDN+'SAMAIA-_Funcionalidade_Apoio_de_cabeca-100.jpg?width=900',CDN+'SAMAIA-_Funcionalidade_Apoio_de_lombar_copia-100.jpg?width=900',CDN+'SAMAIA-_Funcionalidade_Bracos_copia_2-100.jpg?width=900',CDN+'SAMAIA-_Funcionalidade_Encosto_copia_2-100.jpg?width=900'],
+    banner2:null,
+    medidasImg:CDN+'cadeira-ergonomica-Samaia-Dimencoes.jpg?width=900',
+    specs:[['Encosto','Malha respirável'],['Assento','Espuma D45'],['Apoio de cabeça','Ajustável'],['Estrutura','Nylon'],['Base','Nylon'],['Rodízios','PU 60mm'],['Mecanismo','Reclinável 130°'],['Pistão','Classe 4'],['Altura do assento','44–54 cm'],['Largura do assento','48 cm'],['Peso suportado','120 kg'],['Altura recomendada','até 1,85m'],['Peso líquido','17 kg'],['Certificação','NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça',desc:'Altura ajustável'},{icon:'📐',title:'Encosto 130°',desc:'Reclinável'},{icon:'⬆️',title:'Altura do assento',desc:'44 a 54 cm'},{icon:'💪',title:'Braços 2D',desc:'Altura e ângulo'},{icon:'🦷',title:'Lombar',desc:'Suporte fixo'},{icon:'🌬️',title:'Malha',desc:'Ventilação'}],
+    reviewsList:[{name:'Beatriz L.',stars:5,title:'Ótima!',text:'Excelente cadeira pelo preço.'},{name:'Felipe O.',stars:5,title:'Confortável',text:'Uso 8h por dia, ótima cadeira.'},{name:'Rafaela T.',stars:4,title:'Boa',text:'Boa cadeira, recomendo.'}],
+  },
+  'vertta-special':{
+    title:'Cadeira Ergonômica Elements Vertta Special',
+    discount:'20% OFF',
+    priceOld:'R$ 2.500,00',
+    priceNew:'R$ 1.999,00',
+    pricePix:'R$ 1.799,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.999,00 em <strong>10x</strong> sem juros de R$ 222,12',
+    reviews:64,
+    obDesc:'',
+    colors:[{name:'Preta',bg:'#111',images:[CDN+'Cadeira_Vertta_Special-Preta.webp?v=1764675157&width=900',CDN+'Cadeira-Ergonomica-Vertta-Special-Preta-25.webp?v=1770396590&width=900',CDN+'Cadeira-Ergonomica-Vertta-Special-Preta-26.webp?v=1770396590&width=900',CDN+'Cadeira_Vertta_Special-Preta_e_cinza.webp?v=1764108413&width=900',CDN+'Cadeira-Ergonomica-Vertta-Special-Preta-Cinza-28.webp?v=1764108413&width=900',CDN+'Cadeira-Ergonomica-Vertta-Special-Preta-Cinza-29.webp?v=1764108413&width=900',CDN+'Cadeira-ergonomica-Vertta-Pro_Ambientada-41_c2d33884-e40b-4e98-ac6f-ff9c22dd620e.webp?v=1764108413&width=900']},{name:'Cinza',bg:'#8a8a8a',images:[CDN+'Cadeira_Vertta_Special-Preta_e_cinza.webp?v=1764108413&width=900',CDN+'Cadeira-Ergonomica-Vertta-Special-Preta-Cinza-28.webp?v=1764108413&width=900',CDN+'Cadeira-Ergonomica-Vertta-Special-Preta-Cinza-29.webp?v=1764108413&width=900',CDN+'Cadeira_Vertta_Special-Preta.webp?v=1764675157&width=900',CDN+'Cadeira-Ergonomica-Vertta-Special-Preta-25.webp?v=1770396590&width=900',CDN+'Cadeira-Ergonomica-Vertta-Special-Preta-26.webp?v=1770396590&width=900',CDN+'Cadeira-ergonomica-Vertta-Pro_Ambientada-41_c2d33884-e40b-4e98-ac6f-ff9c22dd620e.webp?v=1764108413&width=900']}],
+    videoId:'irUmLjGs9fE',
+    banner1:CDN+'Banner_LP_Vertta_Special_Desk.png?width=1920',
+    featureImgs:[CDN+'Vertta_especs-60_d0a200b8-971b-4e66-995b-54f3c3c19029.png?width=900',CDN+'Vertta_Special_Especs_2655f912-cf03-4c6b-a7f4-f550d7007c32.png?width=900',CDN+'Vertta_especs-62_6315f9a4-e49a-4f0f-9828-607891da904e.png?width=900',CDN+'Vertta_especs-63_645f3231-cbbf-4714-9492-e6985f20eb42.png?width=900'],
+    banner2:null,
+    medidasImg:CDN+'Vertta_Special_-_Cotas_copiar02.jpg?width=900',
+    specs:[['Encosto','Malha 3D'],['Assento','Espuma D50'],['Apoio de cabeça','3D ajustável'],['Estrutura','Alumínio + nylon'],['Base','Nylon reforçado'],['Rodízios','PU silencioso 65mm'],['Mecanismo','Multifuncional 150°'],['Pistão','Classe 4'],['Altura do assento','46–56 cm'],['Largura do assento','52 cm'],['Peso suportado','140 kg'],['Altura recomendada','até 1,90m'],['Peso líquido','21 kg'],['Certificação','BIFMA / NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça 3D',desc:'Altura, inclinação e rotação'},{icon:'📐',title:'Encosto 150°',desc:'Trava contínua'},{icon:'⬆️',title:'Altura do assento',desc:'46 a 56 cm'},{icon:'💪',title:'Braços 4D',desc:'Altura, largura, profundidade e ângulo'},{icon:'🦷',title:'Lombar ajustável',desc:'Altura e tensão'},{icon:'🌬️',title:'Malha 3D',desc:'Conforto premium'}],
+    reviewsList:[{name:'Roberto C.',stars:5,title:'Excelente',text:'Vertta Special é top demais.'},{name:'Aline M.',stars:5,title:'Recomendo',text:'Cadeira premium, vale o preço.'},{name:'Diego F.',stars:5,title:'Top',text:'Material excelente, super confortável.'}],
+  },
+  eos:{
+    title:'Cadeira Ergonômica de Ajuste Elétrico Elements EOS',
+    discount:'13% OFF',
+    priceOld:'R$ 11.721,11',
+    priceNew:'R$ 10.226,25',
+    pricePix:'R$ 9.203,63 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 10.226,25 em <strong>10x</strong> sem juros de R$ 1.022,63',
+    reviews:42,
+    obDesc:'',
+    colors:[
+      {name:'Branco e Cinza',bg:'linear-gradient(135deg,#fff 50%,#aaa 50%)',images:[CDN+'cadeira-ergonomica-de-ajuste-eletrico-EOS-BrancoeCinza-8copia.jpg?width=900']},
+    ],
+    banner1:null,
+    featureImgs:[CDN+'ALBARI-_Funcionalidade_Bracos_copia-100.jpg?v=1769115380&width=900',CDN+'ALBARI-_Funcionalidade_Encosto_copia_2-100.jpg?v=1769115380&width=900',CDN+'ALBARI-_Material_Encosto-100.jpg?v=1769115380&width=900'],
+    banner2:null,
+    medidasImg:CDN+'cadeira-ergonomica-de-ajuste-eletrico-EOS-BrancoeCinza-8copia.jpg?width=900',
+    specs:[['Ajuste','Elétrico (motorizado)'],['Encosto','Malha Premium 3D'],['Assento','Memory foam'],['Apoio de cabeça','5D ajustável'],['Estrutura','Alumínio aeronáutico'],['Base','Alumínio polido'],['Rodízios','PU silencioso 65mm'],['Mecanismo','Multifuncional elétrico'],['Pistão','Elétrico Classe 4'],['Altura do assento','45–60 cm motorizado'],['Peso suportado','160 kg'],['Altura recomendada','até 2,00m'],['Peso líquido','32 kg'],['Certificação','BIFMA / NR-17']],
+    adjustments:[{icon:'⚡',title:'Ajuste elétrico',desc:'Motorizado por botão'},{icon:'🔧',title:'Apoio de cabeça 5D',desc:'5 dimensões de ajuste'},{icon:'📐',title:'Reclinação eletrônica',desc:'Trava em qualquer posição'},{icon:'⬆️',title:'Altura motorizada',desc:'45 a 60 cm'},{icon:'🦷',title:'Lombar Premium',desc:'Ajuste em 3 eixos'},{icon:'💪',title:'Braços 5D',desc:'Controle total do apoio'}],
+    reviewsList:[{name:'Eduardo M.',stars:5,title:'Topo de linha',text:'Ajuste elétrico é fantástico. Investimento que vale.'},{name:'Carolina F.',stars:5,title:'Premium total',text:'A EOS é referência em ergonomia.'}],
+  },
+  'lunari-fearless':{
+    title:'Cadeira Gamer Elements Lunari Fearless',
+    discount:'30% OFF',
+    priceOld:'R$ 2.700,00',
+    priceNew:'R$ 1.899,00',
+    pricePix:'R$ 1.709,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.899,00 em <strong>10x</strong> sem juros de R$ 211,00',
+    reviews:128,
+    obDesc:'',
+    colors:[{name:'Cinza',bg:'#8a8a8a',images:[CDN+'CadeiraLunariFearles-Ambientada-16.jpg?v=1768243314&width=900']},{name:'Preta',bg:'#111',images:[CDN+'CadeiraLunariFearles-Ambientada-16.jpg?v=1768243314&width=900']}],
+    videoId:'5D2AAP0wH7Q',
+    banner1:CDN+'Banner_Site_Lun_Fearless.jpg?width=1920',
+    featureImgs:[CDN+'Fearless_Especs-57.png?width=900',CDN+'Fearless_Especs-58.png?width=900',CDN+'Fearless_Especs-59.png?width=900',CDN+'Fearless_Especs-60.png?width=900'],
+    banner2:null,
+    medidasImg:CDN+'Fearless_Especs-60.png?width=900',
+    specs:[['Tipo','Cadeira Gamer'],['Encosto','Espuma D45 + tecido premium'],['Assento','Espuma D45'],['Base','Metal'],['Rodízios','Nylon 60mm'],['Reclinação','até 160°'],['Pistão','Classe 4'],['Altura do assento','46–54 cm'],['Peso suportado','150 kg'],['Altura recomendada','até 1,95m'],['Peso líquido','23 kg'],['Certificação','NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça',desc:'Almofada cervical'},{icon:'📐',title:'Encosto 160°',desc:'Reclinação total'},{icon:'⬆️',title:'Altura do assento',desc:'46 a 54 cm'},{icon:'💪',title:'Braços 3D',desc:'Altura, largura e ângulo'},{icon:'🦷',title:'Lombar',desc:'Almofada removível'},{icon:'↩️',title:'Rocking',desc:'Balanço ajustável'}],
+    reviewsList:[{name:'Pedro V.',stars:5,title:'Top demais',text:'Cadeira gamer com qualidade ergonômica.'},{name:'Larissa M.',stars:5,title:'Amei!',text:'Linda e super confortável.'},{name:'Bruno C.',stars:5,title:'Recomendo',text:'Lunari Fearless é referência.'}],
+  },
+
+lira:{
+    title:'Cadeira Ergonômica Elements Lira',
+    discount:'14% OFF',
+    priceOld:'R$ 1.044,44',
+    priceNew:'R$ 899,00',
+    pricePix:'R$ 809,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 899,00 em <strong>10x</strong> sem juros de R$ 99,89',
+    reviews:127,
+    obDesc:'',
+    colors:[
+      {name:'Cinza',bg:'#8a8a8a',images:[CDN+'cadeira-ergonomica-Lira-Cinza-8_copia_602df614-62c7-4948-a617-fb31b2f73b16.jpg?v=1777460430&width=900',CDN+'cadeira-ergonomica-Lira-Cinza-8_copia_602df614-62c7-4948-a617-fb31b2f73b16.jpg?v=1777460430&width=900']},
+      {name:'Preto',bg:'#111',images:[CDN+'cadeira-ergonomica-Lira-Cinza-8_copia_602df614-62c7-4948-a617-fb31b2f73b16.jpg?v=1777460430&width=900']},
+      {name:'Branco',bg:'#f0f0f0',images:[CDN+'cadeira-ergonomica-Lira-Cinza-8_copia_602df614-62c7-4948-a617-fb31b2f73b16.jpg?v=1777460430&width=900']},
+    ],
+    banner1:CDN+'ALBARI_BANNER_SITE_63.jpg?v=1776079746&width=1920',
+    featureImgs:[CDN+'ALBARI-_Funcionalidade_Bracos_copia-100.jpg?v=1769115380&width=900',CDN+'ALBARI-_Funcionalidade_Encosto_copia_2-100.jpg?v=1769115380&width=900',CDN+'ALBARI-_Material_Encosto-100.jpg?v=1769115380&width=900',CDN+'ALBARI-_Funcionalidade_Assento_copia_3-100.jpg?v=1769115380&width=900'],
+    banner2:null,
+    medidasImg:CDN+'cadeira-ergonomica-Lira-Cinza-8_copia_602df614-62c7-4948-a617-fb31b2f73b16.jpg?v=1777460430&width=900',
+    specs:[['Encosto','Malha respirável'],['Assento','Espuma D40'],['Apoio de cabeça','3D ajustável'],['Estrutura','Nylon injetado'],['Base','Nylon'],['Rodízios','PU 60mm'],['Mecanismo','Reclinável 130°'],['Pistão','Classe 4'],['Altura do assento','43–52 cm'],['Largura do assento','47 cm'],['Peso suportado','120 kg'],['Peso recomendado','até 100 kg'],['Altura recomendada','até 1,85m'],['Peso líquido','16 kg'],['Certificação','NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça 3D',desc:'Altura, inclinação e rotação'},{icon:'📐',title:'Encosto 130°',desc:'Reclinável com trava'},{icon:'⬆️',title:'Altura do assento',desc:'43 a 52 cm'},{icon:'💪',title:'Braços 2D',desc:'Altura e ângulo'},{icon:'🦷',title:'Lombar ajustável',desc:'Altura e tensão'},{icon:'🌬️',title:'Malha respirável',desc:'Ventilação contínua'}],
+    reviewsList:[{name:'Ana L.',stars:5,title:'Ótima entrada!',text:'Excelente para quem está começando no mundo ergonômico. Confortável e bem construída.'},{name:'Bruno T.',stars:5,title:'Recomendo muito',text:'Chegou rápida e a montagem foi bem simples. Ótimo custo-benefício.'},{name:'Camila R.',stars:4,title:'Muito boa',text:'Boa cadeira para o dia a dia. Sinto a diferença na postura.'}],
+  },
+  albari:{
+    title:'Cadeira Ergonômica Elements Albari',
+    discount:'21% OFF',
+    priceOld:'R$ 1.387,78',
+    priceNew:'R$ 1.099,00',
+    pricePix:'R$ 989,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.099,00 em <strong>10x</strong> sem juros de R$ 122,12',
+    reviews:214,
+    obDesc:'',
+    colors:[{name:'Preto',bg:'#111',images:[CDN+'cadeira-ergonomica-Albari-Preta.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-Preta-2.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-Preta-3.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-Preta-4.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-cinza.jpg?v=1767903231&width=900',CDN+'cadeira-ergonomica-Albari-Ambientada.jpg?v=1769115380&width=900',CDN+'cadeira-ergonomica-Albari-Ambientadacopia.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-BrancaeCinza.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-BrancaeCinza-10.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-BrancaeCinza-11.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-BrancaeCinza-12.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-branco_Cinza-7.jpg?v=1769109953&width=900']},{name:'Cinza',bg:'#8a8a8a',images:[CDN+'cadeira-ergonomica-Albari-cinza.jpg?v=1767903231&width=900',CDN+'cadeira-ergonomica-Albari-BrancaeCinza.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-BrancaeCinza-10.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-BrancaeCinza-11.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-BrancaeCinza-12.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-branco_Cinza-7.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-branco_Cinza.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-branco_Cinza-6.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-branco_Cinza-8.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-Ambientada.jpg?v=1769115380&width=900',CDN+'cadeira-ergonomica-Albari-Ambientadacopia.jpg?v=1769109953&width=900',CDN+'cadeira-ergonomica-Albari-Preta.jpg?v=1769109953&width=900']}],
+    videoId:'914U9-PzaGs',
+    banner1:CDN+'Banner_Albari_Video_LP-80.jpg?width=1920',
+    featureImgs:[CDN+'Albari_Especs-10_d0d61ab7-f319-4703-bf9a-1525cae9afb5.png?width=900',CDN+'Albari_Especs-11_5b19902f-c18f-4f67-833e-5aad64c36077.png?width=900',CDN+'Albari_Especs-12-100.jpg?width=900',CDN+'Albari_Especs-13-100.jpg?width=900'],
+    banner2:null,
+    medidasImg:CDN+'Albari_-_Cotas_-_Rev00.png?width=900',
+    specs:[['Encosto','Malha respirável'],['Assento','Espuma D45'],['Apoio de cabeça','Ajustável em altura'],['Estrutura','Nylon injetado'],['Base','Nylon'],['Rodízios','PU 60mm'],['Mecanismo','Reclinável 135°'],['Pistão','Classe 4'],['Altura do assento','44–54 cm'],['Largura do assento','48 cm'],['Peso suportado','130 kg'],['Peso recomendado','até 110 kg'],['Altura recomendada','até 1,85m'],['Peso líquido','17 kg'],['Certificação','NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça',desc:'Regulagem de altura'},{icon:'📐',title:'Encosto 135°',desc:'Reclinável com trava'},{icon:'⬆️',title:'Altura do assento',desc:'44 a 54 cm'},{icon:'💪',title:'Braços 4D',desc:'Altura, largura, profundidade e ângulo'},{icon:'🦷',title:'Lombar fixo',desc:'Suporte integrado ao encosto'},{icon:'🌬️',title:'Malha respirável',desc:'Ventilação durante todo o dia'}],
+    reviewsList:[{name:'Ana C.',stars:5,title:'Excelente!',text:'Muito confortável e de fácil montagem. Acabou com minhas dores nas costas.'},{name:'Roberto M.',stars:5,title:'Recomendo!',text:'Qualidade surpreendente para o preço. Vale cada centavo.'},{name:'Carla S.',stars:4,title:'Muito boa',text:'Cadeira ótima, só achei o apoio de braço um pouco curto.'},{name:'Pedro H.',stars:5,title:'Top demais',text:'Melhor compra do meu home office.'}],
+  },
+  serena:{
+    title:'Cadeira Ergonômica Elements Serena',
+    discount:'21% OFF',
+    priceOld:'R$ 1.776,67',
+    priceNew:'R$ 1.399,00',
+    pricePix:'R$ 1.259,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.399,00 em <strong>10x</strong> sem juros de R$ 155,45',
+    obDesc:'',
+    colors:[{name:'Preto',bg:'#111',images:[CDN+'cadeira-ergonomica-Serena-Preta-5.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Preta-6.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Preta-7.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Preta-8.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Cinza-4_copia.jpg?v=1769457243&width=900',CDN+'Cadeira_ergonomica_SERENA.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Cinza-1.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Cinza-2.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Cinza-3.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Cinza-4.jpg?v=1776695248&width=900']},{name:'Cinza',bg:'#8a8a8a',images:[CDN+'cadeira-ergonomica-Serena-Cinza-4_copia.jpg?v=1769457243&width=900',CDN+'cadeira-ergonomica-Serena-Cinza-1.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Cinza-2.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Cinza-3.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Cinza-4.jpg?v=1776695248&width=900',CDN+'Cadeira_ergonomica_SERENA.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Preta-5.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Preta-6.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Preta-7.jpg?v=1776695248&width=900',CDN+'cadeira-ergonomica-Serena-Preta-8.jpg?v=1776695248&width=900']}],
+    videoId:'_P_Q3HNnQ4g',
+    banner1:CDN+'Banner_Serena_LP-59_9b174605-3e67-453c-8a09-5d32bf14f06b.jpg?width=1920',
+    featureImgs:[CDN+'SERENA-_Funcionalidade_Apoio_de_cabeca.jpg?width=900',CDN+'SERENA_Funcionalidade_Assento.jpg?width=900',CDN+'SERENA-_Funcionalidade_Bracos.jpg?width=900',CDN+'SERENA-_Funcionalidade_Encosto_copia.jpg?width=900'],
+    banner2:null,
+    medidasImg:CDN+'Serena_-_Cotas_-_Rev00.png?width=900',
+    specs:[['Encosto','Malha 3D premium'],['Assento','Espuma D45'],['Apoio de cabeça','Encosto 12 níveis'],['Estrutura','Nylon reforçado'],['Base','Nylon'],['Rodízios','PU silencioso 60mm'],['Mecanismo','Multifuncional 145°'],['Pistão','Classe 4'],['Altura do assento','45–55 cm'],['Largura do assento','50 cm'],['Profundidade do assento','46–50 cm'],['Peso suportado','130 kg'],['Peso recomendado','até 120 kg'],['Altura recomendada','até 1,90m'],['Peso líquido','18 kg'],['Certificação','NR-17 / BIFMA']],
+    adjustments:[{icon:'🔧',title:'Encosto 12 níveis',desc:'Ajuste de inclinação em 12 posições'},{icon:'📐',title:'Reclinação 145°',desc:'Multifuncional com trava'},{icon:'⬆️',title:'Altura do assento',desc:'45 a 55 cm'},{icon:'↔️',title:'Profundidade',desc:'46 a 50 cm'},{icon:'🦷',title:'Lombar 2D',desc:'Altura e tensão ajustáveis'},{icon:'💪',title:'Braços 4D',desc:'Altura, largura, profundidade e ângulo'}],
+    aboutTitle:'Conforto contínuo para mentes em movimento.',
+    aboutBody:'<p><strong>A Cadeira Ergonômica Serena</strong> foi criada para quem busca equilíbrio entre design e bem-estar no dia a dia.</p><p>Possui assento com ajuste antropométrico (ajuste de profundidade que se adapta a diferentes comprimentos de perna). Já o encosto permite variar em momentos de foco ou relaxamento, com versatilidade de postura no reclino em 3 níveis com trava. Os braços são 3D que permitem o posicionamento para diversas atividades no setup. E para mobilidade silenciosa, as rodas são em PU de 6 cm que protegem o piso e facilitam o deslizar suave.</p><p>Com estética leve e materiais sustentáveis, ela oferece ergonomia avançada sem abrir mão da elegância. Serena é mais do que uma cadeira – é o espaço de clareza e presença que você merece.</p>',
+    aboutImg:CDN+'Serena_Banners_LP_1.jpg?v=1776688714&width=1200',
+    safetyTitle:'Sinônimo de Segurança',
+    safetyText:'<strong>A Cadeira ergonômica Serena</strong> possui <strong>certificação BIFMA</strong> e <strong>está em conformidade com os requisitos da norma NR-17</strong>. Isso garante que o produto foi desenvolvido seguindo padrões reconhecidos de qualidade, segurança e ergonomia, oferecendo suporte adequado para reduzir desconfortos e prevenir lesões causadas por postura inadequada.',
+    reviewsList:[{name:'Douglas Stanczyk',stars:5,title:'Cadeira confortável e facil montagem!',text:'Cadeira muito boa e de facil montagem! Montei ela em menos de 10 min, manual, parafusos e chave bem organizados! Excelente! Ah e a entrega muito antes do previsto no momento da compra!'},{name:'Orides',stars:5,title:'Showroom com experiência e produto ótimo',text:'Fui até o showroom da Elements para experimentar a cadeira, conhecer todas as funcionalidades na prática. Depois do ótimo atendimento da especialista Larissa, que me atendeu lindamente, tomei a minha decisão e comprei a Serena. Não me arrependo. Atendeu totalmente a minha necessidade.'},{name:'Anônimo',stars:5,title:'Ótima',text:'A qualidade dos materiais é muito boa. Esteticamente muito bonita. Ainda não usei para trabalhar para ter uma opinião sobre mais.. entregou tudo. Amei 🫶🏻 A montagem foi simples e bem guiada pelo manual.'}],
+    reviews:3,
+  },
+  rasala:{
+    title:'Cadeira Ergonômica Elements Rasala',
+    discount:'22% OFF',
+    priceOld:'R$ 2.054,44',
+    priceNew:'R$ 1.599,00',
+    pricePix:'R$ 1.439,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.599,00 em <strong>10x</strong> sem juros de R$ 177,67',
+    reviews:98,
+    obDesc:'',
+    colors:[{name:'Preto',bg:'#111',images:[CDN+'Cadeira-ergonomica-rasala-preta-1.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-preta-2.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-preta-3.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-preta-4.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-Cinzacopia.jpg?v=1773689324&width=900',CDN+'Cadeira-ergonomica-rasala-Ambientada_d7e7de62-eac6-44f8-86c1-aaa5f8340f83.jpg?v=1773689324&width=900',CDN+'Cadeira-ergonomica-rasala-Dimencoes_fb8b6305-d0ac-464d-95b3-f68e0f73f88e.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-Cinza.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-Cinza-11.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-Cinza-12.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-Cinza-13.jpg?v=1774613667&width=900']},{name:'Cinza',bg:'#8a8a8a',images:[CDN+'Cadeira-ergonomica-rasala-Cinzacopia.jpg?v=1773689324&width=900',CDN+'Cadeira-ergonomica-rasala-Cinza.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-Cinza-11.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-Cinza-12.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-Cinza-13.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-Ambientada_d7e7de62-eac6-44f8-86c1-aaa5f8340f83.jpg?v=1773689324&width=900',CDN+'Cadeira-ergonomica-rasala-Dimencoes_fb8b6305-d0ac-464d-95b3-f68e0f73f88e.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-preta-1.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-preta-2.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-preta-3.jpg?v=1774613667&width=900',CDN+'Cadeira-ergonomica-rasala-preta-4.jpg?v=1774613667&width=900']}],
+    videoId:'ZF0w16Pm5B0',
+    banner1:CDN+'Banner_Ppal_Cadeira_Rasala-21_f56c40ea-bdf7-410e-9fd9-019f66f7f044.webp?width=1920',
+    featureImgs:[CDN+'RASALA-_Funcionalidade_Apoio_de_cabeca_copia.jpg?width=900',CDN+'RASALA-_Funcionalidade_Assento_copia.jpg?width=900',CDN+'RASALA-_Funcionalidade_Encosto_copia_2.jpg?width=900',CDN+'RASALA_Funcionalidade_Encosto_copia_3.jpg?width=900'],
+    banner2:null,
+    medidasImg:CDN+'Cadeira-ergonomica-rasala-Dimencoes.jpg?width=900',
+    specs:[['Encosto','Malha premium'],['Assento','Espuma D60'],['Apoio de cabeça','4D ajustável'],['Estrutura','Alumínio + nylon'],['Base','Nylon reforçado'],['Rodízios','PU silencioso 65mm'],['Mecanismo','Multifuncional 150°'],['Pistão','Classe 4, 4,5 cm'],['Altura do assento','45–56 cm'],['Largura do assento','50 cm'],['Profundidade do assento','46–52 cm'],['Peso suportado','140 kg'],['Peso recomendado','até 130 kg'],['Altura recomendada','até 1,90m'],['Peso líquido','20 kg'],['Certificação','NR-17 / BIFMA']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça 4D',desc:'Altura, inclinação, lateral e profundidade'},{icon:'📐',title:'Encosto 150°',desc:'Multifuncional com trava contínua'},{icon:'⬆️',title:'Altura do assento',desc:'45 a 56 cm'},{icon:'↔️',title:'Profundidade',desc:'46 a 52 cm'},{icon:'🦷',title:'Lombar massagem',desc:'Massagem vibratória integrada'},{icon:'💪',title:'Braços 5D',desc:'Altura, largura, profundidade, ângulo e rotação'}],
+    reviewsList:[{name:'Daniel R.',stars:5,title:'Produto top!',text:'Nova Rasala é sensacional. O lombar com massagem faz diferença depois de longas horas.'},{name:'Fernanda O.',stars:5,title:'Amei demais',text:'Design lindo e muito confortável. Chegou bem embalada.'},{name:'Gustavo P.',stars:5,title:'Recomendo',text:'Melhor cadeira que já tive. Vale cada centavo.'}],
+  },
+  nimea:{
+    title:'Cadeira Ergonômica Elements Niméa',
+    discount:'29% OFF',
+    priceOld:'R$ 2.665,56',
+    priceNew:'R$ 1.899,00',
+    pricePix:'R$ 1.709,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.899,00 em <strong>10x</strong> sem juros de R$ 211,00',
+    reviews:276,
+    obDesc:'',
+    colors:[{name:'Preto',bg:'#111',images:[CDN+'CadeiraergonomicaNimeaPreta-1.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaPreta-2.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaPreta-3.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaPreta-4.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaPreta-5.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaPreta-6.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaPreta-7.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaCinza-10.jpg?v=1768243915&width=900',CDN+'cadeira-ergonomica-Nimea-Ambientada-15.jpg?v=1772108989&width=900',CDN+'cadeira-ergonomica-Nimea-dimencoes.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaCinza-8.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaCinza-9.jpg?v=1772040569&width=900']},{name:'Cinza',bg:'#8a8a8a',images:[CDN+'CadeiraergonomicaNimeaCinza-10.jpg?v=1768243915&width=900',CDN+'CadeiraergonomicaNimeaCinza-8.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaCinza-9.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaCinza-11.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaCinza-12.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaCinza-13.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaCinza-14.jpg?v=1772040569&width=900',CDN+'cadeira-ergonomica-Nimea-Ambientada-15.jpg?v=1772108989&width=900',CDN+'cadeira-ergonomica-Nimea-dimencoes.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaPreta-1.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaPreta-2.jpg?v=1772040569&width=900',CDN+'CadeiraergonomicaNimeaPreta-3.jpg?v=1772040569&width=900']}],
+    videoId:'x1pyk1KbuZM',
+    banner1:CDN+'Banner_Cadeira_Calira_copia_10.png?width=1920',
+    featureImgs:[CDN+'NIMEA-_Funcionalidade_Apoio_de_cabeca_8f87e598-b5c2-42ba-8059-5e301720500d.png?width=900',CDN+'NIMEA-_Funcionalidade_Bracos_72231e2e-d4c9-4e6a-bfdf-bd6c6428fec0.png?width=900',CDN+'NIMEA-_Funcionalidade_Encosto_copia_96f3f970-a3fb-4656-8da6-134e85b1eda5.png?width=900',CDN+'NIMEAI-_Funcionalidade_Encosto_copia_30c08e55-7bfb-48b7-9d87-13dfb3b935ca.png?width=900'],
+    banner2:null,
+    medidasImg:CDN+'cadeira-ergonomica-Nimea-dimencoes.jpg?width=900',
+    specs:[['Encosto','Malha Premium'],['Assento','Memory foam viscoelástico'],['Apoio de cabeça','4D ajustável'],['Estrutura','Alumínio fundido'],['Base','Alumínio polido'],['Rodízios','PU Premium 65mm'],['Mecanismo','Multifuncional 155°'],['Pistão','Classe 4, 5 cm'],['Altura do assento','46–57 cm'],['Largura do assento','52 cm'],['Profundidade do assento','46–53 cm'],['Peso suportado','150 kg'],['Peso recomendado','até 130 kg'],['Altura recomendada','até 1,95m'],['Peso líquido','22 kg'],['Certificação','BIFMA / NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça 4D',desc:'Altura, inclinação, lateral e profundidade'},{icon:'📐',title:'Encosto 155°',desc:'Trava contínua'},{icon:'⬆️',title:'Altura do assento',desc:'Pistão 5 cm, 46 a 57 cm'},{icon:'↔️',title:'Profundidade',desc:'46 a 53 cm'},{icon:'🦷',title:'Lombar tensão + altura',desc:'Dois eixos de regulagem'},{icon:'💪',title:'Braços 4D',desc:'Altura, largura, profundidade e ângulo'}],
+    reviewsList:[{name:'Juliana F.',stars:5,title:'Material excelente',text:'Acabamento impecável. A Niméa é robusta e bonita ao mesmo tempo.'},{name:'Marcos V.',stars:5,title:'Perfeita!',text:'Uso 12h por dia. Zero dores nas costas com a Niméa.'},{name:'Patrícia S.',stars:5,title:'Recomendo',text:'Entrega rápida, produto de qualidade. Superou expectativas.'},{name:'Diego A.',stars:4,title:'Ótima',text:'Só demorou alguns dias a mais, mas valeu a pena esperar.'}],
+  },
+  galatea:{
+    title:'Cadeira Ergonômica Elements Galatea',
+    discount:'28% OFF',
+    priceOld:'R$ 2.766,78',
+    priceNew:'R$ 1.999,00',
+    pricePix:'R$ 1.799,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.999,00 em <strong>10x</strong> sem juros de R$ 222,12',
+    reviews:451,
+    obDesc:'',
+    colors:[{name:'Branco & Cinza',bg:'linear-gradient(135deg,#fff 50%,#aaa 50%)',images:[CDN+'cadeira-ergonomica-Galatea-Preta-13_copia.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-ambientada_0ae14bf8-dee3-438c-ac44-a43df106ea41.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Dimencoes.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Preta-13.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Preta-14.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Preta-15copia.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Preta-15.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Cinza-7copia.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Cinza-7.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Cinza-8.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Cinza-9copia.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Cinza-9.jpg?v=1773691161&width=900']},{name:'Preta',bg:'#111',images:[CDN+'cadeira-ergonomica-Galatea-Preta-13_copia.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Preta-13.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Preta-14.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Preta-15copia.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Preta-15.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-ambientada_0ae14bf8-dee3-438c-ac44-a43df106ea41.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Dimencoes.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Cinza-7copia.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Cinza-7.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Cinza-8.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Cinza-9copia.jpg?v=1773691161&width=900',CDN+'cadeira-ergonomica-Galatea-Cinza-9.jpg?v=1773691161&width=900']}],
+    videoId:'1ZnfFEUgmwg',
+    banner1:CDN+'Banner_Cadeira_Galatea-12_4871ef68-7711-4c2c-a222-87f720ce651c.jpg?width=1920',
+    featureImgs:[CDN+'GALATEA-_Funcionalidade_altura_do_encosto_copia.jpg?width=900',CDN+'GALATEA-_Funcionalidade_Apoio_de_cabeca.jpg?width=900',CDN+'GALATEA-_Funcionalidade_Assento_copia.jpg?width=900',CDN+'GALATEA-_Funcionalidade_Bracos_copia.jpg?width=900'],
+    banner2:null,
+    medidasImg:CDN+'cadeira-ergonomica-Galatea-Dimencoes.jpg?width=900',
+    specs:[['Encosto','Malha 3D Premium'],['Assento','Espuma D60'],['Apoio de cabeça','4D ajustável'],['Estrutura','Alumínio fundido'],['Base','Alumínio polido 5 pontas'],['Rodízios','PU silencioso 65mm'],['Mecanismo','Multifuncional 155°'],['Pistão','Classe 4, 5 cm'],['Altura do assento','46–57 cm'],['Largura do assento','52 cm'],['Profundidade do assento','46–53 cm'],['Peso suportado','150 kg'],['Peso recomendado','até 130 kg'],['Altura recomendada','até 1,95m'],['Peso líquido','23 kg'],['Certificação','BIFMA / NR-17']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça 4D',desc:'Altura, inclinação, lateral e profundidade'},{icon:'📐',title:'Encosto 155°',desc:'Multifuncional com trava'},{icon:'⬆️',title:'Altura do assento',desc:'Pistão 5 cm, 46 a 57 cm'},{icon:'↔️',title:'Profundidade',desc:'46 a 53 cm'},{icon:'🦷',title:'Lombar massagem',desc:'Massagem vibratória integrada'},{icon:'💪',title:'Braços 6D',desc:'Máximo de ajustes disponíveis'}],
+    reviewsList:[{name:'Rafael S.',stars:5,title:'Melhor investimento',text:'Passo mais de 10h por dia no PC. Com a Galatea as dores nas costas sumiram.'},{name:'Ana Paula M.',stars:5,title:'Incrível',text:'A massagem lombar é um diferencial sensacional. Muito satisfeita.'},{name:'Carlos E.',stars:5,title:'Top!',text:'Qualidade premium com desconto de 28%. Chegou antes do prazo.'},{name:'Bianca T.',stars:5,title:'Amei',text:'Design elegante e muito confortável. Vale cada centavo.'}],
+  },
+  eterea:{
+    title:'Cadeira Ergonômica Elements Etérea',
+    discount:'23% OFF',
+    priceOld:'R$ 6.276,67',
+    priceNew:'R$ 4.829,90',
+    pricePix:'R$ 4.346,91 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 4.829,90 em <strong>10x</strong> sem juros de R$ 536,66',
+    reviews:312,
+    obDesc:'',
+    colors:[{name:'Preto',bg:'#111',images:[CDN+'cadeira-ergonomica-Eterea-preta-4_copia.jpg?v=1770844077&width=900',CDN+'cadeira-ergonomica-Eterea-Preta.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-preta-3.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-preta-2.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-preta-4.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-dimencoes_bd7566cd-9ed4-41bb-becf-81f2002dd841.png?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Cinza_88497cdc-f59b-4e53-88ea-1d57b141566b.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Cinza-11_d2d85470-55da-4791-9704-410ad55f289a.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Cinza-12_192ff79a-4530-4821-a02d-8307797aefd1.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Cinza-13_65cffcb6-2638-4660-8221-8712f1291472.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-ranco_c_Azul-5.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-ranco_c_Azul-6.jpg?v=1773774352&width=900']},{name:'Cinza',bg:'#8a8a8a',images:[CDN+'cadeira-ergonomica-Eterea-Cinza_88497cdc-f59b-4e53-88ea-1d57b141566b.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Cinza-11_d2d85470-55da-4791-9704-410ad55f289a.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Cinza-12_192ff79a-4530-4821-a02d-8307797aefd1.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Cinza-13_65cffcb6-2638-4660-8221-8712f1291472.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Cinza-12_64000694-dcb0-451a-92a1-e629199df65e.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-preta-4_copia.jpg?v=1770844077&width=900',CDN+'cadeira-ergonomica-Eterea-dimencoes_bd7566cd-9ed4-41bb-becf-81f2002dd841.png?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Preta.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-preta-3.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-preta-2.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-preta-4.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-ranco_c_Azul-5.jpg?v=1773774352&width=900']},{name:'Branco com Azul',bg:'linear-gradient(135deg,#fff 50%,#1e3a8a 50%)',images:[CDN+'cadeira-ergonomica-Eterea-preta-4_copia.jpg?v=1770844077&width=900',CDN+'cadeira-ergonomica-Eterea-dimencoes_bd7566cd-9ed4-41bb-becf-81f2002dd841.png?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Preta.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-preta-3.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-preta-2.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-preta-4.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Cinza_88497cdc-f59b-4e53-88ea-1d57b141566b.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Cinza-11_d2d85470-55da-4791-9704-410ad55f289a.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Cinza-12_192ff79a-4530-4821-a02d-8307797aefd1.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-Cinza-13_65cffcb6-2638-4660-8221-8712f1291472.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-ranco_c_Azul-5.jpg?v=1773774352&width=900',CDN+'cadeira-ergonomica-Eterea-ranco_c_Azul-6.jpg?v=1773774352&width=900']}],
+    videoId:'wTHfoHzowIw',
+    banner1:CDN+'Banner_Cadeira_Eterea-53_2d953de8-0602-4eab-819e-88916a379013.jpg?width=1920',
+    featureImgs:[CDN+'Eterea_Especs-5.jpg?width=900',CDN+'Eterea_Especs-6.jpg?width=900',CDN+'Eterea_Especs-6_copia_2.jpg?width=900',CDN+'Eterea_Especs-6_copia_9eb292fe-0e8a-4067-bf3c-365dad63274b.jpg?width=900'],
+    banner2:null,
+    medidasImg:CDN+'cadeira-ergonomica-Eterea-dimencoes_bd7566cd-9ed4-41bb-becf-81f2002dd841.png?width=900',
+    specs:[['Encosto','Malha Premium ultra-respirável'],['Assento','Memory foam viscoelástico premium'],['Apoio de cabeça','Encosto 12 níveis + 4D'],['Estrutura','Alumínio aeronáutico'],['Base','Alumínio polido 5 pontas'],['Rodízios','PU Premium silencioso 65mm'],['Mecanismo','Multifuncional 160°'],['Pistão','Classe 4, 6 cm'],['Altura do assento','44–58 cm'],['Largura do assento','54 cm'],['Profundidade do assento','46–55 cm'],['Peso suportado','160 kg'],['Peso recomendado','até 140 kg'],['Altura recomendada','até 1,95m'],['Peso líquido','26 kg'],['Certificação','BIFMA / NR-17 / ANSI']],
+    adjustments:[{icon:'🔧',title:'Encosto 12 níveis + 4D',desc:'Controle total sobre apoio cervical'},{icon:'📐',title:'Reclinação 160°',desc:'Trava contínua premium'},{icon:'⬆️',title:'Altura do assento',desc:'Pistão 6 cm, 44 a 58 cm'},{icon:'↔️',title:'Assento deslizante',desc:'46 a 55 cm de profundidade'},{icon:'🦷',title:'Lombar Premium 3D',desc:'Altura, profundidade e tensão'},{icon:'💪',title:'Braços 6D',desc:'Máximo controle ergonômico'}],
+    reviewsList:[{name:'Eduardo C.',stars:5,title:'A melhor cadeira que já usei',text:'Trabalho 12h por dia e a Etérea transformou minha rotina. Zero dores, postura perfeita.'},{name:'Mariana L.',stars:5,title:'Investimento que vale',text:'Cara, mas justifica cada centavo. Qualidade premium de verdade.'},{name:'Roberto F.',stars:5,title:'Simplesmente incrível',text:'Ganhou prêmio de design e agora entendo por quê. Produto extraordinário.'},{name:'Tatiana B.',stars:5,title:'Perfeita',text:'Comprei a Etérea e não me arrependo um segundo. Chegou impecável.'}],
+  },
+  calaena:{
+    title:'Cadeira Ergonômica de Massagem Elements Calaena',
+    discount:'23% OFF',
+    priceOld:'R$ 7.832,22',
+    priceNew:'R$ 5.999,00',
+    pricePix:'R$ 5.399,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 5.999,00 em <strong>10x</strong> sem juros de R$ 666,56',
+    reviews:187,
+    obDesc:'',
+    colors:[{name:'Preto',bg:'#111',images:[CDN+'cadeira-ergonomica-elements-Calaena-Kano-preta-1_copia.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-preta-1_be04be99-0570-4a16-b467-ab77adf23c16.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-preta-2_f8884ccb-339f-4af7-beda-b8a689e2f486.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-preta-3_ad44560c-bb18-43f0-9d5e-3e6c812d5b12.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-preta-4_0512eb60-9571-497f-be44-4b26c923b3ac.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Dimencoes.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-branca-5_b20196a9-db35-4d06-90c2-3f04dad85ae5.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-branca-6_5f22656a-8eae-4723-b7e8-0b494de34e63.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-branca-7_5a449845-4b6e-46cf-8db2-2cf82e099513.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-branca-8_47f973c8-06b6-498e-aacb-4cd3450de0b4.jpg?v=1775742618&width=900']},{name:'Cinza',bg:'#8a8a8a',images:[CDN+'cadeira-ergonomica-elements-Calaena-Kano-preta-1_copia.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Dimencoes.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-branca-5_b20196a9-db35-4d06-90c2-3f04dad85ae5.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-branca-6_5f22656a-8eae-4723-b7e8-0b494de34e63.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-branca-7_5a449845-4b6e-46cf-8db2-2cf82e099513.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-branca-8_47f973c8-06b6-498e-aacb-4cd3450de0b4.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-preta-1_be04be99-0570-4a16-b467-ab77adf23c16.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-preta-2_f8884ccb-339f-4af7-beda-b8a689e2f486.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-preta-3_ad44560c-bb18-43f0-9d5e-3e6c812d5b12.jpg?v=1775742618&width=900',CDN+'cadeira-ergonomica-elements-Calaena-Kano-preta-4_0512eb60-9571-497f-be44-4b26c923b3ac.jpg?v=1775742618&width=900']}],
+    videoId:'irUmLjGs9fE',
+    banner1:CDN+'Banner_Calaena_LP-44.png?width=1920',
+    featureImgs:[CDN+'CALAENA--_Funcionalidade_Apoio_de_cabeca.jpg?width=900',CDN+'CALAENA-_Funcionalidade_Apoio_de_lombar_copia_9f229ffd-ae5c-47e2-b5df-2aa5d15cc880.jpg?width=900',CDN+'CALAENA-_Funcionalidade_Bracos.jpg?width=900',CDN+'CALAENA-_Funcionalidade_Encosto.jpg?width=900'],
+    banner2:null,
+    medidasImg:CDN+'cadeira-ergonomica-elements-Calaena-Dimencoes.jpg?width=900',
+    specs:[['Encosto','Couro ecológico premium'],['Assento','Memory foam viscoelástico'],['Massagem','Sistema de massagem lombar integrado'],['Apoio de cabeça','4D ajustável'],['Estrutura','Alumínio aeronáutico'],['Base','Alumínio polido 5 pontas'],['Rodízios','PU Premium 65mm'],['Mecanismo','Multifuncional 160°'],['Pistão','Classe 4, 6 cm'],['Altura do assento','46–58 cm'],['Largura do assento','55 cm'],['Peso suportado','160 kg'],['Peso recomendado','até 140 kg'],['Altura recomendada','até 1,95m'],['Peso líquido','28 kg'],['Certificação','BIFMA / NR-17']],
+    adjustments:[{icon:'💆',title:'Massagem lombar',desc:'Sistema vibratório com 3 intensidades'},{icon:'🔧',title:'Apoio de cabeça 4D',desc:'Altura, inclinação, lateral e profundidade'},{icon:'📐',title:'Encosto 160°',desc:'Trava contínua para descanso'},{icon:'⬆️',title:'Altura do assento',desc:'Pistão 6 cm, 46 a 58 cm'},{icon:'🦷',title:'Lombar 3D premium',desc:'Altura, profundidade e tensão'},{icon:'💪',title:'Braços 6D',desc:'Controle total do apoio de braço'}],
+    reviewsList:[{name:'Rodrigo M.',stars:5,title:'A massagem faz toda a diferença',text:'Trabalho home office e a Calaena é simplesmente perfeita. A massagem lombar alivia muito a tensão.'},{name:'Isabela C.',stars:5,title:'Premium de verdade',text:'Material de altíssima qualidade. Couro macio e confortável. Chegou bem embalada.'},{name:'André F.',stars:5,title:'Vale o investimento',text:'Caro, mas entrega demais. O sistema de massagem funciona muito bem.'},{name:'Carolina S.',stars:4,title:'Muito boa',text:'Excelente cadeira. Só achei o manual de montagem um pouco confuso.'}],
+  },
+  egea:{
+    title:'Cadeira Ergonômica Elements Egea',
+    discount:'23% OFF',
+    priceOld:'R$ 7.793,00',
+    priceNew:'R$ 5.999,00',
+    pricePix:'R$ 5.399,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 5.999,00 em <strong>10x</strong> sem juros de R$ 666,56',
+    reviews:143,
+    obDesc:'',
+    colors:[{name:'Branco & Cinza',bg:'linear-gradient(135deg,#fff 50%,#aaa 50%)',images:[CDN+'cadeira-ergonomica-elements-Egea-Loctek-branca-cinza_copia.jpg?v=1772496455&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-branca-cinza.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-preta-3.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-ambientada.jpg?v=1772496455&width=900',CDN+'Cadeira_ergonomica_Alasia_copia-100.jpg?v=1772496455&width=900',CDN+'cadeira-ergonomica-elements-Egea-dimencoes.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-preta-2_copia.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-cinza-6_copia.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-cinza-7_copia.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-preta-3_copia.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-preta-4_copia.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-cinza-5_copia.jpg?v=1772496346&width=900']},{name:'Preta',bg:'#111',images:[CDN+'cadeira-ergonomica-elements-Egea-Loctek-preta-3.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-preta-2_copia.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-preta-3_copia.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-preta-4_copia.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-preta-2.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-preta-4.jpg?v=1771239649&width=900',CDN+'cadeira-ergonomica-elements-Egea-ambientada.jpg?v=1772496455&width=900',CDN+'Cadeira_ergonomica_Alasia_copia-100.jpg?v=1772496455&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-branca-cinza_copia.jpg?v=1772496455&width=900',CDN+'cadeira-ergonomica-elements-Egea-dimencoes.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-cinza-6_copia.jpg?v=1772496346&width=900',CDN+'cadeira-ergonomica-elements-Egea-Loctek-cinza-7_copia.jpg?v=1772496346&width=900']}],
+    videoId:'2tR6jhg9sjM',
+    banner1:CDN+'Banner_Cadeira_EGEA-7-100.jpg?width=1920',
+    featureImgs:[CDN+'Egea_Especs-127-100.jpg?width=900',CDN+'Egea_Especs-128-100.jpg?width=900',CDN+'Egea_Especs-129-100.jpg?width=900',CDN+'Egea_Especs-130-100.jpg?width=900'],
+    banner2:null,
+    medidasImg:CDN+'cadeira-ergonomica-elements-Egea-dimencoes.jpg?width=900',
+    specs:[['Encosto','Malha 3D ultra-premium'],['Assento','Espuma D60 premium'],['Apoio de cabeça','5D totalmente articulado'],['Lombar','Sistema 3D automático'],['Estrutura','Alumínio aeronáutico'],['Base','Alumínio polido 5 pontas'],['Rodízios','PU Premium 65mm'],['Mecanismo','Multifuncional 160°'],['Pistão','Classe 4, 6 cm'],['Altura do assento','46–58 cm'],['Largura do assento','54 cm'],['Profundidade do assento','46–55 cm'],['Peso suportado','160 kg'],['Peso recomendado','até 140 kg'],['Altura recomendada','até 1,95m'],['Peso líquido','27 kg'],['Certificação','BIFMA / NR-17 / ANSI']],
+    adjustments:[{icon:'🔧',title:'Apoio de cabeça 5D',desc:'5 dimensões de ajuste total'},{icon:'📐',title:'Encosto 160°',desc:'Trava contínua premium'},{icon:'⬆️',title:'Altura do assento',desc:'Pistão 6 cm, 46 a 58 cm'},{icon:'↔️',title:'Profundidade',desc:'46 a 55 cm'},{icon:'🦷',title:'Lombar 3D automático',desc:'Adapta-se automaticamente ao corpo'},{icon:'💪',title:'Braços 5D',desc:'Altura, largura, profundidade, ângulo e rotação'}],
+    reviewsList:[{name:'Henrique P.',stars:5,title:'Elite ergonômica',text:'A Egea é outro nível. O lombar automático é simplesmente incrível.'},{name:'Vanessa R.',stars:5,title:'Perfeita!',text:'Investimento que mudou minha qualidade de vida no trabalho.'},{name:'Fábio L.',stars:5,title:'Vale cada centavo',text:'Produto top de linha. Superou todas as minhas expectativas.'}],
+  },
+  vector:{
+    title:'Cadeira Ergogamer™ Elements Vector',
+    discount:'10% OFF no Pix',
+    priceOld:'R$ 6.165,56',
+    priceNew:'R$ 5.549,00',
+    pricePix:'R$ 4.994,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 6.165,56 em <strong>10x</strong> sem juros de R$ 616,56',
+    reviews:56,
+    obDesc:'',
+    colors:[{name:'Preto & Roxo',bg:'linear-gradient(135deg,#111 50%,#6734ff 50%)',images:[CDN+'02-_cadeira-ergonomica-Vector-Roxo-Preto-6_copia.jpg?v=1774891885&width=900',CDN+'02-_cadeira-ergonomica-Vector-Preto-Vermelho-9_copia.jpg?v=1774891885&width=900',CDN+'02-_cadeira-ergonomica-Vector-Preto-Vermelho-8.jpg?v=1774891885&width=900',CDN+'02-_cadeira-ergonomica-Vector-Preto-Vermelho-9.jpg?v=1774891885&width=900',CDN+'02-_cadeira-ergonomica-Vector-Roxo-Preto-5.jpg?v=1771511602&width=900',CDN+'02-_cadeira-ergonomica-Vector-Roxo-Preto-6.jpg?v=1771511602&width=900',CDN+'02-_cadeira-ergonomica-Vector-Preto-Vermelho-7.jpg?v=1771511602&width=900',CDN+'02-_cadeira-ergonomica-Vector-Roxo-Preto-4.jpg?v=1771511602&width=900',CDN+'cadeira-ergonomica-Vector-AMBIENTADA_copia_2-100.jpg?v=1774891885&width=900',CDN+'cadeira-ergonomica-Vector-Ambientada.png?v=1774891885&width=900',CDN+'Cadeira_gamer_vector_ambientada.png?v=1774891885&width=900',CDN+'02_cadeira-ergonomica-Vector-Branco-Verde_copia.jpg?v=1774891885&width=900']},{name:'Preto & Vermelho',bg:'linear-gradient(135deg,#111 50%,#c00 50%)',images:[CDN+'02-_cadeira-ergonomica-Vector-Roxo-Preto-6_copia.jpg?v=1774891885&width=900',CDN+'02-_cadeira-ergonomica-Vector-Preto-Vermelho-9_copia.jpg?v=1774891885&width=900',CDN+'02-_cadeira-ergonomica-Vector-Preto-Vermelho-8.jpg?v=1774891885&width=900',CDN+'02-_cadeira-ergonomica-Vector-Preto-Vermelho-9.jpg?v=1774891885&width=900',CDN+'02-_cadeira-ergonomica-Vector-Roxo-Preto-5.jpg?v=1771511602&width=900',CDN+'02-_cadeira-ergonomica-Vector-Roxo-Preto-6.jpg?v=1771511602&width=900',CDN+'02-_cadeira-ergonomica-Vector-Preto-Vermelho-7.jpg?v=1771511602&width=900',CDN+'02-_cadeira-ergonomica-Vector-Roxo-Preto-4.jpg?v=1771511602&width=900',CDN+'cadeira-ergonomica-Vector-AMBIENTADA_copia_2-100.jpg?v=1774891885&width=900',CDN+'cadeira-ergonomica-Vector-Ambientada.png?v=1774891885&width=900',CDN+'Cadeira_gamer_vector_ambientada.png?v=1774891885&width=900',CDN+'02_cadeira-ergonomica-Vector-Branco-Verde_copia.jpg?v=1774891885&width=900']},{name:'Cinza & Azul',bg:'linear-gradient(135deg,#aaa 50%,#1a6bb5 50%)',images:[CDN+'02-_cadeira-ergonomica-Vector-Roxo-Preto-6_copia.jpg?v=1774891885&width=900',CDN+'cadeira-ergonomica-Vector-AMBIENTADA_copia_2-100.jpg?v=1774891885&width=900',CDN+'cadeira-ergonomica-Vector-Ambientada.png?v=1774891885&width=900',CDN+'Cadeira_gamer_vector_ambientada.png?v=1774891885&width=900',CDN+'02-_cadeira-ergonomica-Vector-Preto-Vermelho-9_copia.jpg?v=1774891885&width=900',CDN+'02-_cadeira-ergonomica-Vector-Preto-Vermelho-8.jpg?v=1774891885&width=900',CDN+'02-_cadeira-ergonomica-Vector-Preto-Vermelho-9.jpg?v=1774891885&width=900',CDN+'02_cadeira-ergonomica-Vector-Branco-Verde_copia.jpg?v=1774891885&width=900',CDN+'02_cadeira-ergonomica-Vector-Branco-Verde.jpg?v=1774891885&width=900',CDN+'02_cadeira-ergonomica-Vector-Branco-Verde-2.jpg?v=1774891885&width=900',CDN+'cadeira-ergonomica-Vector-Branco-Verde-3_67149da5-8d9c-4ee7-a4e7-dd49c0447e65.jpg?v=1774891885&width=900',CDN+'02-_cadeira-ergonomica-Vector-Roxo-Preto-5.jpg?v=1771511602&width=900']}],
+    videoId:'Me1k3uBk2EM',
+    banner1:CDN+'Banner_Cadeira_Gamer_Vector-19-100_66f3dc66-71d6-47e1-81b1-3447e5fc3076.jpg?width=1920',
+    featureImgs:[CDN+'Vector_especs-108-100.jpg?width=900',CDN+'Vector_especs-109-100.jpg?width=900',CDN+'Vector_especs-110-100.jpg?width=900',CDN+'Vector_especs-112.png?width=900'],
+    banner2:null,
+    medidasImg:CDN+'Vector_especs-112.png?width=900',
+    specs:[['Encosto','Malha com ajuste lombar independente de altura'],['Assento','Malha com ajuste de altura e profundidade'],['Apoio de braço','6D com almofada PU'],['Reclinação','até 135° com trava em 4 níveis'],['Pistão','Classe 4'],['Rodízios','PU 60mm'],['Peso suportado','136 kg'],['Altura recomendada','até 1,85m'],['Altura total','115–130 cm'],['Peso líquido','22,75 kg'],['Certificação','BIFMA / NR-17']],
+    adjustments:[{icon:'💪',title:'Braços 6D',desc:'Altura, largura, profundidade, ângulo, rotação e inclinação'},{icon:'🔧',title:'Apoio de cabeça',desc:'Ajuste de altura e ângulo'},{icon:'📐',title:'Reclinação 135°',desc:'Trava em 4 níveis'},{icon:'🦷',title:'Lombar independente',desc:'Ajuste de altura independente do encosto'},{icon:'↔️',title:'Assento deslizante',desc:'Profundidade ajustável'},{icon:'🌬️',title:'Malha respirável',desc:'Encosto e assento em mesh para ventilação'}],
+    reviewsList:[{name:'Sílvio M.',stars:5,title:'Aguardando estoque',text:'Já tive a Vector anterior. Era excelente, aguardando a nova versão com ansiedade.'},{name:'Priscila N.',stars:4,title:'Ótima',text:'Produto incrível. Fiquei na fila de espera mas valeu.'},{name:'Gustavo A.',stars:5,title:'Top de linha',text:'A Vector é a melhor cadeira que já testei. Os braços 6D fazem toda a diferença.'}],
+  },
+  axion:{
+    title:'Braço Articulado para Monitor Elements Axion',
+    discount:'55% OFF',
+    priceOld:'R$ 665,56',
+    priceNew:'R$ 299,00',
+    pricePix:'R$ 269,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 299,00 em <strong>10x</strong> sem juros de R$ 33,23',
+    reviews:312,
+    obDesc:'',
+    colors:[
+      {name:'Cinza',bg:'#8a8a8a',images:['https://loja.elements.com.br/cdn/shop/files/Suporte_Monitor_Axion_-_Cinza-10.jpg?v=1770815647&width=900','https://loja.elements.com.br/cdn/shop/files/Suporte_Monitor_Axion_-_Cinza-10.jpg?v=1770815647&width=900']},
+      {name:'Preto',bg:'#111',images:['https://loja.elements.com.br/cdn/shop/files/Suporte_Monitor_Axion_-_Cinza-10.jpg?v=1770815647&width=900']},
+    ],
+    banner1:null,featureImgs:[],banner2:null,
+    medidasImg:'https://loja.elements.com.br/cdn/shop/files/Suporte_Monitor_Axion_-_Cinza-10.jpg?v=1770815647&width=900',
+    specs:[['Tipo','Braço articulado simples'],['Compatibilidade','Monitores 17"–32"'],['Suporte de peso','até 9 kg'],['Padrão VESA','75×75 / 100×100 mm'],['Ajuste vertical','±15 cm'],['Rotação','360°'],['Inclinação','-15° a +15°'],['Giro','180°'],['Fixação','Garra ou furo'],['Material','Alumínio + aço'],['Cor','Cinza / Preto'],['Certificação','REACH / RoHS']],
+    adjustments:[{icon:'↕️',title:'Ajuste vertical',desc:'±15 cm de movimentação'},{icon:'🔄',title:'Rotação 360°',desc:'Giro completo no eixo'},{icon:'↔️',title:'Articulação dupla',desc:'Extensão e retração livre'},{icon:'📐',title:'Inclinação',desc:'-15° a +15°'},{icon:'🔩',title:'Fixação',desc:'Garra ou furo na mesa'},{icon:'🖥️',title:'VESA 75/100',desc:'Compatível com a maioria dos monitores'}],
+    reviewsList:[{name:'Lucas P.',stars:5,title:'Libertou minha mesa',text:'O braço articulado é incrível. Liberou toda a superfície e melhorou a postura.'},{name:'Mariana S.',stars:5,title:'Fácil instalação',text:'Instalei em 10 minutos. Funciona perfeitamente com meu monitor 27".'},{name:'Diego C.',stars:4,title:'Muito bom',text:'Ótimo produto. Só achei a embalagem um pouco grande.'}],
+  },
+  aice:{
+    title:'Braço Articulado para Monitor Elements Aice',
+    discount:'30% OFF',
+    priceOld:'R$ 711,11',
+    priceNew:'R$ 499,00',
+    pricePix:'R$ 449,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 499,00 em <strong>10x</strong> sem juros de R$ 55,45',
+    reviews:198,
+    obDesc:'',
+    colors:[
+      {name:'Preto',bg:'#111',images:['https://loja.elements.com.br/cdn/shop/files/Suporte-monitor-AICE_Preto-10.jpg?v=1771595758&width=900','https://loja.elements.com.br/cdn/shop/files/Suporte-monitor-AICE_Preto-10.jpg?v=1771595758&width=900']},
+      {name:'Cinza',bg:'#8a8a8a',images:['https://loja.elements.com.br/cdn/shop/files/Suporte-monitor-AICE_Preto-10.jpg?v=1771595758&width=900']},
+    ],
+    banner1:null,featureImgs:[],banner2:null,
+    medidasImg:'https://loja.elements.com.br/cdn/shop/files/Suporte-monitor-AICE_Preto-10.jpg?v=1771595758&width=900',
+    specs:[['Tipo','Braço articulado premium simples'],['Compatibilidade','Monitores 17"–35"'],['Suporte de peso','até 12 kg'],['Padrão VESA','75×75 / 100×100 mm'],['Ajuste vertical','±20 cm'],['Rotação','360°'],['Inclinação','-20° a +20°'],['Gestão de cabos','Canal integrado'],['Fixação','Garra ou furo'],['Material','Alumínio aeronáutico'],['Cor','Preto / Cinza'],['Certificação','REACH / RoHS']],
+    adjustments:[{icon:'↕️',title:'Ajuste vertical',desc:'±20 cm com trava em qualquer posição'},{icon:'🔄',title:'Rotação 360°',desc:'Modo retrato ou paisagem'},{icon:'↔️',title:'Articulação dupla',desc:'Alcance de até 50 cm'},{icon:'📐',title:'Inclinação premium',desc:'-20° a +20°'},{icon:'🔌',title:'Gestão de cabos',desc:'Canal oculto integrado nos braços'},{icon:'🔩',title:'Fixação robusta',desc:'Garra reforçada ou furo na mesa'}],
+    reviewsList:[{name:'Fernanda L.',stars:5,title:'Premium de verdade',text:'O canal de cabos faz toda a diferença. Mesa muito mais organizada.'},{name:'Roberto A.',stars:5,title:'Excelente',text:'Suporta meu monitor 32" sem nenhum problema.'},{name:'Carla T.',stars:5,title:'Amei',text:'Muito mais sólido que outros braços que já tive.'}],
+  },
+  'axion-duplo':{
+    title:'Braço Articulado para Monitor Elements Axion Duplo',
+    discount:'45% OFF',
+    priceOld:'R$ 998,89',
+    priceNew:'R$ 549,00',
+    pricePix:'R$ 494,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 549,00 em <strong>10x</strong> sem juros de R$ 61,00',
+    reviews:241,
+    obDesc:'',
+    colors:[
+      {name:'Preto',bg:'#111',images:['https://loja.elements.com.br/cdn/shop/files/SuporteMonitorAxionDuo-preto-20.jpg?v=1769621583&width=900','https://loja.elements.com.br/cdn/shop/files/SuporteMonitorAxionDuo-preto-20.jpg?v=1769621583&width=900']},
+      {name:'Cinza',bg:'#8a8a8a',images:['https://loja.elements.com.br/cdn/shop/files/SuporteMonitorAxionDuo-preto-20.jpg?v=1769621583&width=900']},
+    ],
+    banner1:null,featureImgs:[],banner2:null,
+    medidasImg:'https://loja.elements.com.br/cdn/shop/files/SuporteMonitorAxionDuo-preto-20.jpg?v=1769621583&width=900',
+    specs:[['Tipo','Braço articulado duplo'],['Monitores','2 monitores simultâneos'],['Compatibilidade','17"–32" cada'],['Suporte de peso','até 9 kg cada braço'],['Padrão VESA','75×75 / 100×100 mm'],['Ajuste independente','Sim — cada braço é independente'],['Rotação','360° por braço'],['Fixação','Garra ou furo (base única)'],['Material','Alumínio + aço'],['Cor','Preto / Cinza'],['Certificação','REACH / RoHS']],
+    adjustments:[{icon:'🖥️',title:'2 monitores',desc:'Suporte independente para cada tela'},{icon:'↕️',title:'Ajuste vertical',desc:'±15 cm por braço'},{icon:'🔄',title:'Rotação 360°',desc:'Cada braço gira independentemente'},{icon:'↔️',title:'Articulação dupla',desc:'Posicionamento livre em qualquer ângulo'},{icon:'🔩',title:'Base única',desc:'Apenas um ponto de fixação na mesa'},{icon:'📐',title:'Inclinação',desc:'-15° a +15° em cada monitor'}],
+    reviewsList:[{name:'André M.',stars:5,title:'Setup duplo perfeito',text:'Finalmente meus dois monitores estão na altura certa. Liberou toda a mesa.'},{name:'Juliana R.',stars:5,title:'Vale demais',text:'45% de desconto em um produto tão bom. Não hesitei.'},{name:'Bruno K.',stars:4,title:'Ótimo',text:'Pequena dificuldade no ajuste do segundo braço, mas no fim ficou perfeito.'}],
+  },
+  'aice-duplo':{
+    title:'Braço Articulado para Monitor Elements Aice Duplo',
+    discount:'22% OFF',
+    priceOld:'R$ 1.148,72',
+    priceNew:'R$ 899,00',
+    pricePix:'R$ 809,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 899,00 em <strong>10x</strong> sem juros de R$ 99,89',
+    reviews:156,
+    obDesc:'',
+    colors:[
+      {name:'Cinza & Preto',bg:'linear-gradient(135deg,#8a8a8a 50%,#111 50%)',images:['https://loja.elements.com.br/cdn/shop/files/Suporte-AICE-Duplo-CinzaePreto-1.jpg?v=1768935765&width=900','https://loja.elements.com.br/cdn/shop/files/Suporte-AICE-Duplo-CinzaePreto-1.jpg?v=1768935765&width=900']},
+      {name:'Preto',bg:'#111',images:['https://loja.elements.com.br/cdn/shop/files/Suporte-AICE-Duplo-CinzaePreto-1.jpg?v=1768935765&width=900']},
+    ],
+    banner1:null,featureImgs:[],banner2:null,
+    medidasImg:'https://loja.elements.com.br/cdn/shop/files/Suporte-AICE-Duplo-CinzaePreto-1.jpg?v=1768935765&width=900',
+    specs:[['Tipo','Braço articulado duplo premium'],['Monitores','2 monitores simultâneos'],['Compatibilidade','17"–35" cada'],['Suporte de peso','até 12 kg cada braço'],['Padrão VESA','75×75 / 100×100 mm'],['Ajuste independente','Sim'],['Rotação','360° por braço'],['Gestão de cabos','Canal integrado em cada braço'],['Fixação','Garra ou furo'],['Material','Alumínio aeronáutico'],['Cor','Cinza & Preto / Preto'],['Certificação','REACH / RoHS']],
+    adjustments:[{icon:'🖥️',title:'2 monitores premium',desc:'Suporta até 12 kg cada'},{icon:'↕️',title:'Ajuste vertical',desc:'±20 cm por braço'},{icon:'🔄',title:'Rotação 360°',desc:'Modo retrato e paisagem'},{icon:'🔌',title:'Gestão de cabos',desc:'Canal oculto em cada braço'},{icon:'↔️',title:'Alcance ampliado',desc:'Até 55 cm de extensão por braço'},{icon:'🔩',title:'Base reforçada',desc:'Base única ultraestável'}],
+    reviewsList:[{name:'Paulo V.',stars:5,title:'Setup profissional',text:'O Aice Duplo elevou meu setup para outro nível. Acabamento premium.'},{name:'Daniela S.',stars:5,title:'Excelente',text:'Os canais de cabo são um diferencial enorme. Mesa totalmente organizada.'},{name:'Thiago B.',stars:5,title:'Recomendo',text:'Produto robusto e bonito. Vale o investimento.'}],
+  },
+  'onix-preto':{
+    title:'Suporte de Notebook Elements Onix — Preto',
+    discount:'55% OFF',
+    priceOld:'R$ 222,22',
+    priceNew:'R$ 99,00',
+    pricePix:'R$ 89,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 99,00 em <strong>10x</strong> sem juros de R$ 11,00',
+    reviews:428,
+    obDesc:'',
+    colors:[
+      {name:'Preto',bg:'#111',images:['https://loja.elements.com.br/cdn/shop/files/Suporte_ONIX_Preto-13.jpg?v=1771956918&width=900','https://loja.elements.com.br/cdn/shop/files/Suporte_ONIX_Preto-13.jpg?v=1771956918&width=900']},
+    ],
+    banner1:null,featureImgs:[],banner2:null,
+    medidasImg:'https://loja.elements.com.br/cdn/shop/files/Suporte_ONIX_Preto-13.jpg?v=1771956918&width=900',
+    specs:[['Tipo','Suporte de notebook fixo'],['Compatibilidade','Notebooks 11"–17"'],['Altura','+10 cm de elevação'],['Ângulo','Fixo 20°'],['Antiderrapante','Borracha nos 4 cantos'],['Ventilação','Estrutura vazada'],['Material','Alumínio'],['Cor','Preto'],['Dimensões','28 × 22 cm'],['Peso suportado','até 10 kg'],['Certificação','REACH / RoHS']],
+    adjustments:[{icon:'⬆️',title:'Elevação ergonômica',desc:'+10 cm para alinhar com a linha dos olhos'},{icon:'📐',title:'Ângulo 20°',desc:'Inclinação ideal para digitar'},{icon:'🌬️',title:'Ventilação',desc:'Estrutura vazada dissipa calor'},{icon:'🔒',title:'Antiderrapante',desc:'Borracha nos 4 cantos'},{icon:'🏠',title:'Design minimalista',desc:'Alumínio premium em preto'},{icon:'⚖️',title:'Até 10 kg',desc:'Compatível com qualquer notebook'}],
+    reviewsList:[{name:'Ana M.',stars:5,title:'Simples e funcional',text:'Resolveu minha dor no pescoço em uma semana. Produto bonito e prático.'},{name:'Renato L.',stars:5,title:'Ótimo custo-benefício',text:'55% de desconto em produto de alumínio. Excelente compra.'},{name:'Bianca K.',stars:5,title:'Amei!',text:'Encaixou perfeitamente no meu setup preto. Parece muito mais caro.'}],
+  },
+  'onix-branco':{
+    title:'Suporte de Notebook Elements Onix — Branco',
+    discount:'55% OFF',
+    priceOld:'R$ 222,22',
+    priceNew:'R$ 99,00',
+    pricePix:'R$ 89,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 99,00 em <strong>10x</strong> sem juros de R$ 11,00',
+    reviews:387,
+    obDesc:'',
+    colors:[
+      {name:'Branco',bg:'#f0f0f0',images:['https://loja.elements.com.br/cdn/shop/files/Suporte_ONIX_Branco-6.jpg?v=1772711236&width=900','https://loja.elements.com.br/cdn/shop/files/Suporte_ONIX_Branco-6.jpg?v=1772711236&width=900']},
+    ],
+    banner1:null,featureImgs:[],banner2:null,
+    medidasImg:'https://loja.elements.com.br/cdn/shop/files/Suporte_ONIX_Branco-6.jpg?v=1772711236&width=900',
+    specs:[['Tipo','Suporte de notebook fixo'],['Compatibilidade','Notebooks 11"–17"'],['Altura','+10 cm de elevação'],['Ângulo','Fixo 20°'],['Antiderrapante','Borracha nos 4 cantos'],['Ventilação','Estrutura vazada'],['Material','Alumínio'],['Cor','Branco'],['Dimensões','28 × 22 cm'],['Peso suportado','até 10 kg'],['Certificação','REACH / RoHS']],
+    adjustments:[{icon:'⬆️',title:'Elevação ergonômica',desc:'+10 cm para alinhar com a linha dos olhos'},{icon:'📐',title:'Ângulo 20°',desc:'Inclinação ideal para digitar'},{icon:'🌬️',title:'Ventilação',desc:'Estrutura vazada dissipa calor'},{icon:'🔒',title:'Antiderrapante',desc:'Borracha nos 4 cantos'},{icon:'🏠',title:'Design minimalista',desc:'Alumínio premium em branco'},{icon:'⚖️',title:'Até 10 kg',desc:'Compatível com qualquer notebook'}],
+    reviewsList:[{name:'Sofia R.',stars:5,title:'Perfeito para setup branco',text:'Combinou perfeitamente com minha mesa e monitor brancos. Produto de qualidade.'},{name:'Gabriel F.',stars:5,title:'Muito bom',text:'Elevação na altura certa. Meu pescoço agradeceu muito.'},{name:'Camila V.',stars:4,title:'Ótimo',text:'Bom produto. Só achei o ângulo um pouco pronunciado no início, mas me acostumei.'}],
+  },
+
+musa:{
+    title:'Mesa com Regulagem de Altura Elétrica Elements Musa 140cm',
+    discount:'10% OFF no Pix',
+    priceOld:'R$ 3.665,56',
+    priceNew:'R$ 3.299,00',
+    pricePix:'R$ 2.969,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 3.665,56 em <strong>10x</strong> sem juros de R$ 366,56',
+    reviews:143,
+    obDesc:'',
+    colors:[
+      {name:'Preto',bg:'#111',images:[CDN+'Mesa-de-altura-ajustavel-Elements-Musa-preta-01.webp',CDN+'Mesa-de-altura-ajustavel-Elements-Musa-preta-02.webp',CDN+'Mesa-de-altura-ajustavel-Elements-Musa-preta-03.webp',CDN+'Mesa-de-altura-ajustavel-Elements-Musa-preta-04.webp',CDN+'Mesa-de-altura-ajustavel-Elements-Musa-preta-05.webp',CDN+'Mesa_Musa_Amb-08.webp',CDN+'mesa_musa_140_view_0008.webp',CDN+'Dimencoes_mesa_Musa.png']},
+      {name:'Branco',bg:'#f0f0f0',images:[CDN+'mesa_musa_branca_140_view_0002_504c8a9e-636d-4d29-9874-30430e1a5ce9.webp',CDN+'MusaeSpineBr_Prancheta1copia10.png']},
+    ],
+    banner1:null,
+    featureImgs:[CDN+'Mesa_Musa_Amb-08.webp',CDN+'mesa_musa_140_view_0008.webp',CDN+'Dimencoes_mesa_Musa.png'],
+    banner2:null,
+    medidasImg:CDN+'Dimencoes_mesa_Musa.png',
+    specs:[['Tampo','140 × 70 × 1,8 cm — MDP'],['Altura regulável','71 cm – 121 cm'],['Peso suportado','45 kg'],['Estrutura','Aço tubular'],['Motor','Motor simples Direct Drive'],['Tensão','Bivolt (110V/220V)'],['Velocidade','25 mm/s'],['Posições memória','4 alturas programáveis'],['USB','1× USB-A 3.0 + 1× USB-C'],['Gaveta','Sim — 64,8 × 31,5 × 5 cm'],['Peso líquido','32 kg'],['Garantia','12 meses (até 4 anos)']],
+    adjustments:[{icon:'⬆️',title:'71 – 121 cm',desc:'Regulagem elétrica de altura com toque único'},{icon:'💾',title:'4 posições memória',desc:'Salve suas alturas favoritas'},{icon:'🔌',title:'USB-A + USB-C',desc:'Carregue dispositivos direto pela mesa'},{icon:'📦',title:'Gaveta integrada',desc:'Guarde teclado e acessórios'},{icon:'⚡',title:'Motor Direct Drive',desc:'Silencioso e preciso'},{icon:'🔌',title:'Bivolt',desc:'Funciona em 110V e 220V'}],
+    reviewsList:[{name:'Mariana P.',stars:5,title:'Transformou meu home office',text:'A Musa é linda e muito funcional. A gaveta integrada é um diferencial incrível.'},{name:'Lucas S.',stars:5,title:'Vale cada centavo',text:'Mesa de qualidade premium. A regulagem elétrica é suave e silenciosa.'},{name:'Fernanda R.',stars:4,title:'Muito boa',text:'Excelente mesa. Só achei a montagem um pouco demorada.'}],
+  },
+  misch:{
+    title:'Mesa com Regulagem de Altura Elétrica Elements Misch (Estrutura)',
+    discount:'19% OFF',
+    priceOld:'R$ 2.110,00',
+    priceNew:'R$ 1.699,00',
+    pricePix:'R$ 1.529,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.888,89 em <strong>10x</strong> sem juros de R$ 188,78',
+    reviews:89,
+    obDesc:'',
+    colors:[
+      {name:'Preto',bg:'#111',images:[CDN+'Mesa-Regulagem-Altura-Elements-Misch-Estrutura-Preta-01.jpg',CDN+'Mesa-Regulagem-Altura-Elements-Misch-Estrutura-ambientada-02.jpg',CDN+'criativo-mesa-com-ajuste-de-altura-elements-misch-preta-01_799c39d3-5b48-47bf-bc53-b2c8c461c18b.png',CDN+'Misch_Preta_semTampo_semCalha0006_5312d64c-2dfd-4467-b235-d4822f0cf06c.png']},
+      {name:'Branco',bg:'#f0f0f0',images:[CDN+'Mesa-Com-Regulagem-De-Altura-Eletrica-Elements-Misch-Sem-Tampo-Branca-02_90bc58c3-08b8-4819-8220-9bcbac26ddce.png',CDN+'semsombra01_b457a355-71a2-4873-bb65-c9219ecd3412.jpg']},
+    ],
+    banner1:null,
+    featureImgs:[CDN+'Mesa-Regulagem-Altura-Elements-Misch-Estrutura-ambientada-02.jpg',CDN+'criativo-mesa-com-ajuste-de-altura-elements-misch-preta-01_799c39d3-5b48-47bf-bc53-b2c8c461c18b.png'],
+    banner2:null,
+    medidasImg:CDN+'Mesa-Regulagem-Altura-Elements-Misch-Estrutura-ambientada-02.jpg',
+    specs:[['Tipo','Estrutura sem tampo'],['Altura regulável','71 cm – 121 cm'],['Peso suportado','70 kg'],['Estrutura','Aço tubular'],['Motor','Motor simples Direct Drive'],['Tensão','Bivolt (110-240V)'],['Velocidade','25 mm/s'],['Base','117×67 / 137×67 / 147×67 cm'],['Peso líquido','21,4 kg'],['Garantia','12 meses (até 4 anos)']],
+    adjustments:[{icon:'⬆️',title:'71 – 121 cm',desc:'Regulagem elétrica de altura'},{icon:'🔩',title:'Sem tampo incluído',desc:'Escolha o tampo da sua preferência'},{icon:'⚡',title:'Motor Direct Drive',desc:'Silencioso e preciso'},{icon:'🔌',title:'Bivolt',desc:'Funciona em 110V e 220V'},{icon:'⚖️',title:'70 kg de capacidade',desc:'Suporta monitores e acessórios pesados'},{icon:'📐',title:'3 tamanhos de base',desc:'117, 137 ou 147 cm de largura'}],
+    reviewsList:[{name:'Pedro M.',stars:5,title:'Ótima base',text:'Comprei para combinar com um tampo personalizado. Qualidade excelente.'},{name:'Ana C.',stars:4,title:'Muito boa',text:'Produto sólido. Só demorou um pouco mais para chegar.'},{name:'Rodrigo T.',stars:5,title:'Vale muito',text:'19% de desconto em uma mesa tão boa. Recomendo.'}],
+  },
+  'misch-tampo-140':{
+    title:'Mesa Elétrica Misch + Tampo 140cm',
+    discount:'',
+    priceOld:'',
+    priceNew:'R$ 2.299,00',
+    pricePix:'R$ 2.069,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 2.554,45 em <strong>10x</strong> sem juros de R$ 255,45',
+    reviews:67,
+    obDesc:'',
+    colors:[
+      {name:'Preto & Bambu',bg:'linear-gradient(135deg,#111 50%,#c9a96e 50%)',images:[CDN+'Mesa-Misch-preta-tampo_bambu_77d887dc-50ae-40ff-a4c8-3e1287932fc6.jpg']},
+      {name:'Branco & Carvalho',bg:'linear-gradient(135deg,#f0f0f0 50%,#8B6355 50%)',images:[CDN+'Mesa-eletrica-Misch-branca-tampo_carvalho_copia_3.jpg']},
+      {name:'Branco & Bambu',bg:'linear-gradient(135deg,#f0f0f0 50%,#c9a96e 50%)',images:[CDN+'Mesa-Misch-branca-tampo_bambu-axion_ambientada.jpg']},
+    ],
+    banner1:null,featureImgs:[CDN+'Mesa-Misch-preta-tampo_bambu_77d887dc-50ae-40ff-a4c8-3e1287932fc6.jpg'],banner2:null,
+    medidasImg:CDN+'Mesa-Misch-preta-tampo_bambu_77d887dc-50ae-40ff-a4c8-3e1287932fc6.jpg',
+    specs:[['Tampo','140 cm — incluso'],['Altura regulável','71 cm – 121 cm'],['Motor','Motor simples'],['Tensão','Bivolt'],['Velocidade','25 mm/s'],['Status','Disponível']],
+    adjustments:[{icon:'⬆️',title:'71 – 121 cm',desc:'Regulagem elétrica'},{icon:'🪵',title:'Tampo 140cm incluso',desc:'Bambu ou Carvalho'},{icon:'⚡',title:'Motor elétrico',desc:'Silencioso e preciso'},{icon:'🔌',title:'Bivolt',desc:'110V e 220V'},{icon:'📐',title:'Tamanho ideal',desc:'140 cm para home office'},{icon:'🎨',title:'3 combinações',desc:'Preto/Bambu, Branco/Carvalho, Branco/Bambu'}],
+    reviewsList:[{name:'Ana P.',stars:5,title:'Linda!',text:'A combinação Preto & Bambu ficou perfeita no meu home office.'},{name:'Carlos R.',stars:5,title:'Vale muito',text:'Qualidade excelente e visual incrível.'}],
+  },
+  'misch-tampo-160':{
+    title:'Mesa Elétrica Misch Base + Tampo 160cm',
+    discount:'',
+    priceOld:'',
+    priceNew:'R$ 2.100,00',
+    pricePix:'R$ 1.890,00 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 2.333,40 em <strong>10x</strong> sem juros de R$ 233,34',
+    reviews:45,
+    obDesc:'',
+    colors:[
+      {name:'Preto & Preto',bg:'#111',images:[CDN+'Mesa-eletrica-Misch-Preta-tampo_preto.png']},
+      {name:'Branco & Branco',bg:'#f0f0f0',images:[CDN+'Mesa-eletrica-Misch-branca-tampo_carvalho_copia_4.png']},
+    ],
+    banner1:null,featureImgs:[CDN+'Mesa-eletrica-Misch-Preta-tampo_preto.png'],banner2:null,
+    medidasImg:CDN+'Mesa-eletrica-Misch-Preta-tampo_preto.png',
+    specs:[['Tampo','160 cm — incluso'],['Altura regulável','71 cm – 121 cm'],['Motor','Motor simples'],['Tensão','Bivolt'],['Status','Disponível']],
+    adjustments:[{icon:'⬆️',title:'71 – 121 cm',desc:'Regulagem elétrica'},{icon:'📐',title:'Tampo 160cm incluso',desc:'Ideal para setups duplos'},{icon:'⚡',title:'Motor elétrico',desc:'Silencioso'},{icon:'🔌',title:'Bivolt',desc:'110V e 220V'},{icon:'🎨',title:'2 cores',desc:'Preto/Preto ou Branco/Branco'},{icon:'🖥️',title:'Espaço generoso',desc:'160 cm para múltiplos monitores'}],
+    reviewsList:[{name:'Diego M.',stars:5,title:'Espaço de sobra',text:'160 cm foi a escolha certa para o meu setup com 3 monitores.'}],
+  },
+  'misch-axion':{
+    title:'Mesa Elétrica Misch + Tampo 140cm + Braço Axion',
+    discount:'18% OFF',
+    priceOld:'R$ 3.422,22',
+    priceNew:'R$ 2.799,00',
+    pricePix:'R$ 2.519,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 3.110,00 em <strong>10x</strong> sem juros de R$ 311,00',
+    reviews:38,
+    obDesc:'',
+    colors:[
+      {name:'Bambu & Preto',bg:'linear-gradient(135deg,#c9a96e 50%,#111 50%)',images:[CDN+'Mesa-Misch-preta-tampo_bambu_-_axion_preto_4eeadd13-9ea2-4e92-bfcb-ad28f9cf972e.jpg']},
+      {name:'Bambu & Branco',bg:'linear-gradient(135deg,#c9a96e 50%,#f0f0f0 50%)',images:[CDN+'Mesa-Misch-branca-tampo_bambu-axion_ambientada.jpg']},
+    ],
+    banner1:null,featureImgs:[CDN+'Mesa-Misch-preta-tampo_bambu_-_axion_preto_4eeadd13-9ea2-4e92-bfcb-ad28f9cf972e.jpg',CDN+'Mesa-Misch-branca-tampo_bambu-axion_ambientada.jpg'],banner2:null,
+    medidasImg:CDN+'Mesa-Misch-preta-tampo_bambu_-_axion_preto_4eeadd13-9ea2-4e92-bfcb-ad28f9cf972e.jpg',
+    specs:[['Incluso','Mesa Misch + Tampo 140cm + Braço Axion'],['Altura regulável','71 cm – 121 cm'],['Braço Axion','Suporte para 1 monitor até 9 kg'],['Tampo','Bambu 140 cm'],['Motor','Motor simples'],['Status','Disponível']],
+    adjustments:[{icon:'⬆️',title:'71 – 121 cm',desc:'Regulagem elétrica'},{icon:'🖥️',title:'Braço Axion incluso',desc:'Monitor flutuante, mesa organizada'},{icon:'🪵',title:'Tampo Bambu 140cm',desc:'Material sustentável e elegante'},{icon:'⚡',title:'Motor elétrico',desc:'Silencioso'},{icon:'📦',title:'Kit completo',desc:'Tudo que precisa para home office'},{icon:'💰',title:'18% de desconto',desc:'Economize comprando o kit'}],
+    reviewsList:[{name:'Rafael S.',stars:5,title:'Kit perfeito!',text:'Chegou tudo junto e bem embalado. Mesa + braço é a combinação ideal.'},{name:'Bianca T.',stars:5,title:'Amei',text:'O tampo em bambu é lindo. Recomendo o kit completo.'}],
+  },
+
+'gaveteiro-alpi':{
+    title:'Gaveteiro Elements Alpi',
+    discount:'',
+    priceOld:'',
+    priceNew:'R$ 799,00',
+    pricePix:'R$ 719,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 888,89 em <strong>10x</strong> sem juros de R$ 88,78',
+    reviews:24,
+    obDesc:'',
+    colors:[
+      {name:'Chumbo & Carvalho',bg:'linear-gradient(135deg,#555 50%,#8B6355 50%)',images:[CDN+'r_gaveteiro_alpi_chumbo_0002-2_7ad2d697-5397-4df8-93d3-78dd1e1f1b3c.jpg?v=1726690747']},
+      {name:'Branco & Carvalho',bg:'linear-gradient(135deg,#f0f0f0 50%,#8B6355 50%)',images:[CDN+'r_gaveteiro_alpi_chumbo_0002-2_7ad2d697-5397-4df8-93d3-78dd1e1f1b3c.jpg?v=1726690747']},
+    ],
+    banner1:null,featureImgs:[],banner2:null,
+    medidasImg:CDN+'r_gaveteiro_alpi_chumbo_0002-2_7ad2d697-5397-4df8-93d3-78dd1e1f1b3c.jpg?v=1726690747',
+    specs:[['Gavetas','3 gavetas com corrediças telescópicas'],['Material','MDF com revestimento PVC'],['Tampo','Carvalho'],['Rodízios','Com trava'],['Status','Disponível']],
+    adjustments:[{icon:'📦',title:'3 gavetas',desc:'Organização completa para home office'},{icon:'🔒',title:'Rodízios com trava',desc:'Fica no lugar ou se move com facilidade'},{icon:'🪵',title:'Tampo Carvalho',desc:'Design elegante e moderno'},{icon:'🏠',title:'Design minimalista',desc:'Combina com qualquer setup'},{icon:'📐',title:'Tamanho compacto',desc:'Cabe ao lado da mesa'},{icon:'🎨',title:'2 cores',desc:'Chumbo ou Branco com Carvalho'}],
+    reviewsList:[{name:'Juliana M.',stars:5,title:'Lindo e funcional',text:'O gaveteiro combinou perfeitamente com minha mesa Misch. Design impecável.'},{name:'Lucas P.',stars:4,title:'Muito bom',text:'Boa qualidade. Só aguardando chegar em estoque.'}],
+  },
+  'appennini-low':{
+    title:'Rack para Sala Elements Appennini Low',
+    discount:'',
+    priceOld:'',
+    priceNew:'R$ 2.110,00',
+    pricePix:'R$ 1.899,00 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 2.344,45 em <strong>10x</strong> sem juros de R$ 234,44',
+    reviews:18,
+    obDesc:'',
+    colors:[
+      {name:'Branco & Carvalho',bg:'linear-gradient(135deg,#f0f0f0 50%,#8B6355 50%)',images:[CDN+'r_armario_apennini_peq_branco_0008_copiar.webp?v=1737632914']},
+      {name:'Chumbo & Carvalho',bg:'linear-gradient(135deg,#555 50%,#8B6355 50%)',images:[CDN+'r_armario_apennini_peq_branco_0008_copiar.webp?v=1737632914']},
+      {name:'Preto',bg:'#111',images:[CDN+'r_armario_apennini_peq_branco_0008_copiar.webp?v=1737632914']},
+    ],
+    banner1:null,featureImgs:[CDN+'r_armario_apennini_peq_branco_0008_copiar.webp?v=1737632914'],banner2:null,
+    medidasImg:CDN+'r_armario_apennini_peq_branco_0008_copiar.webp?v=1737632914',
+    specs:[['Tipo','Rack baixo para sala/escritório'],['Material','MDF + portas deslizantes'],['Prateleiras','2 internas'],['Status','Disponível']],
+    adjustments:[{icon:'🏠',title:'Design italiano',desc:'Linha Appennini — elegância e funcionalidade'},{icon:'📦',title:'2 prateleiras',desc:'Espaço organizado para equipamentos'},{icon:'🚪',title:'Portas deslizantes',desc:'Acesso fácil sem ocupar espaço'},{icon:'🎨',title:'3 acabamentos',desc:'Branco, Chumbo ou Preto com Carvalho'},{icon:'📐',title:'Perfil baixo',desc:'Ideal abaixo de monitores e TVs'},{icon:'✨',title:'Acabamento premium',desc:'Revestimento PVC de alta qualidade'}],
+    reviewsList:[{name:'Marina C.',stars:5,title:'Design incrível',text:'O Appennini Low deixou meu escritório com cara de design italiano. Adorei.'},{name:'Paulo R.',stars:4,title:'Muito bonito',text:'Qualidade excelente. Aguardando voltar ao estoque.'}],
+  },
+  'appennini-mid':{
+    title:'Aparador de Sala Elements Appennini Mid',
+    discount:'',
+    priceOld:'',
+    priceNew:'R$ 2.499,90',
+    pricePix:'R$ 2.249,91 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 2.777,67 em <strong>10x</strong> sem juros de R$ 277,77',
+    reviews:12,
+    obDesc:'',
+    colors:[
+      {name:'Branco & Carvalho',bg:'linear-gradient(135deg,#f0f0f0 50%,#8B6355 50%)',images:[CDN+'armario_apennini_medio_branco_elements-clean-moderno.webp?v=1737727052']},
+      {name:'Chumbo & Carvalho',bg:'linear-gradient(135deg,#555 50%,#8B6355 50%)',images:[CDN+'armario_apennini_medio_branco_elements-clean-moderno.webp?v=1737727052']},
+      {name:'Preto',bg:'#111',images:[CDN+'armario_apennini_medio_branco_elements-clean-moderno.webp?v=1737727052']},
+    ],
+    banner1:null,featureImgs:[CDN+'armario_apennini_medio_branco_elements-clean-moderno.webp?v=1737727052'],banner2:null,
+    medidasImg:CDN+'armario_apennini_medio_branco_elements-clean-moderno.webp?v=1737727052',
+    specs:[['Tipo','Aparador médio para sala/escritório'],['Material','MDF + portas deslizantes'],['Prateleiras','3 internas'],['Status','Disponível']],
+    adjustments:[{icon:'🏠',title:'Design italiano',desc:'Linha Appennini — elegância e funcionalidade'},{icon:'📦',title:'3 prateleiras',desc:'Mais espaço de armazenamento'},{icon:'🚪',title:'Portas deslizantes',desc:'Acesso fácil'},{icon:'🎨',title:'3 acabamentos',desc:'Branco, Chumbo ou Preto com Carvalho'},{icon:'📐',title:'Altura média',desc:'Versátil como aparador ou rack'},{icon:'✨',title:'Acabamento premium',desc:'Revestimento PVC de alta qualidade'}],
+    reviewsList:[{name:'Isabela F.',stars:5,title:'Perfeito!',text:'O Mid é o tamanho ideal para meu escritório. Linha Appennini é incrível.'},{name:'André M.',stars:5,title:'Qualidade top',text:'Produto muito bem acabado. Vale o investimento.'}],
+  },
+  'appennini-large':{
+    title:'Armário para Escritório Elements Appennini Large',
+    discount:'',
+    priceOld:'',
+    priceNew:'R$ 2.999,00',
+    pricePix:'R$ 2.699,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 3.332,22 em <strong>10x</strong> sem juros de R$ 333,22',
+    reviews:9,
+    obDesc:'',
+    colors:[
+      {name:'Branco & Carvalho',bg:'linear-gradient(135deg,#f0f0f0 50%,#8B6355 50%)',images:[CDN+'armario_apennini_grande_branco_moderno-elements-clean.webp?v=1737727313']},
+      {name:'Chumbo & Carvalho',bg:'linear-gradient(135deg,#555 50%,#8B6355 50%)',images:[CDN+'armario_apennini_grande_branco_moderno-elements-clean.webp?v=1737727313']},
+      {name:'Preto',bg:'#111',images:[CDN+'armario_apennini_grande_branco_moderno-elements-clean.webp?v=1737727313']},
+    ],
+    banner1:null,featureImgs:[CDN+'armario_apennini_grande_branco_moderno-elements-clean.webp?v=1737727313'],banner2:null,
+    medidasImg:CDN+'armario_apennini_grande_branco_moderno-elements-clean.webp?v=1737727313',
+    specs:[['Tipo','Armário alto para escritório'],['Material','MDF + portas deslizantes'],['Prateleiras','4 internas'],['Status','Disponível']],
+    adjustments:[{icon:'🏠',title:'Design italiano',desc:'Linha Appennini — máximo de armazenamento'},{icon:'📦',title:'4 prateleiras',desc:'Capacidade total de armazenamento'},{icon:'🚪',title:'Portas deslizantes',desc:'Ocupa zero espaço ao abrir'},{icon:'🎨',title:'3 acabamentos',desc:'Branco, Chumbo ou Preto com Carvalho'},{icon:'📐',title:'Armário completo',desc:'Do piso ao teto organizado'},{icon:'✨',title:'Linha premium',desc:'O maior da linha Appennini'}],
+    reviewsList:[{name:'Camila V.',stars:5,title:'Armário dos sonhos',text:'O Large é imponente. Meu escritório ficou completamente transformado.'},{name:'Roberto S.',stars:4,title:'Muito bom',text:'Qualidade premium. Aguardando restoque.'}],
+  },
+  'banqueta-yoco':{
+    title:'Banqueta Elements Yoco',
+    discount:'',
+    priceOld:'',
+    priceNew:'R$ 1.199,00',
+    pricePix:'R$ 1.079,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 1.332,22 em <strong>10x</strong> sem juros de R$ 133,22',
+    reviews:31,
+    obDesc:'',
+    colors:[
+      {name:'Azul',bg:'#2563eb',images:[CDN+'BanquetaYokoBanco-Azul.webp?v=1757447956']},
+      {name:'Cinza',bg:'#8a8a8a',images:[CDN+'BanquetaYokoBanco-Azul.webp?v=1757447956']},
+    ],
+    banner1:null,featureImgs:[CDN+'BanquetaYokoBanco-Azul.webp?v=1757447956'],banner2:null,
+    medidasImg:CDN+'BanquetaYokoBanco-Azul.webp?v=1757447956',
+    specs:[['Tipo','Banqueta giratória'],['Cores','Azul, Cinza'],['Material','Espuma + base giratória'],['Uso','Escritório / recepção / lounge']],
+    adjustments:[{icon:'🔄',title:'Base giratória',desc:'360° de rotação'},{icon:'🎨',title:'2 cores',desc:'Azul ou Cinza'},{icon:'💺',title:'Assento confortável',desc:'Espuma de alta qualidade'},{icon:'🏢',title:'Versátil',desc:'Escritório, recepção ou lounge'},{icon:'✨',title:'Design moderno',desc:'Linha Yoco — clean e funcional'},{icon:'🪑',title:'Compacta',desc:'Ocupa pouco espaço'}],
+    reviewsList:[{name:'Letícia M.',stars:5,title:'Linda!',text:'A banqueta Yoco ficou perfeita na recepção do escritório. Azul vibrante.'},{name:'Carlos A.',stars:5,title:'Muito boa',text:'Confortável e bem construída. Chegou rápido.'},{name:'Ana B.',stars:4,title:'Bonita',text:'Design lindo. O assento é bem confortável.'}],
+  },
+  'mesa-yoco':{
+    title:'Mesa Banqueta Elements Yoco',
+    discount:'',
+    priceOld:'',
+    priceNew:'R$ 2.349,00',
+    pricePix:'R$ 2.114,10 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 2.610,00 em <strong>10x</strong> sem juros de R$ 261,00',
+    reviews:8,
+    obDesc:'',
+    colors:[
+      {name:'Azul',bg:'#2563eb',images:[CDN+'BanquetaYokoMesa-Azul-1.webp?v=1757448250']},
+      {name:'Cinza',bg:'#8a8a8a',images:[CDN+'BanquetaYokoMesa-Azul-1.webp?v=1757448250']},
+    ],
+    banner1:null,featureImgs:[CDN+'BanquetaYokoMesa-Azul-1.webp?v=1757448250'],banner2:null,
+    medidasImg:CDN+'BanquetaYokoMesa-Azul-1.webp?v=1757448250',
+    specs:[['Tipo','Mesa + Banqueta Yoco'],['Incluso','Mesa + banqueta giratória'],['Cores','Azul, Cinza'],['Status','Disponível']],
+    adjustments:[{icon:'🪑',title:'Kit completo',desc:'Mesa + banqueta da linha Yoco'},{icon:'🔄',title:'Banqueta giratória',desc:'360° de rotação'},{icon:'🎨',title:'2 cores',desc:'Azul ou Cinza'},{icon:'🏢',title:'Ideal para lounge',desc:'Escritório ou área de descanso'},{icon:'✨',title:'Design coeso',desc:'Mesa e banqueta do mesmo design'},{icon:'📐',title:'Mesa na altura certa',desc:'Para uso com banqueta'}],
+    reviewsList:[{name:'Patrícia S.',stars:5,title:'Kit incrível',text:'A combinação mesa + banqueta Yoco ficou perfeita no lounge do nosso escritório.'}],
+  },
+  'banqueta-mush':{
+    title:'Banqueta com Balanço Elements Mush',
+    discount:'45% OFF',
+    priceOld:'R$ 740,00',
+    priceNew:'R$ 405,00',
+    pricePix:'R$ 364,50 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 450,00 em <strong>10x</strong> sem juros de R$ 45,00',
+    reviews:52,
+    obDesc:'',
+    colors:[
+      {name:'Branco',bg:'#f0f0f0',images:[CDN+'banqueta-elements-branco.png?v=1747680325']},
+      {name:'Preto',bg:'#111',images:[CDN+'banqueta-elements-branco.png?v=1747680325']},
+      {name:'Roxo',bg:'#6734ff',images:[CDN+'banqueta-elements-branco.png?v=1747680325']},
+    ],
+    banner1:null,featureImgs:[CDN+'banqueta-elements-branco.png?v=1747680325'],banner2:null,
+    medidasImg:CDN+'banqueta-elements-branco.png?v=1747680325',
+    specs:[['Tipo','Banqueta com balanço'],['Desconto','45% OFF'],['Cores','Branco, Preto, Roxo'],['Movimento','Balanço natural'],['Status','Disponível']],
+    adjustments:[{icon:'🪑',title:'Balanço natural',desc:'Movimento ergonômico que ativa o core'},{icon:'🎨',title:'3 cores',desc:'Branco, Preto ou Roxo'},{icon:'💰',title:'45% de desconto',desc:'De R$ 740 por R$ 405'},{icon:'🧘',title:'Ergonômica',desc:'Melhora postura e ativa musculatura'},{icon:'🏢',title:'Versátil',desc:'Home office ou escritório'},{icon:'✨',title:'Design diferente',desc:'Destaque no ambiente'}],
+    reviewsList:[{name:'Thiago R.',stars:5,title:'Incrível!',text:'A banqueta com balanço ativa o core durante o trabalho. Recomendo muito.'},{name:'Fernanda A.',stars:5,title:'Top!',text:'45% de desconto em um produto tão diferente. Adorei.'},{name:'Marcos L.',stars:4,title:'Boa',text:'Melhora a postura de forma natural. Só achei o balanço forte no início.'}],
+  },
+
+'spine-cable':{
+    title:'Organizador de Cabos Elements Vertebra — Spine Cable',
+    discount:'',
+    priceOld:'',
+    priceNew:'R$ 324,00',
+    pricePix:'R$ 291,60 à vista no Pix com 10% OFF',
+    priceInst:'ou R$ 360,00 em <strong>10x</strong> sem juros de R$ 36,00',
+    reviews:87,
+    obDesc:'',
+    colors:[
+      {name:'Preto',bg:'#111',images:[CDN+'elements-organizador-spine-02.png?v=1704393612']},
+      {name:'Branco',bg:'#f0f0f0',images:[CDN+'elements-organizador-spine-02.png?v=1704393612']},
+    ],
+    banner1:null,featureImgs:[CDN+'elements-organizador-spine-02.png?v=1704393612'],banner2:null,
+    medidasImg:CDN+'elements-organizador-spine-02.png?v=1704393612',
+    specs:[['Tipo','Organizador de cabos'],['Nome','Vertebra — Spine Cable'],['Cores','Preto, Branco'],['Fixação','Adesivo + parafuso'],['Material','ABS premium'],['Comprimento','Expansível']],
+    adjustments:[{icon:'🔌',title:'Organiza até 10 cabos',desc:'Mantém tudo organizado e invisível'},{icon:'🔒',title:'Fixação dupla',desc:'Adesivo 3M ou parafuso'},{icon:'🎨',title:'2 cores',desc:'Preto ou Branco'},{icon:'📏',title:'Expansível',desc:'Conecte múltiplas unidades'},{icon:'✨',title:'Design Vertebra',desc:'Imita a coluna vertebral — design exclusivo'},{icon:'🧹',title:'Mesa limpa',desc:'Elimine a bagunça de cabos de uma vez'}],
+    reviewsList:[{name:'Rafael T.',stars:5,title:'Mesa completamente limpa!',text:'O Spine Cable transformou meu setup. Nenhum cabo aparece mais na mesa.'},{name:'Ana L.',stars:5,title:'Design incrível',text:'Além de funcional, o design é muito bonito. Parece arte na mesa.'},{name:'Diego M.',stars:4,title:'Muito bom',text:'Funciona perfeitamente. A fixação por adesivo é muito resistente.'},{name:'Camila S.',stars:5,title:'Recomendo!',text:'Comprei 3 unidades. Organização perfeita para todo o setup.'}],
+  },
+
+};
+
+const RELATED=[
+  {id:'sophy',name:'Sophy — Open Box',price:'R$ 2.699,10',img:CDN+'Cadeira-ergonomica-Sophy-Black-1.jpg?v=1776388463&width=400'},
+  {id:'astra',name:'Astra — Open Box',price:'R$ 899,10',img:CDN+'Novo_Projeto_-_2024-12-04T164215.072_5cda1c99-f918-47bb-bbfb-2d6cacf9c136.jpg?v=1736514586&width=400'},
+  {id:'vertta-pro',name:'Vertta Pro — Open Box',price:'R$ 1.709,10',img:CDN+'Novo_Projeto_-_2025-01-16T101211.496.jpg?v=1737033159&width=400'},
+  {id:'aniara',name:'Aniara — Open Box',price:'R$ 2.804,15',img:CDN+'cadeira-ergonomica-Aniara-Cinza-5_copia.png?v=1767634147&width=400'},
+  {id:'albari',name:'Albari — Open Box',price:'R$ 989,10',img:CDN+'cadeira-ergonomica-Albari-cinza.jpg?v=1767903231&width=400'},
+  {id:'magna',name:'Magna Gamer — Open Box',price:'R$ 1.979,10',img:CDN+'Cadeira_Magna_Preta.webp?v=1764675574&width=400'},
+  {id:'astra-pro',name:'Astra Pro — Open Box',price:'R$ 1.259,10',img:CDN+'cadeira-ergonomica-astra-pro-preta.jpg?v=1730387283&width=400'},
+];
+
+const params=new URLSearchParams(location.search);
+const pid=params.get('id')||'sophy';
+const p=PRODUCTS[pid];
+
+if(!p){
+  document.body.innerHTML='<div style="padding:80px;text-align:center"><h2>Produto não encontrado</h2><br><a href="openbox.html">← Voltar</a></div>';
+}else{
+  document.title=p.title+' — Elements';
+  document.getElementById('prodTitle').textContent=p.title+' – '+p.colors[0].name;
+
+  // Sticky buy bar
+  document.getElementById('stickyBuyImg').src=p.colors[0].images[0];
+  document.getElementById('stickyBuyName').textContent=p.title;
+  document.getElementById('stickyBuyPrice').textContent=p.priceNew||'';
+  document.getElementById('stickyBuyPix').textContent=' à vista no Pix com 10% OFF';
+  document.getElementById('stickyBuyInst').innerHTML=(p.priceInst||'').replace(/<[^>]+>/g,'').replace(/&nbsp;.*$/,'');
+
+  // Breadcrumb
+  const catLink = pid && pid.startsWith('ob-')
+    ? '<a href="openbox.html">Open Box</a>'
+    : '<a href="colecao.html">Cadeiras Ergonômicas</a>';
+  document.getElementById('breadcrumb').innerHTML=
+    `<a href="index.html">Início</a><span>›</span>${catLink}<span>›</span><strong style="color:#111">${p.title}</strong>`;
+
+  // Price
+  if(p.priceOld) {
+    document.getElementById('priceOld').textContent = p.priceOld;
+  }
+  if(p.discount) {
+    const pd = document.getElementById('priceDiscount');
+    pd.textContent = p.discount;
+    pd.style.display = 'inline-block';
+  }
+  document.getElementById('priceNew').textContent = p.priceNew || '';
+  document.getElementById('pricePix').textContent = (p.pricePix || '').replace(/^R\$\s*[\d.,]+\s*/, '');
+  document.getElementById('priceInst').innerHTML = p.priceInst;
+
+  // Reviews + OB desc
+  document.getElementById('reviewCount').textContent=`${p.reviews} review${p.reviews!==1?'s':''}`;
+  document.getElementById('obDesc').innerHTML=p.obDesc;
+  const condRow=document.getElementById('condRow');if(condRow)condRow.style.display=p.obDesc?'':'none';
+  if(p.note){
+    document.getElementById('prodNote').textContent=p.note;
+    document.getElementById('prodNote').style.display='block';
+    document.getElementById('prodNoteLink').style.display='inline-flex';
+  }
+
+  // Gallery — starts with color[0].images
+  let currentImages=p.colors[0].images;
+  let currentImgIdx=0;
+  const mainImg=document.getElementById('mainImg');
+  const thumbCol=document.getElementById('thumbCol');
+
+  function renderGallery(images){
+    currentImages=images;
+    currentImgIdx=0;
+    mainImg.src=images[0];
+    thumbCol.innerHTML='';
+    images.forEach((src,i)=>{
+      const t=document.createElement('div');
+      t.className='thumb'+(i===0?' active':'');
+      t.innerHTML=`<img src="${src}" alt="" loading="${i===0?'eager':'lazy'}">`;
+      t.onclick=()=>{
+        mainImg.src=src;
+        currentImgIdx=i;
+        thumbCol.querySelectorAll('.thumb').forEach((el,j)=>el.classList.toggle('active',j===i));
+      };
+      thumbCol.appendChild(t);
+    });
+  }
+  renderGallery(currentImages);
+
+  // Color swatches — clicking changes images
+  const swatchesEl=document.getElementById('colorSwatches');
+  const colorNameEl=document.getElementById('colorName');
+  colorNameEl.textContent=p.colors[0].name;
+
+  p.colors.forEach((c,i)=>{
+    const sw=document.createElement('div');
+    sw.className='sw'+(i===0?' active':'');
+    sw.style.background=c.bg;
+    if(c.name.toLowerCase().includes('branc')||c.name.toLowerCase().includes('silver')||c.bg==='#f0f0f0'){
+      sw.style.border='2px solid #ccc';
+    }
+    sw.title=c.name;
+    sw.onclick=()=>{
+      colorNameEl.textContent=c.name;
+      document.getElementById('prodTitle').textContent=p.title+' – '+c.name;
+      const sbi=document.getElementById('stickyBuyImg');if(sbi)sbi.src=c.images[0];
+      swatchesEl.querySelectorAll('.sw').forEach((el,j)=>el.classList.toggle('active',j===i));
+      renderGallery(c.images);
+    };
+    swatchesEl.appendChild(sw);
+  });
+
+  // Banners
+  if(p.banner1){document.getElementById('banner1Wrap').style.display='block';document.getElementById('banner1Img').src=p.banner1;}
+  if(p.videoId){
+    document.getElementById('videoWrap').style.display='block';
+    document.getElementById('videoThumb').src='https://i.ytimg.com/vi/'+p.videoId+'/maxresdefault.jpg';
+    window.__videoId = p.videoId;
+  }
+  if(p.featureImgs&&p.featureImgs.length>0){
+    const wrap=document.getElementById('featGridWrap');
+    const grid=document.getElementById('featGrid');
+    wrap.style.display='block';
+    const n=p.featureImgs.length;
+    grid.classList.add(n>=4?'g4':n===3?'g3':n===2?'g2':'g1');
+    p.featureImgs.forEach(src=>{grid.innerHTML+=`<img src="${src}" alt="" loading="lazy">`;});
+  }
+  if(p.banner2){document.getElementById('banner2Wrap').style.display='block';document.getElementById('banner2Img').src=p.banner2;}
+
+  if(p.aboutTitle){
+    document.getElementById('aboutWrap').style.display='grid';
+    document.getElementById('aboutTitle').textContent=p.aboutTitle;
+    document.getElementById('aboutBody').innerHTML=p.aboutBody||'';
+    if(p.aboutImg)document.getElementById('aboutImg').src=p.aboutImg;
+  }
+  if(p.safetyTitle){
+    document.getElementById('safetyWrap').style.display='block';
+    document.getElementById('safetyTitle').textContent=p.safetyTitle;
+    document.getElementById('safetyText').innerHTML=p.safetyText||'';
+  }
+
+  // Specs
+  const tbl=document.getElementById('specsTable');
+  p.specs.forEach(([k,v])=>{tbl.innerHTML+=`<div class="spec-item"><div class="spec-key">${k}</div><div class="spec-val">${v}</div></div>`;});
+
+  // Adjustments
+  const adjGrid=document.getElementById('adjGrid');
+  p.adjustments.forEach(a=>{adjGrid.innerHTML+=`<div class="adj-card"><div class="adj-icon">${a.icon}</div><h4>${a.title}</h4><p>${a.desc}</p></div>`;});
+
+  // Medidas
+  document.getElementById('medidasImg').src=p.medidasImg;
+
+  // Reviews
+  document.getElementById('reviewsTitle').textContent=`Avaliações dos clientes (${p.reviews})`;
+  const rg=document.getElementById('reviewsGrid');
+  p.reviewsList.forEach(r=>{
+    rg.innerHTML+=`<div class="rcard"><div class="rcard-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><div class="rcard-title">${r.title}</div><p class="rcard-text">"${r.text}"</p><div class="rcard-author">— ${r.name} · Compra verificada ✓</div></div>`;
+  });
+
+  // Related
+  const relGrid=document.getElementById('relatedGrid');
+  RELATED.filter(r=>r.id!==pid).slice(0,4).forEach(r=>{
+    relGrid.innerHTML+=`<div class="rpcard" onclick="location.href='produto.html?id=${r.id}'"><div class="rpcard-img"><img src="${r.img}" alt="${r.name}" loading="lazy"></div><div class="rpcard-body"><div class="rpcard-ob">Open Box</div><div class="rpcard-name">${r.name}</div><div class="rpcard-price">${r.price}</div></div></div>`;
+  });
+}
+
+function toggleNav(id){const el=document.getElementById(id);const o=el.classList.contains('open');document.querySelectorAll('.nav-item').forEach(e=>e.classList.remove('open'));if(!o)el.classList.add('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-item'))document.querySelectorAll('.nav-item').forEach(e=>e.classList.remove('open'));});
+function changeQty(d){const el=document.getElementById('qtyNum');el.value=Math.max(1,parseInt(el.value)+d);const s=document.getElementById('stickyQtyNum');if(s)s.value=el.value;}
+function stickyQty(d){const el=document.getElementById('qtyNum');el.value=Math.max(1,parseInt(el.value)+d);document.getElementById('stickyQtyNum').value=el.value;}
+
+function playVideo(){
+  if(!window.__videoId) return;
+  const box = document.getElementById('videoBox');
+  // Use youtube-nocookie.com which has more lenient embed restrictions
+  box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+window.__videoId+'?autoplay=1&rel=0&playsinline=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;" onload="this.dataset.loaded=1" onerror="window.open(\'https://www.youtube.com/watch?v='+window.__videoId+'\',\'_blank\')"></iframe>';
+}
+function calcFrete(){const cep=document.getElementById('cepInput').value.replace(/\D/g,'');const r=document.getElementById('freteResult');if(cep.length<8){r.textContent='CEP inválido.';return;}r.innerHTML='⏳ Calculando...';setTimeout(()=>{r.innerHTML='✅ <strong>Frete Grátis</strong> — entrega em 5–8 dias úteis';},800);}
+function switchTab(id,btn){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');}
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{
+  btt.classList.toggle('show',scrollY>400);
+  const sb=document.getElementById('stickyBuy');
+  const trigger=document.querySelector('.prod-wrap');
+  if(sb&&trigger){
+    const rect=trigger.getBoundingClientRect();
+    sb.classList.toggle('show',rect.bottom<80);
+  }
+});
+
+const CART_KEY='elements_cart';
+function parsePrice(s){if(!s)return 0;const m=s.match(/[\d.,]+/);if(!m)return 0;return parseFloat(m[0].replace(/\./g,'').replace(',','.'))||0;}
+function brl(n){return'R$ '+n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function getCart(){return JSON.parse(localStorage.getItem(CART_KEY)||'[]')}
+function saveCart(c){localStorage.setItem(CART_KEY,JSON.stringify(c));syncBadges(c)}
+function syncBadges(c){
+  const t=(c||getCart()).reduce((s,i)=>s+i.qty,0);
+  ['cartBadge','drawerBadge'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=t});
+}
+
+function renderDrawer(){
+  const cart=getCart();
+  const body=document.getElementById('drawerBody');
+  const foot=document.getElementById('drawerFoot');
+  if(!body)return;
+  syncBadges(cart);
+  if(!cart.length){
+    body.innerHTML=`<div class="drawer-empty"><div class="drawer-empty-icon">🛒</div><p>Seu carrinho está vazio.</p><a href="index.html">Continuar comprando</a></div>`;
+    if(foot)foot.style.display='none';
+    return;
+  }
+  if(foot)foot.style.display='block';
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const el=document.getElementById('drawerSubtotal');
+  if(el)el.textContent=brl(sub);
+  body.innerHTML=cart.map((item,i)=>`
+    <div class="di">
+      <div class="di-img"><img src="${item.img}" alt="${item.name}" loading="lazy"></div>
+      <div class="di-info">
+        <div class="di-name">${item.name}</div>
+        <div class="di-price">${brl(item.price)}</div>
+        <div class="di-pix">${item.pricePixText||('à vista no Pix com 10% OFF')}</div>
+        <div class="di-inst">${item.priceInstText||('ou 10x de '+brl(item.price/10)+' sem juros')}</div>
+        <div class="di-color">${item.color||''}</div>
+      </div>
+      <div class="di-right">
+        <div class="di-qty-num">${item.qty}</div>
+        <button class="di-remove" onclick="drawerRemove(${i})">Remover</button>
+      </div>
+    </div>`).join('');
+}
+
+function openCartDrawer(ev){
+  if(ev)ev.preventDefault();
+  renderDrawer();
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeCartDrawer(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function drawerRemove(i){const c=getCart();c.splice(i,1);saveCart(c);renderDrawer()}
+function drawerChQty(i,d){const c=getCart();if(!c[i])return;c[i].qty=Math.max(1,c[i].qty+d);saveCart(c);renderDrawer()}
+
+function addToCart(redirect){
+  if(!p)return;
+  const qty=parseInt(document.getElementById('qtyNum').value)||1;
+  const color=document.getElementById('colorName')?.textContent||p.colors[0]?.name||'–';
+  const img=p.colors.find(c=>c.name===color)?.images[0]||p.colors[0]?.images[0]||'';
+  const price=parsePrice(p.priceNew);
+  const pricePixText=p.pricePix||'';
+  const priceInstText=(p.priceInst||'').replace(/<[^>]*>/g,'');
+  const cart=getCart();
+  const existing=cart.find(item=>item.id===pid&&item.color===color);
+  if(existing){existing.qty+=qty}else{cart.push({id:pid,name:p.title,color,qty,price,img,pricePixText,priceInstText})}
+  saveCart(cart);
+  syncBadges(cart);
+  if(redirect){
+    location.href='carrinho.html';
+  }else{
+    openCartDrawer();
+  }
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCartDrawer()});
+syncBadges();
+</script>
+<script src="mobile-menu.js?v=1" defer></script>
+</body>
+</html>
+
+

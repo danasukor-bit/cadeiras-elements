@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho – Elements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --black:#1a1a1a;--white:#fff;--gray-bg:#f5f5f5;--gray-border:#e5e5e5;--gray-text:#717171;
+      --gold:#e6ae4c;--red:#e53935;--green:#2e7d32;--purple:#6734ff;
+      --radius:8px;--trans:.2s ease;--max:1280px;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Nunito Sans','Segoe UI',sans-serif;color:var(--black);background:#fff;overflow-x:hidden}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    button{cursor:pointer;font-family:inherit}
+
+    /* TOPBAR */
+    .topbar{background:#111;color:rgba(255,255,255,.8);font-size:.78rem;font-weight:600;text-align:center;padding:9px 16px;letter-spacing:.02em}
+    .topbar strong{color:var(--gold)}
+
+    /* HEADER */
+    .header{background:#f5f5f5;border-bottom:1px solid var(--gray-border);position:sticky;top:0;z-index:300}
+    .header-inner{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;height:64px}
+    .main-nav{display:flex;align-items:center;gap:0}
+    .nav-item{position:relative}
+    .nav-item>a,.nav-item>button{font-size:.95rem;font-weight:600;color:#111;padding:0 18px;height:64px;display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;white-space:nowrap;transition:color var(--trans);font-family:inherit}
+    .nav-item>a:hover,.nav-item>button:hover{color:#000}
+    .nav-chevron{font-size:.55rem;color:#888;transition:transform var(--trans)}
+    .nav-item.open .nav-chevron{transform:rotate(180deg)}
+    .dropdown{position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--gray-border);border-radius:0 0 var(--radius) var(--radius);box-shadow:0 8px 24px rgba(0,0,0,.1);min-width:200px;opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease;z-index:400}
+    .nav-item.open .dropdown{opacity:1;pointer-events:auto;transform:translateY(0)}
+    .dropdown a{display:block;padding:10px 18px;font-size:.82rem;color:#333;font-weight:500;border-bottom:1px solid #f2f2f2;transition:background var(--trans)}
+    .dropdown a:last-child{border-bottom:none}
+    .dropdown a:hover{background:var(--gray-bg)}
+    .logo-center{display:flex;align-items:center;justify-content:center}
+    .logo-center a{display:flex;align-items:center;gap:6px;font-size:1.15rem;font-weight:900;color:#111;letter-spacing:.04em;text-transform:uppercase}
+    .logo-center img{height:34px;width:auto}
+    .header-right{display:flex;align-items:center;justify-content:flex-end;gap:2px}
+    .corp-link{font-size:.95rem;font-weight:600;color:#111;padding:0 12px;height:64px;display:flex;align-items:center;white-space:nowrap;transition:color var(--trans)}
+    .corp-link:hover{color:#000}
+    .icon-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#333;background:none;border:none;cursor:pointer;transition:background var(--trans);text-decoration:none}
+    .icon-btn:hover{background:var(--gray-bg)}
+    .cart-count{position:relative}
+    .cart-count sup{position:absolute;top:5px;right:5px;background:#111;color:#fff;font-size:.48rem;font-weight:800;width:13px;height:13px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+    /* BREADCRUMB */
+    .breadcrumb{max-width:var(--max);margin:0 auto;padding:14px 24px;font-size:.76rem;color:var(--gray-text);display:flex;align-items:center;gap:6px}
+    .breadcrumb a{color:var(--gray-text);transition:color var(--trans)}
+    .breadcrumb a:hover{color:#111}
+
+    /* CART WARNING */
+    .cart-warning{background:#fffbeb;border-bottom:1px solid #fde68a;padding:10px 0;display:none}
+    .cart-warning-inner{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:#78350f}
+
+    /* CART SECTION - drawer style */
+    .cart-section{max-width:520px;margin:0 auto;padding:24px 20px 60px;background:#fff}
+
+    /* HEADER */
+    .cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .cart-head h1{font-size:1.15rem;font-weight:900;color:#111}
+    .cart-head .cart-close{width:32px;height:32px;border:none;background:none;cursor:pointer;color:#111;font-size:1.4rem;display:flex;align-items:center;justify-content:center}
+
+    /* PROGRESS BAR */
+    .cart-progress{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--gray-border);margin-bottom:8px}
+    .cart-progress .pg-icon{flex-shrink:0;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:#444}
+    .cart-progress .pg-content{flex:1}
+    .cart-progress .pg-text{font-size:.92rem;line-height:1.4;color:#111}
+    .cart-progress .pg-text strong{font-weight:900}
+    .cart-progress .pg-text mark{background:#d6f5d6;padding:1px 6px;border-radius:4px;color:#111}
+    .cart-progress .pg-bar{height:8px;background:#e8e8e8;border-radius:999px;margin-top:10px;overflow:hidden}
+    .cart-progress .pg-bar-fill{height:100%;background:#111;border-radius:999px;transition:width .3s}
+
+    /* GRID - single column */
+    .cart-grid{display:block}
+
+    /* ITEMS */
+    .cart-items-list{display:flex;flex-direction:column}
+    .cart-item{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid #eee;position:relative}
+    .cart-item:last-child{border-bottom:none}
+    .ci-img{width:88px;height:88px;border-radius:8px;background:#f5f5f5;overflow:hidden;flex-shrink:0}
+    .ci-img img{width:100%;height:100%;object-fit:contain;padding:6px}
+    .ci-info{display:flex;flex-direction:column;gap:6px;position:relative}
+    .ci-name{font-size:.95rem;font-weight:700;line-height:1.3;color:#111;padding-right:30px}
+    .ci-variant{font-size:.82rem;color:var(--gray-text)}
+    .ci-row-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .ci-qty{display:flex;align-items:center;border:1px solid var(--gray-border);border-radius:999px;overflow:hidden;width:fit-content;background:#fff}
+    .cqb{width:32px;height:32px;background:none;border:none;font-size:1rem;font-weight:600;color:#111;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .cqb:hover{background:#f5f5f5}
+    .cqn{min-width:24px;text-align:center;font-size:.95rem;font-weight:600;background:transparent;border:none;outline:none}
+    .ci-price-main{font-size:.95rem;font-weight:700;color:#111}
+    .ci-trash{position:absolute;top:0;right:0;background:none;border:none;cursor:pointer;color:#666;padding:4px;display:flex;align-items:center;justify-content:center}
+    .ci-trash:hover{color:#e53935}
+
+    /* CROSS-SELL */
+    .cart-cross{border-top:1px solid #eee;margin-top:12px;padding-top:18px}
+    .cross-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+    .cross-head .ch-text{font-size:.95rem;line-height:1.4;color:#111}
+    .cross-head .ch-text strong{font-weight:900}
+    .cross-head mark{background:#d6f5d6;padding:1px 6px;border-radius:4px;color:#111}
+    .cross-item{display:grid;grid-template-columns:80px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f4f4f4}
+    .cross-item:last-child{border-bottom:none}
+    .cross-img{width:80px;height:80px;border-radius:8px;background:#f5f5f5;overflow:hidden}
+    .cross-img img{width:100%;height:100%;object-fit:contain;padding:4px}
+    .cross-info{display:flex;flex-direction:column;gap:4px}
+    .cross-name{font-size:.88rem;font-weight:700;color:#111;line-height:1.3}
+    .cross-prices{font-size:.85rem;color:#111;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+    .cross-old{text-decoration:line-through;color:#999}
+    .cross-new{font-weight:700}
+    .cross-pct{color:#16a34a;font-weight:700;font-size:.8rem}
+    .cross-bottom{display:flex;gap:8px;margin-top:6px;align-items:center}
+    .cross-select{flex:1;padding:8px 10px;border:1px solid var(--gray-border);border-radius:8px;font-size:.82rem;background:#fff;font-family:inherit}
+    .cross-add{padding:9px 18px;background:#111;color:#fff;border:none;border-radius:999px;font-size:.85rem;font-weight:700;cursor:pointer}
+    .cross-add:hover{background:#333}
+
+    /* FOOTER */
+    .cart-foot{margin-top:24px;padding-top:18px;border-top:1px solid var(--gray-border)}
+    .cart-foot .foot-row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0}
+    .cart-foot .foot-row.frete .lbl{color:#111;font-size:.95rem}
+    .cart-foot .foot-row.frete .val{color:#111;font-size:.95rem;font-weight:600}
+    .cart-foot .foot-row.tot{padding-top:12px}
+    .cart-foot .foot-row.tot .lbl{font-size:1.05rem;font-weight:800;color:#111}
+    .cart-foot .foot-row.tot .val{font-size:1.2rem;font-weight:900;color:#111}
+    .btn-checkout{width:100%;background:var(--purple);color:#fff;padding:18px;border:none;border-radius:14px;font-size:1.05rem;font-weight:800;margin-top:16px;cursor:pointer;transition:background .2s}
+    .btn-checkout:hover{background:#5620b0}
+    .ci-remove:hover{color:var(--red)}
+    .ci-price{text-align:right;flex-shrink:0}
+    .ci-price-main{font-size:.95rem;font-weight:900;color:#111;white-space:nowrap}
+    .ci-price-pix{font-size:.72rem;color:var(--purple);font-weight:700;margin-top:2px}
+    .ci-price-each{font-size:.68rem;color:var(--gray-text);margin-top:1px}
+
+    /* EMPTY STATE */
+    .cart-empty{text-align:center;padding:72px 24px}
+    .cart-empty-icon{font-size:3.5rem;margin-bottom:18px;opacity:.25}
+    .cart-empty h2{font-size:1.15rem;font-weight:900;margin-bottom:8px}
+    .cart-empty p{font-size:.84rem;color:var(--gray-text);margin-bottom:28px;line-height:1.6}
+    .btn-continue{display:inline-flex;align-items:center;gap:7px;padding:13px 28px;background:#111;color:#fff;border-radius:var(--radius);font-size:.88rem;font-weight:800;transition:background var(--trans),transform .1s}
+    .btn-continue:hover{background:#333;transform:translateY(-1px)}
+
+    .back-link{display:inline-flex;align-items:center;gap:5px;font-size:.79rem;color:var(--gray-text);margin-top:14px;transition:color var(--trans)}
+    .back-link:hover{color:#111}
+
+    /* SUMMARY */
+    .summary-box{background:var(--gray-bg);border-radius:12px;padding:22px;position:sticky;top:72px}
+    .summary-title{font-size:.92rem;font-weight:900;margin-bottom:18px}
+    .sum-row{display:flex;justify-content:space-between;align-items:center;font-size:.83rem;margin-bottom:9px}
+    .sum-row .lbl{color:var(--gray-text)}
+    .sum-row .val{font-weight:700}
+    .sum-row.frete-free .val{color:var(--green);font-weight:800}
+    .sum-row.total-row{border-top:2px solid var(--gray-border);margin-top:14px;padding-top:14px;font-size:1rem;font-weight:900}
+    .sum-row.total-row .lbl{color:#111;font-weight:900}
+    .sum-row.discount-row .val{color:var(--green)}
+    .pix-callout{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;padding:10px 14px;margin:14px 0;font-size:.78rem;color:#166534;font-weight:700;text-align:center;line-height:1.4}
+    .coupon-wrap{margin:12px 0 4px}
+    .coupon-label{font-size:.75rem;font-weight:700;color:#555;margin-bottom:6px}
+    .coupon-row{display:flex;gap:6px}
+    .coupon-input{flex:1;padding:9px 12px;border:1.5px solid var(--gray-border);border-radius:6px;font-size:.8rem;font-family:inherit;outline:none;background:#fff;text-transform:uppercase}
+    .coupon-input:focus{border-color:#111}
+    .coupon-btn{padding:9px 14px;background:#111;color:#fff;border:none;border-radius:6px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;transition:background var(--trans)}
+    .coupon-btn:hover{background:#333}
+    .coupon-msg{font-size:.73rem;font-weight:700;margin-top:5px;height:16px}
+    .coupon-msg.ok{color:var(--green)}
+    .coupon-msg.err{color:var(--red)}
+    .btn-checkout{display:block;width:100%;padding:15px;background:#111;color:#fff;border:none;border-radius:var(--radius);font-size:.95rem;font-weight:900;cursor:pointer;transition:background var(--trans),transform .1s;font-family:inherit;margin-top:18px;letter-spacing:.01em}
+    .btn-checkout:hover{background:#333;transform:translateY(-1px)}
+    .secure-note{display:flex;align-items:center;justify-content:center;gap:5px;font-size:.71rem;color:var(--gray-text);margin-top:9px}
+    .pay-icons{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px;justify-content:center}
+    .pay-badge{background:#fff;border:1px solid var(--gray-border);border-radius:4px;padding:3px 7px;font-size:.63rem;font-weight:800;color:#555}
+
+    /* TRUST STRIP */
+    .trust-strip { background: #fff; padding: 36px 24px; border-top: 1px solid var(--gray-border); border-bottom: 1px solid var(--gray-border); }
+    .trust-strip-inner { margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 50px; max-width: 1500px; padding: 0 32px; }
+    .trust-item { display: flex; align-items: center; gap: 18px; color: #111; justify-content: center; }
+    .trust-item .ti-icon { flex-shrink: 0; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
+    .trust-item .ti-icon svg { width: 64px; height: 64px; }
+    .trust-item .ti-text { display: flex; flex-direction: column; gap: 4px; line-height: 1.2; }
+    .trust-item .ti-text strong { font-size: 1rem; font-weight: 800; color: #111; }
+    .trust-item .ti-text span { font-size: .85rem; color: #555; font-weight: 500; }
+
+    /* FOOTER */
+    footer{background:#fafafa;border-top:1px solid var(--gray-border);padding:32px 24px 20px}
+    .footer-inner{max-width:var(--max);margin:0 auto}
+    .footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:24px;margin-bottom:24px}
+    .footer-brand .brand-logo{font-size:1.15rem;font-weight:900;color:#111}
+    .footer-brand p{font-size:.76rem;color:#666;line-height:1.6;margin-top:8px;max-width:200px}
+    .footer-col h4{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#888;margin-bottom:10px}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+    .footer-col a{font-size:.76rem;color:#555;transition:color var(--trans)}
+    .footer-col a:hover{color:#111}
+    .footer-bottom{border-top:1px solid var(--gray-border);padding-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    .footer-bottom p{font-size:.7rem;color:#888}
+    .fab-wrap{position:fixed;bottom:22px;right:20px;display:flex;flex-direction:column;gap:10px;z-index:500}
+    .fab-wa{width:46px;height:46px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 4px 14px rgba(37,211,102,.4);transition:transform var(--trans)}
+    .fab-wa:hover{transform:scale(1.1)}
+    #btt{width:34px;height:34px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;opacity:0;pointer-events:none;transition:opacity var(--trans)}
+    #btt.show{opacity:1;pointer-events:auto}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){.cart-grid{grid-template-columns:1fr}.summary-box{position:static}.footer-top{grid-template-columns:1fr 1fr 1fr}}
+    @media(max-width:600px){.main-nav{display:none}.header-inner{grid-template-columns:auto 1fr auto}.cart-item{grid-template-columns:72px 1fr}.ci-price{grid-column:2}.footer-top{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+
+<div class="topbar">Frete <strong>GRÁTIS</strong> Sul, Sudeste e Brasília acima de R$500 &nbsp;|&nbsp; <strong>10% OFF</strong> no Pix &nbsp;|&nbsp; 10x sem juros</div>
+
+<header class="header">
+  <div class="header-inner">
+    <nav class="main-nav">
+      <div class="nav-item" id="nc"><button onclick="toggleNav('nc')">Cadeiras <span class="nav-chevron">▼</span></button><div class="dropdown"><a href="colecao.html">Cadeiras Ergonômicas</a><a href="colecao-gamer.html">Cadeiras Gamer</a><a href="colecao-altos.html">Cadeiras para Altos</a><a href="openbox.html">OpenBox</a><a href="colecao-todas.html">Ver Todas</a></div></div>
+      <div class="nav-item" id="na"><button onclick="toggleNav('na')">Acessórios <span class="nav-chevron">▼</span></button><div class="dropdown"><a href="colecao-suportes.html">Suportes de Monitor</a><a href="colecao-moveis.html">Organizador de Fios</a><a href="#">Decoração e Iluminação</a><a href="#">Peças de Reposição</a></div></div>
+      <div class="nav-item" id="nm"><button onclick="toggleNav('nm')">Móveis <span class="nav-chevron">▼</span></button><div class="dropdown"><a href="colecao-moveis.html">Ver Todos</a><a href="colecao-gaveteiros.html">Gaveteiro</a><a href="colecao-armarios.html">Armários</a><a href="colecao-corporativa.html">Corporativa</a><a href="colecao-banquetas.html">Banqueta</a></div></div>
+      <div class="nav-item" id="nme"><button onclick="toggleNav('nme')">Mesas <span class="nav-chevron">▼</span></button><div class="dropdown"><a href="colecao-mesas.html">Ver Todas as Mesas</a></div></div>
+    </nav>
+    <div class="logo-center"><a href="index.html"><img src="https://loja.elements.com.br/cdn/shop/files/Prancheta_1_6_1_1.png?v=1720108403&width=300" alt="Elements" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<span style=\'font-weight:900;letter-spacing:.06em\'>△ ELEMENTS</span>')"></a></div>
+    <div class="header-right">
+      <a href="#" class="corp-link">Venda Corporativa</a>
+      <a href="#" class="icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
+      <a href="#" class="icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      <a href="carrinho.html" class="icon-btn cart-count"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><sup id="cartBadge">0</sup></a>
+    </div>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="index.html">Início</a><span>›</span>
+  <strong style="color:#111">Carrinho</strong>
+</div>
+
+<div class="cart-warning" id="cartWarning">
+  <div class="cart-warning-inner">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Os produtos no carrinho não estão reservados. Finalize seu pedido antes que o estoque acabe.
+  </div>
+</div>
+
+<div class="cart-section">
+  <div id="cartRoot"></div>
+</div>
+
+<div class="trust-strip">
+  <div class="trust-strip-inner">
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip_frete)"> <circle cx="11.5674" cy="40.5" r="3.75" stroke="#1E1E1E" stroke-width="1.5"></circle> <circle cx="33.5674" cy="40.5" r="3.75" stroke="#1E1E1E" stroke-width="1.5"></circle> <path d="M3.49342 1.44445C3.49342 1.44445 5.27419 1.85266 5.98107 2.65511C6.82459 3.61266 6.72837 5.80064 6.72837 5.80064L6.68252 30.9624C6.68252 30.9624 6.94582 32.3869 7.48278 32.9941C8.01318 33.594 9.22229 33.8621 9.22229 33.8621L38.3235 33.8001C38.3235 33.8001 39.2972 33.9937 39.8148 34.3778C40.2777 34.7213 40.8076 35.5376 40.8076 35.5376" stroke="#1E1E1E" stroke-width="1.5" stroke-linecap="round"></path> <rect x="11.8174" y="2.75" width="25.5" height="27.5" rx="3.25" stroke="#1E1E1E" stroke-width="1.5"></rect> <mask id="mask_frete" fill="white"> <rect x="20.0674" y="2" width="9" height="8" rx="1"></rect> </mask> <rect x="20.0674" y="2" width="9" height="8" rx="1" stroke="#1E1E1E" stroke-width="3" mask="url(#mask_frete)"></rect> </g> <defs> <clipPath id="clip_frete"> <rect width="45" height="45" fill="white"></rect> </clipPath> </defs> </svg> </div>
+      <div class="ti-text"><strong>Frete Grátis</strong><span>Para todo o Brasil</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip_garantia)"> <path d="M20.7539 2.20215C21.462 0.965925 23.2451 0.965924 23.9531 2.20215C24.8731 3.80886 26.9494 4.32109 28.5107 3.32617C29.7123 2.56036 31.2914 3.38866 31.3438 4.8125C31.4117 6.66283 33.0124 8.08131 34.8574 7.92578C36.2772 7.80606 37.2902 9.2735 36.6748 10.5586C35.8752 12.2285 36.6339 14.2276 38.3398 14.9473C39.6523 15.5011 39.8671 17.271 38.7256 18.123C37.2415 19.23 36.9833 21.3531 38.1592 22.7832C39.0643 23.8837 38.4316 25.5519 37.0244 25.7754C35.1961 26.0661 33.9819 27.8251 34.3584 29.6377C34.6484 31.0326 33.3136 32.2154 31.9639 31.7598C30.2097 31.1672 28.3154 32.1611 27.8066 33.9414C27.415 35.3112 25.6835 35.7381 24.7002 34.707C23.4223 33.3672 21.2847 33.3672 20.0068 34.707C19.0235 35.7381 17.2921 35.3112 16.9004 33.9414C16.3916 32.1611 14.4974 31.1672 12.7432 31.7598C11.3934 32.2154 10.0587 31.0326 10.3486 29.6377C10.7252 27.8251 9.5109 26.0661 7.68262 25.7754C6.27541 25.5519 5.64277 23.8837 6.54785 22.7832C7.72378 21.3531 7.46558 19.23 5.98145 18.123C4.83997 17.271 5.05476 15.5011 6.36719 14.9473C8.07314 14.2276 8.83181 12.2285 8.03223 10.5586C7.41681 9.2735 8.4298 7.80606 9.84961 7.92578C11.6946 8.08131 13.2953 6.66282 13.3633 4.8125C13.4156 3.38866 14.9948 2.56036 16.1963 3.32617C17.7577 4.32109 19.8339 3.80886 20.7539 2.20215Z" stroke="#1E1E1E" stroke-width="1.4"></path> <path d="M31.757 32C31.757 32 31.9742 43.8492 31.757 43.9815C31.4905 44.1439 28.2535 42.1294 28.2535 42.1294L23.2135 39.1281L17.8135 42.1294C17.8135 42.1294 14.3942 44.2169 13.9995 43.9815C13.6711 43.7856 13.9995 32 13.9995 32" stroke="#1E1E1E" stroke-width="1.4"></path> <circle cx="22.3535" cy="18.5" r="11.8" fill="#FEFEFE" stroke="#1E1E1E" stroke-width="1.4"></circle> <path d="M18.5457 22.25V14.33L19.0617 14.894H16.6497V13.85H19.7337V22.25H18.5457ZM25.0031 22.346C24.3471 22.346 23.7591 22.178 23.2391 21.842C22.7271 21.506 22.3191 21.018 22.0151 20.378C21.7191 19.738 21.5711 18.962 21.5711 18.05C21.5711 17.138 21.7191 16.362 22.0151 15.722C22.3191 15.082 22.7271 14.594 23.2391 14.258C23.7591 13.922 24.3471 13.754 25.0031 13.754C25.6511 13.754 26.2351 13.922 26.7551 14.258C27.2751 14.594 27.6831 15.082 27.9791 15.722C28.2751 16.362 28.4231 17.138 28.4231 18.05C28.4231 18.962 28.2751 19.738 27.9791 20.378C27.6831 21.018 27.2751 21.506 26.7551 21.842C26.2351 22.178 25.6511 22.346 25.0031 22.346ZM25.0031 21.278C25.4431 21.278 25.8271 21.158 26.1551 20.918C26.4911 20.678 26.7511 20.318 26.9351 19.838C27.1271 19.358 27.2231 18.762 27.2231 18.05C27.2231 17.338 27.1271 16.742 26.9351 16.262C26.7511 15.782 26.4911 15.422 26.1551 15.182C25.8271 14.942 25.4431 14.822 25.0031 14.822C24.5631 14.822 24.1751 14.942 23.8391 15.182C23.5031 15.422 23.2391 15.782 23.0471 16.262C22.8631 16.742 22.7711 17.338 22.7711 18.05C22.7711 18.762 22.8631 19.358 23.0471 19.838C23.2391 20.318 23.5031 20.678 23.8391 20.918C24.1751 21.158 24.5631 21.278 25.0031 21.278Z" fill="#1E1E1E"></path> </g> <defs> <clipPath id="clip_garantia"> <rect width="45" height="45" fill="white"></rect> </clipPath> </defs> </svg> </div>
+      <div class="ti-text"><strong>Até 10 anos</strong><span>De garantia</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" stroke="#1E1E1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="39" height="27" rx="2.5"/><line x1="3" y1="19" x2="42" y2="19"/><rect x="9" y="28" width="11" height="5" rx="1"/></svg></div>
+      <div class="ti-text"><strong>Parcelamento</strong><span>Em até 10x sem juros</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M22.509 24.9976L31.7463 34.2349L27.0079 38.9734C24.5671 41.4141 20.6098 41.4141 18.169 38.9734L13.3512 34.1555L22.509 24.9976Z" stroke="#1E1E1E" stroke-width="1.5"></path> <path d="M22.509 19.4558L31.7463 10.2185L27.0079 5.48007C24.5671 3.0393 20.6098 3.03929 18.169 5.48007L13.3512 10.2979L22.509 19.4558Z" stroke="#1E1E1E" stroke-width="1.5"></path> <path d="M23.4721 22.1388L33.7058 32.3725L39.5201 26.5582C41.9608 24.1175 41.9606 20.1602 39.5201 17.7194L33.7058 11.9051L23.4721 22.1388Z" stroke="#1E1E1E" stroke-width="1.5"></path> <path d="M21.5279 22.1388L11.2942 32.3725L5.47989 26.5582C3.0392 24.1175 3.03937 20.1602 5.47989 17.7194L11.2942 11.9051L21.5279 22.1388Z" stroke="#1E1E1E" stroke-width="1.5"></path> </svg> </div>
+      <div class="ti-text"><strong>10% OFF</strong><span>Pagando no PIX</span></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="openbox.html">Open Box</a></li>
+          <li><a href="#">A Elements</a></li>
+          <li><a href="#">Venda Corporativa | Para Empresas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Políticas</h4>
+        <ul>
+          <li><a href="#">Política de Pontos</a></li>
+          <li><a href="#">Política de Indicação</a></li>
+          <li><a href="#">Política de Entrega</a></li>
+          <li><a href="#">Política de Cookies</a></li>
+          <li><a href="#">Política de Garantia</a></li>
+          <li><a href="#">Política de Pagamento</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Política de Entrega Expressa</a></li>
+          <li><a href="#">Política de Troca e Devolução</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">Comparar Modelos</a></li>
+          <li><a href="guia-de-compras.html">Guia de Compras</a></li>
+          <li><a href="#">Onde Comprar</a></li>
+          <li><a href="#">Central de Ajuda</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Fale conosco</h4>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          0800 067 0017
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          (48) 3374-6010
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          atendimento@elements.com.br
+        </div>
+        <div class="footer-hour-title">Horário de atendimento</div>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.7);margin-bottom:14px">Segunda à sexta das 09:00 às 18:00</p>
+        <a href="#" class="solicitar-btn">Solicitar Atendimento</a>
+      </div>
+      <div class="footer-col">
+        <h4>Baixe nosso aplicativo</h4>
+        <div class="app-badges">
+          <a href="#" class="app-badge"><span class="ab-icon"></span><span><small>Disponível na</small><strong>App Store</strong></span></a>
+          <a href="#" class="app-badge"><span class="ab-icon">▶</span><span><small>Disponível na</small><strong>Google Play</strong></span></a>
+        </div>
+        <div class="footer-pay-title">Pagamento</div>
+        <div class="pay-row">
+          <span class="pay-badge">AMEX</span>
+          <span class="pay-badge">ELO</span>
+          <span class="pay-badge">MASTER</span>
+          <span class="pay-badge">VISA</span>
+          <span class="pay-badge">PIX</span>
+        </div>
+        <div class="footer-cert-title">Certificados de segurança</div>
+        <div class="cert-row">
+          <span class="cert-badge">Shopify Secure</span>
+          <span class="cert-badge">GeoTrust</span>
+          <span class="cert-badge">PCI</span>
+          <span class="cert-badge">Google</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026, Centro de Tecnologia Elements - CNPJ 25.098.466/0001-00. Todos os direitos reservados.</p>
+    </div>
+    <div class="footer-tagline">Viva sem medo!</div>
+  </div>
+</footer>
+
+<div class="fab-wrap">
+  <a class="fab-wa" href="#">💬</a>
+  <a id="btt" href="#">↑</a>
+</div>
+
+<script>
+const CART_KEY='elements_cart';
+const COUPONS={'ELEMENTS10':0.10,'ERGONOMIA':0.05,'NOVO5':0.05};
+let activeCoupon=null,activePct=0;
+
+function getCart(){return JSON.parse(localStorage.getItem(CART_KEY)||'[]')}
+function saveCart(c){localStorage.setItem(CART_KEY,JSON.stringify(c));refreshBadge(c)}
+function refreshBadge(c){const t=(c||getCart()).reduce((s,i)=>s+i.qty,0);document.getElementById('cartBadge').textContent=t}
+
+function brl(n){return'R$ '+n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+
+function totals(cart){
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const disc=activePct?sub*activePct:0;
+  const frete=(sub-disc)>=500?0:29.90;
+  const tot=sub-disc+frete;
+  return{sub,disc,frete,tot,pix:tot*0.9};
+}
+
+function render(){
+  const cart=getCart();
+  const root=document.getElementById('cartRoot');
+  const warn=document.getElementById('cartWarning');
+  refreshBadge(cart);
+
+  if(!cart.length){
+    warn.style.display='none';
+    root.innerHTML=`
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <h2>Seu carrinho está vazio</h2>
+        <p>Explore nossos produtos ergonômicos e gamer e adicione-os ao carrinho.<br>Seu próximo setup começa aqui.</p>
+        <a href="index.html" class="btn-continue">← Continuar comprando</a>
+      </div>`;
+    return;
+  }
+
+  warn.style.display='none';
+  const {sub,disc,frete,tot,pix}=totals(cart);
+  const totalQty=cart.reduce((s,i)=>s+i.qty,0);
+  const freteGoal=500;
+  const progress=Math.min(100,Math.round((sub/freteGoal)*100));
+  const unlocked=sub>=freteGoal;
+
+  const items=cart.map((item,i)=>`
+    <div class="cart-item">
+      <div class="ci-img"><img src="${item.img}" alt="${item.name}" loading="lazy"></div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-variant">Cor: ${item.color||'–'}</div>
+        <div class="ci-row-bottom">
+          <div class="ci-qty">
+            <button class="cqb" onclick="chQty(${i},-1)">−</button>
+            <span class="cqn">${item.qty}</span>
+            <button class="cqb" onclick="chQty(${i},1)">+</button>
+          </div>
+          <div class="ci-price-main">${brl(item.price*item.qty)}</div>
+        </div>
+        <button class="ci-trash" onclick="rmItem(${i})" aria-label="Remover">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>`).join('');
+
+  const crossItems=[
+    {id:'axion',name:'Braço Articulado para Monitor Elements Axion',img:'https://loja.elements.com.br/cdn/shop/files/Braco_articulado_Axion_Preto_1.jpg?width=240',oldPrice:332.22,price:282.39,pct:'15% OFF'},
+    {id:'axion-duplo',name:'Braço Articulado para Monitor Elements Axion Duplo',img:'https://loja.elements.com.br/cdn/shop/files/Braco_articulado_Axion_Duplo_Preto-1.jpg?width=240',oldPrice:610,price:518.50,pct:'15% OFF'}
+  ];
+  const crossHtml=crossItems.map(c=>`
+    <div class="cross-item">
+      <div class="cross-img"><img src="${c.img}" alt="${c.name}" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="cross-info">
+        <div class="cross-name">${c.name}</div>
+        <div class="cross-prices">
+          <span class="cross-old">${brl(c.oldPrice)}</span>
+          <span class="cross-new">${brl(c.price)}</span>
+          <span class="cross-pct">${c.pct}</span>
+        </div>
+        <div class="cross-bottom">
+          <select class="cross-select"><option>Preto</option><option>Branco</option></select>
+          <button class="cross-add" onclick="addCross('${c.id}','${c.name}',${c.price},'${c.img}')">Adicionar</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  root.innerHTML=`
+    <div class="cart-head">
+      <h1>Seu carrinho ${totalQty}</h1>
+      <button class="cart-close" onclick="location.href='index.html'" aria-label="Fechar">✕</button>
+    </div>
+
+    <div class="cart-progress">
+      <div class="pg-icon">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="#444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="20" width="32" height="22" rx="2"/><path d="M34 26h12l8 8v8H34z"/><circle cx="12" cy="50" r="6"/><circle cx="44" cy="50" r="6"/></svg>
+      </div>
+      <div class="pg-content">
+        <div class="pg-text">${unlocked?'🎉 <strong>PARABÉNS!</strong> você desbloqueou uma <mark>OFERTA</mark>!':`Falta <strong>${brl(freteGoal-sub)}</strong> para desbloquear uma <mark>OFERTA</mark>`}</div>
+        <div class="pg-bar"><div class="pg-bar-fill" style="width:${progress}%"></div></div>
+      </div>
+    </div>
+
+    <div class="cart-items-list">${items}</div>
+
+    <div class="cart-cross">
+      <div class="cross-head">
+        <div class="pg-icon" style="width:28px;height:28px">🎉</div>
+        <div class="ch-text"><strong>PARABÉNS!</strong> você desbloqueou uma <mark>OFERTA</mark>!</div>
+      </div>
+      ${crossHtml}
+    </div>
+
+    <div class="cart-foot">
+      <div class="foot-row frete"><span class="lbl">Frete</span><span class="val">${frete===0?'Grátis':brl(frete)}</span></div>
+      <div class="foot-row tot"><span class="lbl">Total</span><span class="val">${brl(tot)} <small style="font-size:.7rem;font-weight:600;color:#555">BRL</small></span></div>
+      <button class="btn-checkout" onclick="location.href='pagamento.html'">Finalizar compra</button>
+    </div>`;
+}
+
+function chQty(i,d){const c=getCart();if(!c[i])return;c[i].qty=Math.max(1,c[i].qty+d);saveCart(c);render()}
+function rmItem(i){const c=getCart();c.splice(i,1);saveCart(c);render()}
+function addCross(id,name,price,img){
+  const c=getCart();
+  const ex=c.find(x=>x.id===id);
+  if(ex){ex.qty++}else{c.push({id,name,price,img,color:'Preto',qty:1})}
+  saveCart(c);render()
+}
+
+function applyCoupon(){
+  const code=(document.getElementById('couponInput')?.value||'').trim().toUpperCase();
+  const msg=document.getElementById('couponMsg');
+  if(!code){if(msg)msg.innerHTML='';return}
+  if(COUPONS[code]!==undefined){
+    activeCoupon=code;activePct=COUPONS[code];
+    if(msg)msg.innerHTML=`<span class="ok">✓ Cupom ${code} aplicado — ${activePct*100}% OFF</span>`;
+  }else{
+    activeCoupon=null;activePct=0;
+    if(msg)msg.innerHTML=`<span class="err">Cupom inválido ou expirado.</span>`;
+  }
+  render();
+}
+
+function toggleNav(id){const el=document.getElementById(id);const o=el.classList.contains('open');document.querySelectorAll('.nav-item').forEach(e=>e.classList.remove('open'));if(!o)el.classList.add('open')}
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-item'))document.querySelectorAll('.nav-item').forEach(e=>e.classList.remove('open'))});
+window.addEventListener('scroll',()=>document.getElementById('btt').classList.toggle('show',scrollY>400));
+
+render();
+(function(){const c=JSON.parse(localStorage.getItem('elements_cart')||'[]');const n=c.reduce((s,i)=>s+i.qty,0);const el=document.querySelector('.cart-count sup');if(el&&n>0)el.textContent=n;})();
+</script>
+<script src="mobile-menu.js?v=1" defer></script>
+</body>
+</html>
+
+

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia de Compras de Cadeiras Ergonômicas | Elements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --black:#1a1a1a;--white:#fff;
+      --gray-bg:#f5f5f5;--gray-border:#e5e5e5;--gray-text:#717171;
+      --purple:#6734ff;--purple-dk:#5620b0;--purple-lt:rgba(103,52,255,.08);
+      --gold:#e6ae4c;--red:#e53935;--green:#2e7d32;
+      --radius:10px;--radius-sm:6px;--trans:.2s ease;--max:1280px;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Nunito Sans','Segoe UI',sans-serif;color:var(--black);background:#fff;overflow-x:hidden}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    button{cursor:pointer;font-family:inherit}
+
+    /* TOPBAR */
+    .topbar{background:#111;color:rgba(255,255,255,.8);font-size:.78rem;font-weight:600;text-align:center;padding:9px 16px;letter-spacing:.02em}
+    .topbar strong{color:var(--gold)}
+
+    /* HEADER */
+    .header{background:#f5f5f5;border-bottom:1px solid var(--gray-border);position:sticky;top:0;z-index:300}
+    .header-inner{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;height:64px}
+    .main-nav{display:flex;align-items:center}
+    .nav-item{position:relative}
+    .nav-item>button{font-size:.95rem;font-weight:600;color:#111;padding:0 18px;height:64px;display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;white-space:nowrap;transition:color var(--trans);font-family:inherit}
+    .nav-item>button:hover{color:#000}
+    .nav-chevron{font-size:.55rem;color:#888;transition:transform var(--trans)}
+    .nav-item.open .nav-chevron{transform:rotate(180deg)}
+    .dropdown{position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--gray-border);border-radius:0 0 var(--radius) var(--radius);box-shadow:0 8px 24px rgba(0,0,0,.10);min-width:200px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .18s,transform .18s;z-index:400}
+    .nav-item.open .dropdown{opacity:1;pointer-events:auto;transform:translateY(0)}
+    .dropdown a{display:block;padding:11px 20px;font-size:.84rem;color:#333;font-weight:500;border-bottom:1px solid #f2f2f2;transition:background var(--trans)}
+    .dropdown a:last-child{border-bottom:none}
+    .dropdown a:hover{background:var(--gray-bg);color:#111}
+    .logo-center{display:flex;align-items:center;justify-content:center}
+    .logo-center a{display:flex;align-items:center}
+    .logo-center img{height:34px;width:auto}
+    .header-right{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+    .corp-link{font-size:.95rem;font-weight:600;color:#111;padding:0 14px;height:64px;display:flex;align-items:center;transition:color var(--trans);white-space:nowrap}
+    .corp-link:hover{color:#000}
+    .icon-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#333;background:none;border:none;cursor:pointer;transition:background var(--trans);text-decoration:none;position:relative}
+    .icon-btn:hover{background:var(--gray-bg)}
+    .icon-btn sup{font-size:.6rem;font-weight:900;background:var(--purple);color:#fff;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;position:absolute;top:4px;right:4px}
+
+    /* HERO */
+    .hero{background:#0d1117;padding:72px 24px 64px;text-align:center}
+    .hero h1{font-size:2.8rem;font-weight:900;color:#fff;letter-spacing:-.03em;margin-bottom:14px}
+    .hero p{font-size:1rem;color:rgba(255,255,255,.6);max-width:420px;margin:0 auto;line-height:1.6}
+
+    /* CONFIGURADOR */
+    .config-wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+    .config-card{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius);box-shadow:0 2px 20px rgba(0,0,0,.08);padding:48px 56px;margin-top:-40px;margin-bottom:0;position:relative;z-index:2}
+    @media(max-width:700px){.config-card{padding:28px 24px;margin-top:-24px}}
+
+    /* slider row */
+    .slider-row{display:flex;align-items:flex-start;gap:24px;margin-bottom:44px}
+    .slider-row:last-of-type{margin-bottom:32px}
+    .slider-icon{width:48px;height:48px;background:var(--gray-bg);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:2px}
+    .slider-col{flex:1;min-width:0}
+    .slider-label{font-size:.95rem;font-weight:800;color:#111;margin-bottom:0}
+
+    /* range + bubble */
+    /* padding-top reserva espaço para a bolha (32px bolha + 10px seta + 4px gap) */
+    .range-wrap{position:relative;padding-top:46px;padding-bottom:4px}
+    .range-track{height:4px;border-radius:2px;background:var(--gray-border);position:relative}
+    input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:transparent;outline:none;cursor:pointer;display:block;margin-top:-4px;position:relative;z-index:2}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:var(--black);border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer;transition:transform .15s}
+    input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+    input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--black);border-radius:50%;border:3px solid #fff;cursor:pointer}
+
+    /* bolha flutuante acima do polegar */
+    .bubble{position:absolute;top:0;background:var(--black);color:#fff;padding:5px 14px;border-radius:999px;font-size:.82rem;font-weight:700;white-space:nowrap;transform:translateX(-50%);pointer-events:none;z-index:10;line-height:1.4}
+    .bubble::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--black)}
+
+    /* labels min/max/mid abaixo da trilha */
+    .range-labels{display:flex;justify-content:space-between;font-size:.72rem;color:#bbb;font-weight:600;margin-top:8px}
+
+    /* resultado */
+    .result-line{text-align:center;padding:16px 0 4px;font-size:.92rem;color:var(--gray-text)}
+    .result-line strong{color:var(--black);font-weight:900}
+
+    /* PRODUTOS */
+    .products-wrap{max-width:1280px;margin:0 auto;padding:48px 20px 80px}
+    .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+
+    .pcard{position:relative;background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius);overflow:hidden;display:block;transition:transform var(--trans),box-shadow var(--trans)}
+    .pcard:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(0,0,0,.1)}
+    .pcard.hidden{display:none}
+    .pcard.match{border-color:rgba(103,52,255,.35)}
+    .pcard-img{position:relative;aspect-ratio:1;background:#fff;overflow:hidden}
+    .pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+    .pcard:hover .pcard-img img{transform:scale(1.03)}
+
+    /* badges */
+    .badges{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:5px}
+    .bdg{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;font-size:.62rem;font-weight:900;line-height:1.2}
+    .bdg-nr17{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7}
+    .bdg-compat{background:var(--purple);color:#fff;display:none}
+    .bdg-compat.on{display:inline-flex}
+    .bdg-off{background:#f44336;color:#fff}
+    .bdg-pct{position:absolute;top:10px;right:10px;background:#e53935;color:#fff;font-size:.66rem;font-weight:900;padding:3px 8px;border-radius:4px}
+
+    .pcard-body{padding:14px}
+    .pcard-name{font-size:.86rem;font-weight:800;color:#111;margin-bottom:3px;line-height:1.3}
+    .pcard-spec{font-size:.72rem;color:var(--gray-text);margin-bottom:7px}
+    .pcard-compat-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+    .ctag{font-size:.63rem;font-weight:700;padding:2px 7px;border-radius:4px;background:#f5f0ff;color:var(--purple)}
+    .pcard-stars{font-size:.72rem;color:var(--gold);margin-bottom:7px}
+    .pcard-stars span{color:var(--gray-text)}
+    .pcard-old{font-size:.73rem;color:#bbb;text-decoration:line-through}
+    .pcard-new{font-size:1.25rem;font-weight:900;color:#6734ff}
+    .pcard-pix{font-size:.69rem;color:var(--green);font-weight:700;margin-top:2px}
+    .pcard-inst{font-size:.69rem;color:var(--gray-text);margin-bottom:10px}
+    .pcard-btn{width:100%;padding:10px;background:var(--purple);color:#fff;border:none;border-radius:var(--radius-sm);font-size:.82rem;font-weight:800;cursor:pointer;transition:background var(--trans)}
+    .pcard-btn:hover{background:var(--purple-dk)}
+
+    /* empty */
+    .empty-state{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--gray-text)}
+    .empty-state h3{font-size:1.1rem;font-weight:800;color:#111;margin:12px 0 6px}
+
+    /* FAQ */
+    .faq-section{background:#f9f9f9;border-top:1px solid var(--gray-border);padding:64px 20px}
+    .faq-inner{max-width:740px;margin:0 auto}
+    .faq-h{font-size:1.5rem;font-weight:900;color:#111;text-align:center;margin-bottom:32px}
+    .faq-item{border-bottom:1px solid var(--gray-border)}
+    .faq-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 0;background:none;border:none;text-align:left;font-size:.93rem;font-weight:800;color:#111;cursor:pointer;font-family:inherit}
+    .faq-btn:hover{color:var(--purple)}
+    .faq-icon{font-size:1.2rem;color:var(--purple);flex-shrink:0;transition:transform .2s}
+    .faq-item.open .faq-icon{transform:rotate(45deg)}
+    .faq-a{display:none;padding:0 0 17px;font-size:.85rem;color:var(--gray-text);line-height:1.75}
+    .faq-item.open .faq-a{display:block}
+
+    /* REVIEWS */
+    .reviews{background:#fff;border-top:1px solid var(--gray-border);padding:64px 20px}
+    .reviews-inner{max-width:var(--max);margin:0 auto}
+    .rev-h{font-size:1.5rem;font-weight:900;color:#111;margin-bottom:28px;text-align:center}
+    .rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+    .rev-card{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius);padding:20px}
+    .rev-stars{color:var(--gold);margin-bottom:8px;font-size:.88rem}
+    .rev-title{font-size:.86rem;font-weight:900;color:#111;margin-bottom:5px}
+    .rev-body{font-size:.8rem;color:var(--gray-text);line-height:1.65;margin-bottom:12px}
+    .rev-author{font-size:.73rem;font-weight:800;color:#111}
+    .rev-product{font-size:.67rem;color:var(--purple);margin-top:2px}
+
+    /* FOOTER */
+    .footer{background:#111;color:rgba(255,255,255,.6);padding:48px 24px 24px}
+    .footer-inner{max-width:var(--max);margin:0 auto}
+    .footer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:32px;margin-bottom:36px}
+    .footer-col h4{font-size:.78rem;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+    .footer-col a{display:block;font-size:.78rem;color:rgba(255,255,255,.55);padding:3px 0;transition:color var(--trans)}
+    .footer-col a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-size:.72rem;color:rgba(255,255,255,.35);text-align:center}
+
+    @media(max-width:860px){
+      .hero h1{font-size:2rem}
+      .slider-row{gap:12px}
+      .slider-icon{width:36px;height:36px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  Frete <strong>GRÁTIS</strong> Sul, Sudeste e Brasília acima de R$500 &nbsp;|&nbsp;
+  <strong>10% OFF</strong> pagando no Pix &nbsp;|&nbsp; 10x sem juros no cartão
+</div>
+
+<header class="header">
+  <div class="header-inner">
+    <nav class="main-nav">
+      <div class="nav-item" id="nav-cadeiras">
+        <button onclick="toggleNav('nav-cadeiras')">Cadeiras <span class="nav-chevron">▼</span></button>
+        <div class="dropdown">
+          <a href="colecao.html" style="font-weight:800;color:#111">Cadeiras Ergonômicas</a>
+          <a href="colecao-gamer.html">Cadeiras Gamer</a>
+          <a href="openbox.html">OpenBox</a>
+          <a href="colecao-todas.html">Ver Todas</a>
+          <a href="colecao-altos.html">Cadeiras para Altos</a>
+        </div>
+      </div>
+      <div class="nav-item" id="nav-acessorios">
+        <button onclick="toggleNav('nav-acessorios')">Acessórios <span class="nav-chevron">▼</span></button>
+        <div class="dropdown">
+          <a href="colecao-suportes.html">Suportes de Monitor</a>
+          <a href="colecao-moveis.html">Organizador de Fios</a>
+          <a href="#">Decoração e Iluminação</a>
+        </div>
+      </div>
+      <div class="nav-item" id="nav-moveis">
+        <button onclick="toggleNav('nav-moveis')">Móveis <span class="nav-chevron">▼</span></button>
+        <div class="dropdown">
+          <a href="colecao-moveis.html">Ver Todos</a>
+          <a href="colecao-gaveteiros.html">Gaveteiro</a>
+          <a href="colecao-banquetas.html">Banqueta</a>
+        </div>
+      </div>
+      <div class="nav-item" id="nav-mesas">
+        <button onclick="toggleNav('nav-mesas')">Mesas <span class="nav-chevron">▼</span></button>
+        <div class="dropdown">
+          <a href="colecao-mesas.html">Ver Todas as Mesas</a>
+        </div>
+      </div>
+    </nav>
+    <div class="logo-center">
+      <a href="index.html">
+        <img src="https://loja.elements.com.br/cdn/shop/files/Prancheta_1_6_1_1.png?v=1720108403&width=300" alt="Elements"
+             onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<span style=\'font-size:1rem;font-weight:900;letter-spacing:.06em;color:#111\'>△ ELEMENTS</span>')">
+      </a>
+    </div>
+    <div class="header-right">
+      <a href="#" class="corp-link">Venda Corporativa</a>
+      <a href="#" class="icon-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </a>
+      <a href="#" class="icon-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="carrinho.html" class="icon-btn" id="cartBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <sup id="cartCount">0</sup>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Guia de compras</h1>
+  <p>Encontre a cadeira perfeita para você</p>
+</section>
+
+<div class="config-wrap">
+  <div class="config-card">
+
+<div class="slider-row">
+      <div class="slider-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="slider-col">
+        <div class="slider-label">Sua Altura</div>
+        <div class="range-wrap">
+          
+          <div class="bubble" id="bubble-h">1,70m</div>
+          
+          <div class="range-track" id="track-h">
+            <input type="range" id="slider-h" min="80" max="200" value="170" step="1" oninput="onSlider('h')">
+          </div>
+          <div class="range-labels"><span>0,80m</span><span>1,40m</span><span>2,00m</span></div>
+        </div>
+      </div>
+    </div>
+
+<div class="slider-row">
+      <div class="slider-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a6 6 0 0 0-1 6h13a6 6 0 0 0-1-6"/><path d="M4 14h16l-1 5H5l-1-5z"/></svg>
+      </div>
+      <div class="slider-col">
+        <div class="slider-label">Seu Peso</div>
+        <div class="range-wrap">
+          <div class="bubble" id="bubble-w">70kg</div>
+          <div class="range-track" id="track-w">
+            <input type="range" id="slider-w" min="40" max="150" value="70" step="1" oninput="onSlider('w')">
+          </div>
+          <div class="range-labels"><span>40kg</span><span>95kg</span><span>150kg</span></div>
+        </div>
+      </div>
+    </div>
+
+<div class="result-line" id="resultLine">
+      <strong id="resultNum">0</strong> cadeiras encontradas para suas especificações
+    </div>
+
+  </div>
+</div>
+
+<div class="products-wrap">
+  <div class="prod-grid" id="prodGrid">
+
+    <a class="pcard" href="produto.html?id=lira" id="pc-lira"
+       data-hmin="150" data-hmax="185" data-wmin="40" data-wmax="100">
+      <div class="pcard-img">
+        <img src="https://loja.elements.com.br/cdn/shop/files/cadeira-ergonomica-Lira-Cinza-8_copia_602df614-62c7-4948-a617-fb31b2f73b16.jpg?v=1777460430&width=400" alt="Lira" loading="lazy">
+        <div class="badges">
+          <span class="bdg bdg-nr17">NR-17</span>
+          <span class="bdg bdg-compat" id="bc-lira">✓ Compatível</span>
+        </div>
+        <span class="bdg-pct">14% OFF</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Cadeira Ergonômica Elements Lira</div>
+        <div class="pcard-spec">Apoio 3D · Lombar ajustável · Mesh</div>
+        <div class="pcard-compat-tags"><span class="ctag">1,50 – 1,85m</span><span class="ctag">até 100kg</span></div>
+        <div class="pcard-stars">★★★★★ <span>(127)</span></div>
+        <div class="pcard-old">R$ 1.045,00</div>
+        <div class="pcard-new">R$ 899,00</div>
+        <div class="pcard-pix">R$ 809,10 no Pix com 10% OFF</div>
+        <div class="pcard-inst">ou 10x de R$ 99,89 sem juros</div>
+        <button class="pcard-btn" onclick="addCart(event,'lira','Cadeira Ergonômica Elements Lira',899)">Adicionar ao carrinho</button>
+      </div>
+    </a>
+
+    <a class="pcard" href="produto.html?id=albari" id="pc-albari"
+       data-hmin="155" data-hmax="190" data-wmin="45" data-wmax="110">
+      <div class="pcard-img">
+        <img src="https://loja.elements.com.br/cdn/shop/files/cadeira-ergonomica-Albari-cinza.jpg?v=1767903231&width=400" alt="Albari" loading="lazy">
+        <div class="badges">
+          <span class="bdg bdg-nr17">NR-17</span>
+          <span class="bdg bdg-compat" id="bc-albari">✓ Compatível</span>
+        </div>
+        <span class="bdg-pct">21% OFF</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Cadeira Ergonômica Elements Albari</div>
+        <div class="pcard-spec">Apoio 4D · Lombar tensão · Espuma D45</div>
+        <div class="pcard-compat-tags"><span class="ctag">1,55 – 1,90m</span><span class="ctag">até 110kg</span></div>
+        <div class="pcard-stars">★★★★★ <span>(214)</span></div>
+        <div class="pcard-old">R$ 1.391,00</div>
+        <div class="pcard-new">R$ 1.099,00</div>
+        <div class="pcard-pix">R$ 989,10 no Pix com 10% OFF</div>
+        <div class="pcard-inst">ou 10x de R$ 122,11 sem juros</div>
+        <button class="pcard-btn" onclick="addCart(event,'albari','Cadeira Ergonômica Elements Albari',1099)">Adicionar ao carrinho</button>
+      </div>
+    </a>
+
+    <a class="pcard" href="produto.html?id=serena" id="pc-serena"
+       data-hmin="155" data-hmax="190" data-wmin="45" data-wmax="115">
+      <div class="pcard-img">
+        <img src="https://loja.elements.com.br/cdn/shop/files/cadeira-ergonomica-Serena-Cinza-4_copia.jpg?v=1769457243&width=400" alt="Serena" loading="lazy">
+        <div class="badges">
+          <span class="bdg bdg-nr17">NR-17</span>
+          <span class="bdg bdg-compat" id="bc-serena">✓ Compatível</span>
+        </div>
+        <span class="bdg-pct">21% OFF</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Cadeira Ergonômica Elements Serena</div>
+        <div class="pcard-spec">Apoio 4D · Encosto 12 níveis · Mesh</div>
+        <div class="pcard-compat-tags"><span class="ctag">1,55 – 1,90m</span><span class="ctag">até 115kg</span></div>
+        <div class="pcard-stars">★★★★★ <span>(389)</span></div>
+        <div class="pcard-old">R$ 1.776,67</div>
+        <div class="pcard-new">R$ 1.399,00</div>
+        <div class="pcard-pix">R$ 1.259,10 no Pix com 10% OFF</div>
+        <div class="pcard-inst">ou 10x de R$ 155,45 sem juros</div>
+        <button class="pcard-btn" onclick="addCart(event,'serena','Cadeira Ergonômica Elements Serena',1399)">Adicionar ao carrinho</button>
+      </div>
+    </a>
+
+    <a class="pcard" href="produto.html?id=rasala" id="pc-rasala"
+       data-hmin="160" data-hmax="195" data-wmin="50" data-wmax="120">
+      <div class="pcard-img">
+        <img src="https://loja.elements.com.br/cdn/shop/files/Cadeira-ergonomica-rasala-Cinzacopia.jpg?v=1773689324&width=400" alt="Rasala" loading="lazy">
+        <div class="badges">
+          <span class="bdg bdg-nr17">NR-17</span>
+          <span class="bdg bdg-compat" id="bc-rasala">✓ Compatível</span>
+        </div>
+        <span class="bdg-pct">22% OFF</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Cadeira Ergonômica Elements Rasala</div>
+        <div class="pcard-spec">Apoio 5D · Lombar massagem · Espuma D60</div>
+        <div class="pcard-compat-tags"><span class="ctag">1,60 – 1,95m</span><span class="ctag">até 120kg</span></div>
+        <div class="pcard-stars">★★★★★ <span>(98)</span></div>
+        <div class="pcard-old">R$ 2.054,44</div>
+        <div class="pcard-new">R$ 1.599,00</div>
+        <div class="pcard-pix">R$ 1.439,10 no Pix com 10% OFF</div>
+        <div class="pcard-inst">ou 10x de R$ 177,67 sem juros</div>
+        <button class="pcard-btn" onclick="addCart(event,'rasala','Cadeira Ergonômica Elements Rasala',1599)">Adicionar ao carrinho</button>
+      </div>
+    </a>
+
+    <a class="pcard" href="produto.html?id=nimea" id="pc-nimea"
+       data-hmin="160" data-hmax="195" data-wmin="50" data-wmax="120">
+      <div class="pcard-img">
+        <img src="https://loja.elements.com.br/cdn/shop/files/CadeiraergonomicaNimeaCinza-10.jpg?v=1768243915&width=400" alt="Niméa" loading="lazy">
+        <div class="badges">
+          <span class="bdg bdg-nr17">NR-17</span>
+          <span class="bdg bdg-compat" id="bc-nimea">✓ Compatível</span>
+        </div>
+        <span class="bdg-pct">29% OFF</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Cadeira Ergonômica Elements Niméa</div>
+        <div class="pcard-spec">Apoio 4D · Lombar tensão + altura · Memory foam</div>
+        <div class="pcard-compat-tags"><span class="ctag">1,60 – 1,95m</span><span class="ctag">até 120kg</span></div>
+        <div class="pcard-stars">★★★★★ <span>(276)</span></div>
+        <div class="pcard-old">R$ 2.665,56</div>
+        <div class="pcard-new">R$ 1.899,00</div>
+        <div class="pcard-pix">R$ 1.709,10 no Pix com 10% OFF</div>
+        <div class="pcard-inst">ou 10x de R$ 211,00 sem juros</div>
+        <button class="pcard-btn" onclick="addCart(event,'nimea','Cadeira Ergonômica Elements Niméa',1899)">Adicionar ao carrinho</button>
+      </div>
+    </a>
+
+    <a class="pcard" href="produto.html?id=galatea" id="pc-galatea"
+       data-hmin="160" data-hmax="200" data-wmin="55" data-wmax="130">
+      <div class="pcard-img">
+        <img src="https://loja.elements.com.br/cdn/shop/files/cadeira-ergonomica-Galatea-Preta-13_copia.jpg?v=1773691161&width=400" alt="Galatea" loading="lazy">
+        <div class="badges">
+          <span class="bdg bdg-nr17">NR-17</span>
+          <span class="bdg bdg-compat" id="bc-galatea">✓ Compatível</span>
+        </div>
+        <span class="bdg-pct">28% OFF</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Cadeira Ergonômica Elements Galatea</div>
+        <div class="pcard-spec">Apoio 6D · Lombar massagem · Espuma D60</div>
+        <div class="pcard-compat-tags"><span class="ctag">1,60 – 2,00m</span><span class="ctag">até 130kg</span></div>
+        <div class="pcard-stars">★★★★★ <span>(451)</span></div>
+        <div class="pcard-old">R$ 2.766,78</div>
+        <div class="pcard-new">R$ 1.999,00</div>
+        <div class="pcard-pix">R$ 1.799,10 no Pix com 10% OFF</div>
+        <div class="pcard-inst">ou 10x de R$ 222,12 sem juros</div>
+        <button class="pcard-btn" onclick="addCart(event,'galatea','Cadeira Ergonômica Elements Galatea',1999)">Adicionar ao carrinho</button>
+      </div>
+    </a>
+
+    <a class="pcard" href="produto.html?id=eterea" id="pc-eterea"
+       data-hmin="155" data-hmax="195" data-wmin="45" data-wmax="130">
+      <div class="pcard-img">
+        <img src="https://loja.elements.com.br/cdn/shop/files/cadeira-ergonomica-Eterea-preta-4_copia.jpg?v=1770844077&width=400" alt="Etérea" loading="lazy">
+        <div class="badges">
+          <span class="bdg bdg-nr17">NR-17</span>
+          <span class="bdg bdg-compat" id="bc-eterea">✓ Compatível</span>
+        </div>
+        <span class="bdg-pct">23% OFF</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Cadeira Ergonômica Elements Etérea</div>
+        <div class="pcard-spec">Apoio 6D · Encosto 12 níveis · Memory foam premium</div>
+        <div class="pcard-compat-tags"><span class="ctag">1,55 – 1,95m</span><span class="ctag">até 130kg</span></div>
+        <div class="pcard-stars">★★★★★ <span>(312)</span></div>
+        <div class="pcard-old">R$ 6.276,67</div>
+        <div class="pcard-new">R$ 4.829,90</div>
+        <div class="pcard-pix">R$ 4.346,91 no Pix com 10% OFF</div>
+        <div class="pcard-inst">ou 10x de R$ 536,66 sem juros</div>
+        <button class="pcard-btn" onclick="addCart(event,'eterea','Cadeira Ergonômica Elements Etérea',4829.90)">Adicionar ao carrinho</button>
+      </div>
+    </a>
+
+    <a class="pcard" href="produto.html?id=calaena" id="pc-calaena"
+       data-hmin="160" data-hmax="195" data-wmin="55" data-wmax="130">
+      <div class="pcard-img">
+        <img src="https://loja.elements.com.br/cdn/shop/files/cadeira-ergonomica-elements-Calaena-Kano-preta-1_copia.jpg?v=1775742618&width=400" alt="Calaena" loading="lazy">
+        <div class="badges">
+          <span class="bdg bdg-nr17">NR-17</span>
+          <span class="bdg bdg-compat" id="bc-calaena">✓ Compatível</span>
+        </div>
+        <span class="bdg-pct">23% OFF</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Cadeira Ergonômica de Massagem Calaena</div>
+        <div class="pcard-spec">Apoio 6D · Massagem lombar · Memory foam</div>
+        <div class="pcard-compat-tags"><span class="ctag">1,60 – 1,95m</span><span class="ctag">até 130kg</span></div>
+        <div class="pcard-stars">★★★★★ <span>(187)</span></div>
+        <div class="pcard-old">R$ 7.832,22</div>
+        <div class="pcard-new">R$ 5.999,00</div>
+        <div class="pcard-pix">R$ 5.399,10 no Pix com 10% OFF</div>
+        <div class="pcard-inst">ou 10x de R$ 666,56 sem juros</div>
+        <button class="pcard-btn" onclick="addCart(event,'calaena','Cadeira de Massagem Calaena',5999)">Adicionar ao carrinho</button>
+      </div>
+    </a>
+
+    <a class="pcard" href="produto.html?id=egea" id="pc-egea"
+       data-hmin="165" data-hmax="200" data-wmin="60" data-wmax="150">
+      <div class="pcard-img">
+        <img src="https://loja.elements.com.br/cdn/shop/files/cadeira-ergonomica-Galatea-Preta-13_copia.jpg?v=1773691161&width=400" alt="Egea" loading="lazy">
+        <div class="badges">
+          <span class="bdg bdg-nr17">NR-17</span>
+          <span class="bdg bdg-compat" id="bc-egea">✓ Compatível</span>
+        </div>
+        <span class="bdg-pct">23% OFF</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Cadeira Ergonômica Elements Egea</div>
+        <div class="pcard-spec">Apoio 5D · Lombar 3D · Espuma D60 premium</div>
+        <div class="pcard-compat-tags"><span class="ctag">1,65 – 2,00m</span><span class="ctag">até 150kg</span></div>
+        <div class="pcard-stars">★★★★★ <span>(143)</span></div>
+        <div class="pcard-old">R$ 7.793,00</div>
+        <div class="pcard-new">R$ 5.999,00</div>
+        <div class="pcard-pix">R$ 5.399,10 no Pix com 10% OFF</div>
+        <div class="pcard-inst">ou 10x de R$ 666,56 sem juros</div>
+        <button class="pcard-btn" onclick="addCart(event,'egea','Cadeira Ergonômica Elements Egea',5999)">Adicionar ao carrinho</button>
+      </div>
+    </a>
+
+    <div class="empty-state" id="emptyState" style="display:none">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <h3>Nenhuma cadeira encontrada</h3>
+      <p>Tente ajustar os filtros de altura e peso.</p>
+    </div>
+  </div>
+</div>
+
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-h">Perguntas Frequentes</div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="faqToggle(this)">Quando minha cadeira chega? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Após confirmação do pagamento, despachamos em até <strong>2 dias úteis</strong>. Sul e Sudeste: 3–5 dias. Demais regiões: até 10 dias. Rastreamento enviado por e-mail.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="faqToggle(this)">Meu cartão é cobrado agora? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Sim, a cobrança é feita no ato da compra. A nota fiscal é emitida no despacho, conforme a legislação brasileira.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="faqToggle(this)">E se o produto atrasar? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Você será notificado imediatamente por e-mail e pode solicitar <strong>reembolso integral</strong> sem burocracia.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="faqToggle(this)">Posso parcelar? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Sim! Até <strong>10× sem juros</strong> no cartão. Pagando no Pix você tem <strong>10% de desconto</strong> adicional.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="faqToggle(this)">Qual a garantia? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><strong>Até 6 anos de garantia</strong> — a maior do mercado. Suporte via WhatsApp, troca sem burocracia e assistência em todo o Brasil.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="faqToggle(this)">O que é NR-17? <span class="faq-icon">+</span></button>
+      <div class="faq-a">A <strong>Norma Regulamentadora 17</strong> define os parâmetros mínimos de ergonomia no trabalho. Todas as nossas cadeiras atendem ou superam os requisitos da NR-17, garantindo saúde e conforto postural.</div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="reviews-inner">
+    <div class="rev-h">O que nossos clientes dizem</div>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-title">Cadeira confortável e fácil montagem!</div>
+        <div class="rev-body">Montei em menos de 10 minutos e a entrega chegou antes do prazo. Diferença nas costas após 3 meses de uso é incrível.</div>
+        <div class="rev-author">Douglas Stanczyk</div>
+        <div class="rev-product">Cadeira Ergonômica Elements</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-title">Showroom com experiência e produto ótimo</div>
+        <div class="rev-body">Fui ao showroom, a especialista Larissa me orientou perfeitamente. A Serena superou todas as expectativas — acabamento impecável.</div>
+        <div class="rev-author">Orides</div>
+        <div class="rev-product">Cadeira Ergonômica Elements Serena</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-title">Cadeira excelente, vale cada centavo</div>
+        <div class="rev-body">Trabalho 10h por dia. Desde a Galatea, as dores nas costas sumiram. Recomendo para todos que trabalham muito sentados!</div>
+        <div class="rev-author">Adrian Pereira de Souza Matos</div>
+        <div class="rev-product">Cadeira Ergonômica Elements Galatea</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-title">Usei o guia e acertei na primeira</div>
+        <div class="rev-body">Coloquei 1,88m e 95kg no guia — a Egea apareceu como recomendada. Chegou em 4 dias, ficou perfeita para meu porte. Nota 10!</div>
+        <div class="rev-author">Rodrigo Fernandes</div>
+        <div class="rev-product">Cadeira Ergonômica Elements Egea</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-title">Qualidade premium, preço justo</div>
+        <div class="rev-body">Pesquisei muito antes de comprar. A Elements entrega o que promete — lombar real, apoios ajustáveis e material durável.</div>
+        <div class="rev-author">Marcos Oliveira</div>
+        <div class="rev-product">Cadeira Ergonômica Elements Niméa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="openbox.html">Open Box</a></li>
+          <li><a href="#">A Elements</a></li>
+          <li><a href="#">Venda Corporativa | Para Empresas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Políticas</h4>
+        <ul>
+          <li><a href="#">Política de Pontos</a></li>
+          <li><a href="#">Política de Indicação</a></li>
+          <li><a href="#">Política de Entrega</a></li>
+          <li><a href="#">Política de Cookies</a></li>
+          <li><a href="#">Política de Garantia</a></li>
+          <li><a href="#">Política de Pagamento</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Política de Entrega Expressa</a></li>
+          <li><a href="#">Política de Troca e Devolução</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">Comparar Modelos</a></li>
+          <li><a href="guia-de-compras.html">Guia de Compras</a></li>
+          <li><a href="#">Onde Comprar</a></li>
+          <li><a href="#">Central de Ajuda</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Fale conosco</h4>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          0800 067 0017
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          (48) 3374-6010
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          atendimento@elements.com.br
+        </div>
+        <div class="footer-hour-title">Horário de atendimento</div>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.7);margin-bottom:14px">Segunda à sexta das 09:00 às 18:00</p>
+        <a href="#" class="solicitar-btn">Solicitar Atendimento</a>
+      </div>
+      <div class="footer-col">
+        <h4>Baixe nosso aplicativo</h4>
+        <div class="app-badges">
+          <a href="#" class="app-badge"><span class="ab-icon"></span><span><small>Disponível na</small><strong>App Store</strong></span></a>
+          <a href="#" class="app-badge"><span class="ab-icon">▶</span><span><small>Disponível na</small><strong>Google Play</strong></span></a>
+        </div>
+        <div class="footer-pay-title">Pagamento</div>
+        <div class="pay-row">
+          <span class="pay-badge">AMEX</span>
+          <span class="pay-badge">ELO</span>
+          <span class="pay-badge">MASTER</span>
+          <span class="pay-badge">VISA</span>
+          <span class="pay-badge">PIX</span>
+        </div>
+        <div class="footer-cert-title">Certificados de segurança</div>
+        <div class="cert-row">
+          <span class="cert-badge">Shopify Secure</span>
+          <span class="cert-badge">GeoTrust</span>
+          <span class="cert-badge">PCI</span>
+          <span class="cert-badge">Google</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026, Centro de Tecnologia Elements - CNPJ 25.098.466/0001-00. Todos os direitos reservados.</p>
+    </div>
+    <div class="footer-tagline">Viva sem medo!</div>
+  </div>
+</footer>
+
+<script>
+const CART_KEY = 'elements_cart';
+
+/* NAV */
+function toggleNav(id) {
+  document.querySelectorAll('.nav-item').forEach(n => { if (n.id !== id) n.classList.remove('open'); });
+  document.getElementById(id)?.classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-item')) document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('open'));
+});
+
+/* CARRINHO */
+function getCart() { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+function syncBadge() {
+  const n = getCart().reduce((s,i) => s + i.qty, 0);
+  const el = document.getElementById('cartCount');
+  if (el) el.textContent = n;
+}
+function addCart(evt, id, name, price) {
+  evt.preventDefault();
+  const cart = getCart();
+  const ex = cart.find(i => i.id === id);
+  if (ex) ex.qty++;
+  else {
+    const img = document.querySelector(`#pc-${id} img`)?.src || '';
+    cart.push({ id, name, price, qty: 1, img, color: '' });
+  }
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  syncBadge();
+  toast(name + ' adicionado ao carrinho!');
+}
+function toast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  Object.assign(t.style, {
+    position:'fixed', bottom:'24px', left:'50%', transform:'translateX(-50%) translateY(0)',
+    background:'#111', color:'#fff', padding:'11px 22px', borderRadius:'8px',
+    fontSize:'.83rem', fontWeight:'700', zIndex:'9999', whiteSpace:'nowrap',
+    boxShadow:'0 4px 16px rgba(0,0,0,.25)', opacity:'1',
+    animation:'toastIn .3s ease', pointerEvents:'none'
+  });
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2600);
+}
+const _s = document.createElement('style');
+_s.textContent = '@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}';
+document.head.appendChild(_s);
+
+/* SLIDERS */
+function posicionaBolha(sliderId, bolhaId) {
+  const slider = document.getElementById(sliderId);
+  const bolha  = document.getElementById(bolhaId);
+  if (!slider || !bolha) return;
+  const min = +slider.min, max = +slider.max, val = +slider.value;
+  const pct = (val - min) / (max - min);
+  const trackW = slider.offsetWidth;
+  const thumbW = 20;
+  // posição do centro do polegar dentro da trilha
+  const pos = pct * (trackW - thumbW) + thumbW / 2;
+  bolha.style.left = pos + 'px';
+}
+
+function atualizaTrack(sliderId) {
+  const slider = document.getElementById(sliderId);
+  if (!slider) return;
+  const pct = ((+slider.value - +slider.min) / (+slider.max - +slider.min) * 100).toFixed(1);
+  // pinta a trilha com gradiente: parte esquerda escura, direita cinza
+  const track = slider.closest('.range-track');
+  if (track) track.style.background = `linear-gradient(to right, var(--black) ${pct}%, var(--gray-border) ${pct}%)`;
+}
+
+function onSlider(tipo) {
+  const sliderH = document.getElementById('slider-h');
+  const sliderW = document.getElementById('slider-w');
+  const h = +sliderH.value;
+  const w = +sliderW.value;
+
+  // atualiza bolha e track
+  const hM = (h / 100).toFixed(2).replace('.', ',');
+  document.getElementById('bubble-h').textContent = hM + 'm';
+  document.getElementById('bubble-w').textContent = w + 'kg';
+  posicionaBolha('slider-h', 'bubble-h');
+  posicionaBolha('slider-w', 'bubble-w');
+  atualizaTrack('slider-h');
+  atualizaTrack('slider-w');
+
+  // filtra produtos
+  const cards = document.querySelectorAll('.pcard[data-hmin]');
+  let count = 0;
+  cards.forEach(card => {
+    const hmin = +card.dataset.hmin, hmax = +card.dataset.hmax;
+    const wmin = +card.dataset.wmin, wmax = +card.dataset.wmax;
+    const id   = card.id.replace('pc-', '');
+    const compat = document.getElementById('bc-' + id);
+    const fits = h >= hmin && h <= hmax && w >= wmin && w <= wmax;
+    if (fits) {
+      card.classList.remove('hidden');
+      card.classList.add('match');
+      if (compat) compat.classList.add('on');
+      count++;
+    } else {
+      card.classList.add('hidden');
+      card.classList.remove('match');
+      if (compat) compat.classList.remove('on');
+    }
+  });
+
+  document.getElementById('emptyState').style.display = count === 0 ? 'flex' : 'none';
+  document.getElementById('resultNum').textContent = count;
+}
+
+/* FAQ */
+function faqToggle(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+/* INIT */
+syncBadge();
+// posiciona bolhas e renderiza tracks após layout
+window.addEventListener('load', () => {
+  posicionaBolha('slider-h', 'bubble-h');
+  posicionaBolha('slider-w', 'bubble-w');
+  atualizaTrack('slider-h');
+  atualizaTrack('slider-w');
+  onSlider('h'); // filtra com valores padrão
+});
+window.addEventListener('resize', () => {
+  posicionaBolha('slider-h', 'bubble-h');
+  posicionaBolha('slider-w', 'bubble-w');
+});
+(function(){const c=JSON.parse(localStorage.getItem('elements_cart')||'[]');const n=c.reduce((s,i)=>s+i.qty,0);const el=document.querySelector('#cartCount');if(el)el.textContent=n>0?n:0;})();
+</script>
+<script src="pcard-hover.js?v=2" defer></script>
+<script src="mobile-menu.js?v=1" defer></script>
+</body>
+</html>
+
+

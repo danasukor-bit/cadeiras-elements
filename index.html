@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elements – Cadeiras Ergonômicas, Gamer, Mesas e Suportes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #1a1a1a;
+      --white: #ffffff;
+      --gray-bg: #f5f5f5;
+      --gray-border: #e5e5e5;
+      --gray-text: #717171;
+      --gold: #e6ae4c;
+      --red: #e53935;
+      --green: #2e7d32;
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,.08);
+      --shadow: 0 2px 12px rgba(0,0,0,.10);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,.14);
+      --trans: .2s ease;
+      --max: 1280px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito Sans', 'Segoe UI', sans-serif; color: var(--black); background: #fff; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; }
+
+.topbar {
+      background: #111;
+      color: rgba(255,255,255,.8);
+      font-size: .78rem; font-weight: 600;
+      text-align: center; padding: 9px 16px;
+      letter-spacing: .02em;
+    }
+    .topbar a { color: var(--gold); }
+
+.header {
+      background: #fff;
+      border-bottom: 1px solid var(--gray-border);
+      position: sticky; top: 0; z-index: 300;
+    }
+    .header-inner {
+      max-width: 1500px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 40px; height: 64px;
+    }
+
+    /* LEFT NAV */
+    .main-nav { display: flex; align-items: center; gap: 0; }
+    .nav-item { position: relative; }
+    .nav-item > a, .nav-item > button {
+      font-size: .95rem; font-weight: 600; color: #111;
+      padding: 0 18px; height: 64px;
+      display: flex; align-items: center; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      white-space: nowrap; transition: color var(--trans);
+      font-family: inherit;
+    }
+    .nav-item > a:hover, .nav-item > button:hover { color: #000; }
+    .nav-item > button.active { color: #000; }
+    .nav-chevron { font-size: .55rem; color: #888; transition: transform var(--trans); }
+    .nav-item.open .nav-chevron { transform: rotate(180deg); }
+
+    /* DROPDOWN */
+    .dropdown {
+      position: absolute; top: 100%; left: 0;
+      background: #fff;
+      border: 1px solid var(--gray-border);
+      border-radius: 0 0 var(--radius) var(--radius);
+      box-shadow: 0 8px 24px rgba(0,0,0,.10);
+      min-width: 200px;
+      opacity: 0; pointer-events: none; transform: translateY(-6px);
+      transition: opacity .18s ease, transform .18s ease;
+      z-index: 400;
+    }
+    .nav-item.open .dropdown { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .dropdown a {
+      display: block; padding: 11px 20px;
+      font-size: .84rem; color: #333; font-weight: 500;
+      border-bottom: 1px solid #f2f2f2;
+      transition: background var(--trans), color var(--trans);
+    }
+    .dropdown a:last-child { border-bottom: none; }
+    .dropdown a:hover { background: var(--gray-bg); color: #111; }
+
+    /* CENTER LOGO */
+    .logo-center {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-center a {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 1.15rem; font-weight: 900; color: #111;
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    .logo-center img { height: 34px; width: auto; }
+
+    /* RIGHT ACTIONS */
+    .header-right { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+    .header-right .corp-link {
+      font-size: .95rem; font-weight: 600; color: #111;
+      padding: 0 14px; height: 64px;
+      display: flex; align-items: center;
+      transition: color var(--trans); white-space: nowrap;
+    }
+    .header-right .corp-link:hover { color: #000; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #333; font-size: 1rem; background: none; border: none;
+      cursor: pointer; transition: background var(--trans);
+      text-decoration: none;
+    }
+    .icon-btn:hover { background: var(--gray-bg); color: #111; }
+    .cart-count {
+      position: relative;
+    }
+    .cart-count sup {
+      position: absolute; top: 5px; right: 5px;
+      background: var(--purple); color: #fff;
+      font-size: .5rem; font-weight: 800;
+      width: 14px; height: 14px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+.hero {
+      position: relative;
+      background: #ffffff;
+      user-select: none;
+      /* container fixo na altura do maior slide (1920×686) */
+      padding-bottom: calc(686 / 1920 * 100%);
+      height: 0;
+    }
+    .hero-track {
+      position: absolute; inset: 0;
+      display: flex;
+      transition: transform .7s cubic-bezier(.77,0,.18,1);
+      will-change: transform;
+    }
+    .hero-slide {
+      flex: 0 0 100%; min-width: 100%;
+      position: relative;
+    }
+    .hero-slide a { display: block; height: 100%; }
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;        /* SEM corte — exibe imagem inteira */
+      object-position: center center;
+      display: block;
+      background: #ffffff;        /* slide 1 (600px) preenche o resto com branco */
+    }
+
+    /* Arrows */
+    .slide-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      z-index: 10;
+      background: rgba(255,255,255,.75); border: none;
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: #111;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+      backdrop-filter: blur(4px);
+      transition: background var(--trans), transform var(--trans);
+    }
+    .slide-arrow:hover { background: #fff; transform: translateY(-50%) scale(1.08); }
+    .slide-prev { left: 14px; }
+    .slide-next { right: 14px; }
+
+    /* Numbered pagination — bottom right */
+    .slide-nums {
+      position: absolute; bottom: 16px; right: 20px;
+      display: flex; gap: 5px; z-index: 10;
+    }
+    .snum {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: rgba(255,255,255,.5);
+      border: 1.5px solid rgba(255,255,255,.7);
+      color: #333; font-size: .68rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background var(--trans), color var(--trans);
+    }
+    .snum.active { background: #fff; color: #111; box-shadow: 0 1px 6px rgba(0,0,0,.2); }
+
+.cat-section { background: #fff; padding: 32px 24px; }
+    .cat-section-inner { max-width: var(--max); margin: 0 auto; }
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .cat-tile {
+      position: relative; overflow: hidden;
+      border-radius: var(--radius-lg);
+      aspect-ratio: 3/4;
+      cursor: pointer; display: block;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--trans), box-shadow var(--trans);
+    }
+    .cat-tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .cat-tile img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transition: transform .4s ease;
+    }
+    .cat-tile:hover img { transform: scale(1.04); }
+    .cat-tile-label {
+      position: absolute; inset: 0;
+      background: linear-gradient(175deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.1) 42%, transparent 100%);
+      padding: 18px 16px;
+      display: flex; flex-direction: column; justify-content: flex-start;
+    }
+    .cat-tile-label strong {
+      display: block; color: #fff;
+      font-size: 1.05rem; font-weight: 900; line-height: 1.1;
+      text-shadow: 0 1px 4px rgba(0,0,0,.35);
+    }
+    .cat-tile-label span {
+      display: block; color: rgba(255,255,255,.88);
+      font-size: .88rem; font-weight: 400;
+      text-shadow: 0 1px 3px rgba(0,0,0,.3);
+    }
+
+.guide-section { padding: 0 24px 32px; }
+    .guide-inner { max-width: var(--max); margin: 0 auto; }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .guide-card { border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; display: block; }
+    .guide-card img { width: 100%; height: auto; display: block; transition: transform .35s ease; }
+    .guide-card:hover img { transform: scale(1.02); }
+
+    .biotipo-banner { background: #111; padding: 22px 32px; display: flex; align-items: center; justify-content: center; gap: 18px; text-decoration: none; transition: background .2s; }
+    .biotipo-banner:hover { background: #1a1a1a; }
+    .biotipo-banner-text { font-size: 1.18rem; color: #fff; font-weight: 400; letter-spacing: -.01em; }
+    .biotipo-banner-text strong { font-weight: 900; }
+    .biotipo-banner-btn { width: 38px; height: 38px; background: #6734ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background .2s; }
+    .biotipo-banner:hover .biotipo-banner-btn { background: #5620b0; }
+
+.prod-section { padding: 32px 24px 40px; }
+    .prod-section + .prod-section { padding-top: 0; }
+    .prod-inner { max-width: var(--max); margin: 0 auto; }
+
+    .prod-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 20px; gap: 16px;
+    }
+    .prod-title {
+      font-size: 1.75rem; font-weight: 900; color: #111;
+      line-height: 1.2; max-width: 720px;
+    }
+    .prod-link {
+      font-size: .82rem; font-weight: 700; color: #555;
+      border-bottom: 1px solid #ccc; padding-bottom: 1px;
+      white-space: nowrap; transition: color var(--trans), border-color var(--trans);
+    }
+    .prod-link:hover { color: #111; border-color: #111; }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* Carrossel horizontal - 3 cards visíveis ponta a ponta */
+    .prod-shelf-wrap {
+      position: relative;
+      padding: 0 24px;
+    }
+    .prod-shelf {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 4px;
+    }
+    .prod-shelf::-webkit-scrollbar { display: none; }
+    .prod-shelf .pcard {
+      flex: 0 0 calc((100% - 40px) / 3);
+      scroll-snap-align: start;
+    }
+    .shelf-arrow {
+      position: absolute; top: 35%; transform: translateY(-50%);
+      width: 48px; height: 48px; border-radius: 50%;
+      background: #fff; border: 1px solid var(--gray-border);
+      box-shadow: 0 4px 14px rgba(0,0,0,.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; color: #111; cursor: pointer;
+      z-index: 5; transition: background .2s, transform .2s;
+    }
+    .shelf-arrow:hover { background: #f5f5f5; transform: translateY(-50%) scale(1.05); }
+    .shelf-arrow.prev { left: 8px; }
+    .shelf-arrow.next { right: 8px; }
+    .shelf-arrow:disabled { opacity: .35; cursor: default; }
+    @media (max-width: 900px) {
+      .prod-shelf .pcard { flex: 0 0 calc((100% - 20px) / 2); }
+    }
+    @media (max-width: 600px) {
+      .prod-shelf .pcard { flex: 0 0 80%; }
+      .shelf-arrow { display: none; }
+    }
+
+    /* Product Card */
+    .pcard {
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-border);
+      background: #fff;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: box-shadow var(--trans), transform var(--trans);
+      color: inherit; text-decoration: none;
+    }
+    .pcard:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+
+    .pcard-img {
+      position: relative;
+      background: #fff;
+      aspect-ratio: 1/1; overflow: hidden;
+    }
+    .pcard-img img {
+      width: 100%; height: 100%;
+      object-fit: contain; object-position: center;
+      transition: transform .35s ease;
+      padding: 8px;
+    }
+    .pcard:hover .pcard-img img { transform: scale(1.05); }
+
+    .badge-pct {
+      align-self: flex-start;
+      background: #6734ff; color: #fff;
+      font-size: .72rem; font-weight: 800; padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+    .pcard-img .badge-pct {
+      position: absolute; top: 8px; left: 8px;
+      margin: 0;
+    }
+    .badge-label {
+      position: absolute; top: 8px; right: 8px;
+      background: var(--purple); color: #fff;
+      font-size: .64rem; font-weight: 800; padding: 3px 8px;
+      border-radius: 999px; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .badge-label.gold { background: var(--gold); }
+    .badge-flash {
+      position: absolute; bottom: 8px; left: 8px;
+      background: var(--red); color: #fff;
+      font-size: .64rem; font-weight: 800; padding: 3px 8px;
+      border-radius: 999px; letter-spacing: .02em;
+    }
+
+    .pcard-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .pcard-name { font-size: .92rem; font-weight: 700; color: #111; line-height: 1.3; }
+    .pcard-old { font-size: .8rem; color: var(--gray-text); text-decoration: line-through; margin-top: 6px; }
+    .pcard-new { font-size: 1.35rem; font-weight: 900; color: #6734ff; line-height: 1.1; margin: 2px 0 4px; }
+    .pcard-pix { font-size: .78rem; color: #555; font-weight: 500; }
+    .pcard-inst { font-size: .78rem; color: #555; font-weight: 500; }
+
+    .pcard-btn { display: none; }
+
+.wide-banner { padding: 0 24px 32px; }
+    .wide-banner-inner { max-width: var(--max); margin: 0 auto; }
+    .wide-banner img { width: 100%; border-radius: var(--radius-lg); display: block; }
+
+.reviews-section { background: var(--gray-bg); padding: 40px 24px; }
+    .reviews-inner { max-width: var(--max); margin: 0 auto; }
+    .reviews-head { margin-bottom: 24px; }
+    .reviews-head h2 { font-size: 1.3rem; font-weight: 900; }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .rcard {
+      background: #fff; border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-border);
+    }
+    .rcard-stars { color: #f5a623; font-size: .88rem; margin-bottom: 8px; letter-spacing: 1px; }
+    .rcard-text { font-size: .82rem; color: #333; line-height: 1.6; margin-bottom: 14px; font-style: italic; }
+    .rcard-author { display: flex; align-items: center; gap: 10px; }
+    .rcard-avatar { width: 36px; height: 36px; border-radius: 50%; background: #ddd; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .rcard-name { font-size: .8rem; font-weight: 800; }
+    .rcard-prod { font-size: .72rem; color: var(--gray-text); }
+
+.faq-section { padding: 40px 24px; background: #fff; }
+    .faq-inner { max-width: var(--max); margin: 0 auto; }
+    .faq-head { margin-bottom: 24px; }
+    .faq-head h2 { font-size: 1.3rem; font-weight: 900; }
+    .faq-list { display: flex; flex-direction: column; gap: 8px; max-width: 860px; }
+    .faq-item { border: 1px solid var(--gray-border); border-radius: var(--radius); overflow: hidden; }
+    .faq-q {
+      width: 100%; background: none; border: none;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 18px; cursor: pointer;
+      font-size: .88rem; font-weight: 700; text-align: left; color: #111;
+      gap: 12px;
+    }
+    .faq-q:hover { background: var(--gray-bg); }
+    .faq-chevron { font-size: .8rem; color: #888; flex-shrink: 0; transition: transform var(--trans); }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .32s ease, padding .32s; padding: 0 18px; }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 18px 16px; }
+    .faq-a p { font-size: .84rem; color: #555; line-height: 1.7; }
+
+.trust-strip { background: #fff; padding: 36px 24px; border-top: 1px solid var(--gray-border); border-bottom: 1px solid var(--gray-border); }
+    .trust-strip-inner { margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 50px; max-width: 1500px; padding: 0 32px; }
+    .trust-item { display: flex; align-items: center; gap: 18px; color: #111; justify-content: center; }
+    .trust-item .ti-icon { flex-shrink: 0; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
+    .trust-item .ti-icon svg { width: 64px; height: 64px; }
+    .trust-item .ti-text { display: flex; flex-direction: column; gap: 4px; line-height: 1.2; }
+    .trust-item .ti-text strong { font-size: 1rem; font-weight: 800; color: #111; }
+    .trust-item .ti-text span { font-size: .85rem; color: #555; font-weight: 500; }
+    @media (max-width: 900px) { .trust-strip-inner { grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 0 16px; } }
+    @media (max-width: 520px) { .trust-strip-inner { grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 12px; } .trust-item .ti-icon, .trust-item .ti-icon svg { width: 32px; height: 32px; } }
+
+footer { background: #111; color: rgba(255,255,255,.7); padding: 50px 32px 0; margin-top: 40px; }
+    .footer-inner { max-width: var(--max); margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1fr 1.1fr 1fr 1.2fr 1.1fr; gap: 36px; padding-bottom: 40px; }
+    .footer-brand p { font-size: .8rem; color: rgba(255,255,255,.6); line-height: 1.6; margin-top: 10px; max-width: 220px; }
+    .footer-brand .brand-logo { font-size: 1.3rem; font-weight: 900; color: #fff; }
+    .footer-col h4 { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 22px; letter-spacing: 0; text-transform: none; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a { font-size: .85rem; color: rgba(255,255,255,.7); transition: color .2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-contact-line { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: rgba(255,255,255,.75); margin-bottom: 10px; }
+    .footer-contact-line svg { width: 16px; height: 16px; opacity: .8; flex-shrink: 0; }
+    .footer-hour-title { font-size: 1rem; font-weight: 800; color: #fff; margin: 18px 0 8px; }
+    .solicitar-btn { display: inline-block; padding: 9px 18px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; font-size: .82rem; font-weight: 700; border-radius: 8px; cursor: pointer; transition: background .2s; text-decoration: none; margin-top: 6px; }
+    .solicitar-btn:hover { background: rgba(255,255,255,.1); }
+    .app-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .app-badge { display: inline-flex; align-items: center; gap: 8px; background: #000; border: 1px solid rgba(255,255,255,.2); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: .68rem; line-height: 1.1; transition: background .2s; }
+    .app-badge:hover { background: #222; }
+    .app-badge .ab-icon { font-size: 1.3rem; line-height: 1; }
+    .app-badge small { display: block; font-size: .62rem; opacity: .7; font-weight: 500; }
+    .app-badge strong { font-size: .8rem; font-weight: 700; }
+    .footer-pay-title, .footer-cert-title { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .footer-cert-title { margin-top: 18px; }
+    .pay-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .pay-badge { background: #fff; color: #111; border-radius: 4px; padding: 5px 9px; font-size: .65rem; font-weight: 800; letter-spacing: .02em; }
+    .cert-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cert-badge { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 6px; padding: 6px 10px; font-size: .65rem; font-weight: 700; color: rgba(255,255,255,.85); letter-spacing: .02em; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding: 22px 0; text-align: center; }
+    .footer-bottom p { font-size: .82rem; color: rgba(255,255,255,.55); }
+    .footer-tagline { padding: 14px 0 22px; text-align: center; font-size: .9rem; color: #fff; font-weight: 700; }
+
+.fab-wrap { position: fixed; bottom: 24px; right: 22px; display: flex; flex-direction: column; gap: 10px; z-index: 500; }
+    .fab-wa {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: #25d366; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; box-shadow: 0 4px 16px rgba(37,211,102,.4);
+      transition: transform var(--trans);
+    }
+    .fab-wa:hover { transform: scale(1.1); }
+    #btt {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--purple); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; box-shadow: var(--shadow);
+      opacity: 0; pointer-events: none;
+      transition: opacity var(--trans), transform var(--trans);
+    }
+    #btt.show { opacity: 1; pointer-events: auto; }
+    #btt:hover { transform: scale(1.08); }
+
+@media (max-width: 1024px) {
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .nav-item > a, .nav-item > button { padding: 0 9px; font-size: .78rem; }
+      .header-right .corp-link { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .main-nav { display: none; }
+      .header-inner { grid-template-columns: auto 1fr auto; }
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .prod-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .slide-nums { bottom: 8px; right: 10px; }
+      .snum { width: 22px; height: 22px; font-size: .62rem; }
+      .ham-btn { display: flex !important; }
+    }
+
+    /* ── HAMBURGUER / DRAWER ── */
+    .ham-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; background: none; border: none; cursor: pointer; color: #111; border-radius: 8px; }
+    .ham-btn:hover { background: var(--gray-bg); }
+
+    .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 800; opacity: 0; pointer-events: none; transition: opacity .28s ease; }
+    .drawer-overlay.on { opacity: 1; pointer-events: auto; }
+
+    .mob-drawer { position: fixed; top: 0; left: 0; height: 100%; width: min(340px, 88vw); background: #fff; z-index: 900; transform: translateX(-100%); transition: transform .3s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column; overflow-y: auto; }
+    .mob-drawer.on { transform: translateX(0); }
+
+    .drawer-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: #f0f0f0; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #111; }
+    .drawer-close:hover { background: #e0e0e0; }
+
+    .drawer-hero { position: relative; height: 140px; overflow: hidden; }
+    .drawer-hero img { width: 100%; height: 100%; object-fit: cover; }
+
+    .drawer-nav { flex: 1; padding: 10px 0; }
+    .drawer-item { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; font-size: 1.05rem; font-weight: 600; color: #111; cursor: pointer; border-bottom: 1px solid #f2f2f2; text-decoration: none; }
+    .drawer-item:hover { background: #fafafa; }
+    .drawer-item svg { color: #aaa; }
+
+    .drawer-sub { display: none; background: #fafafa; border-bottom: 1px solid #f2f2f2; }
+    .drawer-sub.on { display: block; }
+    .drawer-sub a { display: block; padding: 12px 24px 12px 36px; font-size: .88rem; color: #444; font-weight: 500; text-decoration: none; border-bottom: 1px solid #f0f0f0; }
+    .drawer-sub a:last-child { border-bottom: none; }
+    .drawer-sub a:hover { color: #6734ff; }
+
+    .drawer-footer { padding: 20px 24px; border-top: 1px solid #f0f0f0; }
+    .drawer-social { display: flex; gap: 18px; margin-bottom: 16px; }
+    .drawer-social a { color: #555; transition: color .15s; }
+    .drawer-social a:hover { color: #111; }
+    .drawer-account { font-size: .88rem; font-weight: 700; color: #555; text-decoration: none; display: block; }
+    .drawer-account:hover { color: #111; }
+    @media (max-width: 420px) {
+      .prod-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="mob-drawer" id="mobDrawer">
+  <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  <div class="drawer-hero">
+    <img src="https://loja.elements.com.br/cdn/shop/files/RASALA_BANNER_SITE_63_copia_97c3d91e-a450-4835-bc66-a3d4ad2e1efe.jpg?v=1776174941&width=640" alt="Elements" loading="lazy">
+  </div>
+  <nav class="drawer-nav">
+    <div class="drawer-item" onclick="toggleSub('sub-cadeiras')">
+      Cadeiras
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <div class="drawer-sub" id="sub-cadeiras">
+      <a href="colecao.html">Cadeira Ergonômica</a>
+      <a href="colecao-altos.html">Cadeiras para Pessoas Altas</a>
+      <a href="colecao-gamer.html">Cadeiras Gamer</a>
+      <a href="openbox.html">OpenBox</a>
+      <a href="colecao-todas.html">Ver Todas</a>
+    </div>
+    <div class="drawer-item" onclick="toggleSub('sub-acessorios')">
+      Acessórios
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <div class="drawer-sub" id="sub-acessorios">
+      <a href="colecao-suportes.html">Suportes de Monitor</a>
+      <a href="colecao-moveis.html">Organizador de Fios</a>
+      <a href="#">Decoração e Iluminação</a>
+    </div>
+    <div class="drawer-item" onclick="toggleSub('sub-moveis')">
+      Móveis
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <div class="drawer-sub" id="sub-moveis">
+      <a href="colecao-moveis.html">Ver Todos</a>
+      <a href="colecao-gaveteiros.html">Gaveteiro</a>
+      <a href="colecao-banquetas.html">Banqueta</a>
+    </div>
+    <div class="drawer-item" onclick="toggleSub('sub-mesas')">
+      Mesas
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <div class="drawer-sub" id="sub-mesas">
+      <a href="colecao-mesas.html">Ver Todas as Mesas</a>
+    </div>
+    <a class="drawer-item" href="#" style="border-bottom:none">Venda Corporativa</a>
+    <a class="drawer-item" href="#" style="border-bottom:none">Baixe o aplicativo</a>
+  </nav>
+  <div class="drawer-footer">
+    <div class="drawer-social">
+      <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      <a href="#" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="#" aria-label="Pinterest"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></a>
+      <a href="#" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.24 8.24 0 0 0 4.84 1.56V6.79a4.85 4.85 0 0 1-1.07-.1z"/></svg></a>
+    </div>
+    <a class="drawer-account" href="#">Conta</a>
+  </div>
+</div>
+
+<div class="topbar">
+  Frete <strong style="color:var(--gold)">GRÁTIS</strong> Sul, Sudeste e Brasília acima de R$500 &nbsp;|&nbsp;
+  <strong style="color:var(--gold)">10% OFF</strong> pagando no Pix &nbsp;|&nbsp;
+  10x sem juros no cartão
+</div>
+
+<header class="header">
+  <div class="header-inner">
+
+<button class="ham-btn" onclick="openDrawer()" aria-label="Menu">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+
+<nav class="main-nav">
+
+      <div class="nav-item" id="nav-cadeiras">
+        <button onclick="toggleNav('nav-cadeiras')">
+          Cadeiras <span class="nav-chevron">▼</span>
+        </button>
+        <div class="dropdown">
+          <a href="colecao.html">Cadeira Ergonômica</a>
+          <a href="colecao-altos.html">Cadeiras para Pessoas Altas</a>
+          <a href="colecao-gamer.html">Cadeiras Gamer</a>
+          <a href="openbox.html">OpenBox</a>
+          <a href="colecao-todas.html">Ver Todas</a>
+        </div>
+      </div>
+
+      <div class="nav-item" id="nav-acessorios">
+        <button onclick="toggleNav('nav-acessorios')">
+          Acessórios <span class="nav-chevron">▼</span>
+        </button>
+        <div class="dropdown">
+          <a href="colecao-suportes.html">Suportes de Monitor</a>
+          <a href="colecao-moveis.html">Organizador de Fios</a>
+          <a href="#">Decoração e Iluminação</a>
+          <a href="#">Acessórios Ventura</a>
+          <a href="#">Peças de Reposição</a>
+        </div>
+      </div>
+
+      <div class="nav-item" id="nav-moveis">
+        <button onclick="toggleNav('nav-moveis')">
+          Móveis <span class="nav-chevron">▼</span>
+        </button>
+        <div class="dropdown">
+          <a href="colecao-moveis.html">Ver Todos</a>
+          <a href="colecao-gaveteiros.html">Gaveteiro</a>
+          <a href="colecao-armarios.html">Armários</a>
+          <a href="colecao-corporativa.html">Corporativa</a>
+          <a href="colecao-banquetas.html">Banqueta</a>
+          <a href="colecao-tampos.html">Tampos</a>
+        </div>
+      </div>
+
+      <div class="nav-item" id="nav-mesas">
+        <button onclick="toggleNav('nav-mesas')">
+          Mesas <span class="nav-chevron">▼</span>
+        </button>
+        <div class="dropdown">
+          <a href="colecao-mesas.html">Ver Todas as Mesas</a>
+        </div>
+      </div>
+
+    </nav>
+
+<div class="logo-center">
+      <a href="index.html">
+        <img src="https://loja.elements.com.br/cdn/shop/files/Prancheta_1_6_1_1.png?v=1720108403&width=300"
+             alt="Elements"
+             onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<span style=\'font-size:1rem;font-weight:900;letter-spacing:.06em\'>△7 ELEMENTS</span>')">
+      </a>
+    </div>
+
+<div class="header-right">
+      <a href="#" class="corp-link">Venda Corporativa</a>
+      <a href="#" class="icon-btn" title="Buscar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </a>
+      <a href="#" class="icon-btn" title="Minha Conta">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="carrinho.html" class="icon-btn cart-count" title="Carrinho">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <sup id="cartIconBadge">0</sup>
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-track" id="heroTrack">
+
+    <div class="hero-slide">
+      <a href="#cadeiras">
+        <img src="https://loja.elements.com.br/cdn/shop/files/RASALA_BANNER_SITE_63_copia_97c3d91e-a450-4835-bc66-a3d4ad2e1efe.jpg?v=1776174941&width=1920"
+             alt="Cadeira Rasala" loading="eager">
+      </a>
+    </div>
+
+    <div class="hero-slide">
+      <a href="#cadeiras">
+        <img src="https://loja.elements.com.br/cdn/shop/files/ALBARI_BANNER_SITE_63.jpg?v=1776079746&width=1920"
+             alt="Cadeira Albari" loading="lazy">
+      </a>
+    </div>
+
+    <div class="hero-slide">
+      <a href="#cadeiras">
+        <img src="https://loja.elements.com.br/cdn/shop/files/ETEREA_BANNER_SITE_64.jpg?v=1776079784&width=1920"
+             alt="Cadeira Etérea" loading="lazy">
+      </a>
+    </div>
+
+    <div class="hero-slide">
+      <a href="#cadeiras">
+        <img src="https://loja.elements.com.br/cdn/shop/files/BAnner_Home_Samaia-89_faa1ca1f-d807-462f-9666-2b756c2f5566.png?v=1761149937&width=2000"
+             alt="Cadeira Samaia" loading="lazy">
+      </a>
+    </div>
+
+  </div>
+
+  <button class="slide-arrow slide-prev" id="slidePrev">&#8249;</button>
+  <button class="slide-arrow slide-next" id="slideNext">&#8250;</button>
+
+  <div class="slide-nums" id="slideNums">
+    <div class="snum active" onclick="goSlide(0)">1</div>
+    <div class="snum" onclick="goSlide(1)">2</div>
+    <div class="snum" onclick="goSlide(2)">3</div>
+    <div class="snum" onclick="goSlide(3)">4</div>
+  </div>
+</section>
+
+<section class="cat-section">
+  <div class="cat-section-inner">
+    <div class="cat-grid">
+
+      <a class="cat-tile" href="#cadeiras">
+        <img src="https://loja.elements.com.br/cdn/shop/files/Banners_ergo.jpg?v=1773237551&width=600" alt="Cadeiras Ergonômicas" loading="lazy">
+        <div class="cat-tile-label">
+          <strong>Cadeiras</strong>
+          <span>Ergonômicas</span>
+        </div>
+      </a>
+
+      <a class="cat-tile" href="colecao-gamer.html">
+        <img src="https://loja.elements.com.br/cdn/shop/files/Banners_varios_Banner_Cadeira_gamer_2026_copia.jpg?v=1768249136&width=600" alt="Cadeiras Gamer" loading="lazy">
+        <div class="cat-tile-label">
+          <strong>Cadeiras</strong>
+          <span>Gamer</span>
+        </div>
+      </a>
+
+      <a class="cat-tile" href="colecao-mesas.html">
+        <img src="https://loja.elements.com.br/cdn/shop/files/Banners_varios_Banner_Cadeira_Mesas.jpg?v=1768249122&width=600" alt="Mesas Elétricas" loading="lazy">
+        <div class="cat-tile-label">
+          <strong>Mesas</strong>
+          <span>Elétricas</span>
+        </div>
+      </a>
+
+      <a class="cat-tile" href="colecao-suportes.html">
+        <img src="https://loja.elements.com.br/cdn/shop/files/Banners_suportes-100.jpg?v=1773236717&width=600" alt="Suportes Articulados" loading="lazy">
+        <div class="cat-tile-label">
+          <strong>Suportes</strong>
+          <span>Articulados</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<div style="max-width:var(--max);margin:0 auto;padding:0 24px 32px">
+  <a href="guia-de-compras.html" style="display:flex;align-items:center;justify-content:center;gap:20px;background:#111;border-radius:14px;padding:22px 36px;text-decoration:none;transition:background .2s" onmouseover="this.style.background='#1e1e1e'" onmouseout="this.style.background='#111'">
+    <span style="font-size:1.2rem;color:#fff;font-weight:400;letter-spacing:-.01em"><strong style="font-weight:900">Descubra</strong> a cadeira certa para o seu biotipo</span>
+    <div style="width:46px;height:46px;background:#6734ff;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg>
+    </div>
+  </a>
+</div>
+
+<section class="prod-section" id="cadeiras">
+  <div style="padding: 0 24px;">
+    <div class="prod-header">
+      <h2 class="prod-title">Ajustes completos para quem busca conforto e design premium.</h2>
+      <a href="colecao.html" class="prod-link">Ver todos →</a>
+    </div>
+  </div>
+  <div class="prod-shelf-wrap">
+    <button class="shelf-arrow prev" id="shelfPrev" aria-label="Anterior">&#8249;</button>
+    <button class="shelf-arrow next" id="shelfNext" aria-label="Próximo">&#8250;</button>
+    <div class="prod-shelf" id="prodShelf">
+
+      <a class="pcard" href="produto.html?id=serena">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/cadeira-ergonomica-Serena-Cinza-4_copia.jpg?v=1769457243&width=600" alt="Cadeira Ergonômica Elements Serena" loading="lazy">
+          <span class="badge-pct">21% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Cadeira Ergonômica Elements Serena</div>
+          <div class="pcard-old">R$ 1.776,67</div>
+          <div class="pcard-new">R$ 1.399,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x sem juros de R$ 155,45</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+      <a class="pcard" href="produto.html?id=aiven">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/cadeira-ergonomica-elements-Aiven-Cinzacopia.jpg?v=1767897628&width=600" alt="Cadeira Ergonômica Elements Aiven" loading="lazy">
+          <span class="badge-pct">13% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Cadeira Ergonômica Elements Aiven</div>
+          <div class="pcard-old">R$ 1.943,33</div>
+          <div class="pcard-new">R$ 1.699,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x sem juros de R$ 188,78</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+      <a class="pcard" href="produto.html?id=samaia">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/cadeira-ergonomica-Samaia-Branca_e_Cinza-5_copia_2.jpg?v=1768321825&width=600" alt="Cadeira Ergonômica Elements Samaia" loading="lazy">
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Cadeira Ergonômica Elements Samaia</div>
+          <div class="pcard-new">R$ 1.369,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x sem juros de R$ 152,12</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+      <a class="pcard" href="produto.html?id=albari">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/cadeira-ergonomica-Albari-cinza.jpg?v=1767903231&width=600" alt="Cadeira Ergonômica Elements Albari" loading="lazy">
+          <span class="badge-pct">21% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Cadeira Ergonômica Elements Albari</div>
+          <div class="pcard-old">R$ 1.387,78</div>
+          <div class="pcard-new">R$ 1.099,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x sem juros de R$ 122,12</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+      <a class="pcard" href="produto.html?id=rasala">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/Cadeira-ergonomica-rasala-Cinzacopia.jpg?v=1773689324&width=600" alt="Cadeira Ergonômica Elements Rasala" loading="lazy">
+          <span class="badge-pct">22% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Cadeira Ergonômica Elements Rasala</div>
+          <div class="pcard-old">R$ 2.054,44</div>
+          <div class="pcard-new">R$ 1.599,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x sem juros de R$ 177,67</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="wide-banner">
+  <div class="wide-banner-inner">
+    <a href="#queridinhas">
+      <img src="https://loja.elements.com.br/cdn/shop/files/BANNER_LUNARI_FEARLESS_HOME_DESK.jpg?v=1774900057&width=1800"
+           alt="Cadeira Gamer Lunari Fearless" loading="lazy">
+    </a>
+  </div>
+</div>
+
+<section class="prod-section" id="queridinhas">
+  <div style="padding: 0 24px;">
+    <div class="prod-header">
+      <h2 class="prod-title">As queridinhas voltaram.</h2>
+      <a href="colecao.html" class="prod-link">Ver todos →</a>
+    </div>
+  </div>
+  <div class="prod-shelf-wrap">
+    <button class="shelf-arrow prev" aria-label="Anterior">&#8249;</button>
+    <button class="shelf-arrow next" aria-label="Próximo">&#8250;</button>
+    <div class="prod-shelf">
+
+      <a class="pcard" href="produto.html?id=magna">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/Cadeira-Magna-Grafite-1.jpg?v=1768325437&width=600" alt="Cadeira Gamer Elements Magna" loading="lazy">
+          <span class="badge-pct">23% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Cadeira Gamer Elements Magna</div>
+          <div class="pcard-old">R$ 2.600,00</div>
+          <div class="pcard-new">R$ 1.999,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x sem juros de R$ 222,12</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+      <a class="pcard" href="produto.html?id=vertta-special">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/Cadeira_Vertta_Special-Preta.webp?v=1764675157&width=600" alt="Cadeira Ergonômica Elements Vertta Special" loading="lazy">
+          <span class="badge-pct">20% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Cadeira Ergonômica Elements Vertta Special</div>
+          <div class="pcard-old">R$ 2.500,00</div>
+          <div class="pcard-new">R$ 1.999,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x sem juros de R$ 222,12</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+      <a class="pcard" href="produto.html?id=sophy">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/sophy_azul_vista_0002.png?v=1778700207&width=600" alt="Cadeira Ergonômica Elements Sophy" loading="lazy">
+          <span class="badge-pct">20% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Cadeira Ergonômica Elements Sophy</div>
+          <div class="pcard-old">R$ 3.500,00</div>
+          <div class="pcard-new">R$ 2.799,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x sem juros de R$ 311,00</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+      <a class="pcard" href="produto.html?id=lunari-fearless">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/Cad-Gamer-Lunari-Fearless-Cinza-8copia.jpg?v=1768243314&width=600" alt="Cadeira Gamer Elements Lunari Fearless" loading="lazy">
+          <span class="badge-pct">30% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Cadeira Gamer Elements Lunari Fearless</div>
+          <div class="pcard-old">R$ 2.700,00</div>
+          <div class="pcard-new">R$ 1.899,00</div>
+          <div class="pcard-pix">à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x sem juros de R$ 211,00</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="wide-banner">
+  <div class="wide-banner-inner">
+    <video src="https://loja.elements.com.br/cdn/shop/videos/c/vp/aaeb24c159f24f37a908197c1b180367/aaeb24c159f24f37a908197c1b180367.HD-1080p-7.2Mbps-78067462.mp4?v=0"
+           autoplay muted loop playsinline
+           style="width:100%;border-radius:var(--radius-lg);display:block;"></video>
+  </div>
+</div>
+
+<section class="prod-section" id="acessorios">
+  <div class="prod-inner">
+    <div class="prod-header">
+      <h2 class="prod-title">Suportes Articulados para Monitor</h2>
+      <a href="colecao-suportes.html" class="prod-link">Ver todos →</a>
+    </div>
+    <div class="prod-grid">
+
+      <a class="pcard" href="produto.html?id=axion">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/Suporte_Monitor_Axion_-_Cinza-10.jpg?v=1770815647&width=400" alt="Axion" loading="lazy">
+          <span class="badge-pct">55% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Braço Articulado para Monitor Elements Axion</div>
+          <div class="pcard-old">R$ 665,56</div>
+          <div class="pcard-new">R$ 299,00</div>
+          <div class="pcard-pix">R$ 269,10 à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x de R$ 33,23 sem juros</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+      <a class="pcard" href="produto.html?id=aice">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/Suporte-monitor-AICE_Preto-10.jpg?v=1771595758&width=400" alt="Aice" loading="lazy">
+          <span class="badge-pct">30% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Braço Articulado para Monitor Elements Aice</div>
+          <div class="pcard-old">R$ 711,11</div>
+          <div class="pcard-new">R$ 499,00</div>
+          <div class="pcard-pix">R$ 449,10 à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x de R$ 55,45 sem juros</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+      <a class="pcard" href="produto.html?id=axion-duplo">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/SuporteMonitorAxionDuo-preto-20.jpg?v=1769621583&width=400" alt="Axion Duplo" loading="lazy">
+          <span class="badge-pct">45% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Braço Articulado para Monitor Elements Axion Duplo</div>
+          <div class="pcard-old">R$ 998,89</div>
+          <div class="pcard-new">R$ 549,00</div>
+          <div class="pcard-pix">R$ 494,10 à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x de R$ 61,00 sem juros</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+      <a class="pcard" href="produto.html?id=aice-duplo">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/Suporte-AICE-Duplo-CinzaePreto-1.jpg?v=1768935765&width=400" alt="Aice Duplo" loading="lazy">
+          <span class="badge-pct">22% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Braço Articulado para Monitor Elements Aice Duplo</div>
+          <div class="pcard-old">R$ 1.148,72</div>
+          <div class="pcard-new">R$ 899,00</div>
+          <div class="pcard-pix">R$ 809,10 à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x de R$ 99,89 sem juros</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="prod-section" id="mesas">
+  <div class="prod-inner">
+    <div class="prod-header">
+      <h2 class="prod-title">Suporte de Notebook</h2>
+    </div>
+    <div class="prod-grid" style="grid-template-columns: repeat(2,1fr); max-width:680px;">
+
+      <a class="pcard" href="produto.html?id=onix-preto">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/Suporte_ONIX_Preto-13.jpg?v=1771956918&width=400" alt="Onix Preto" loading="lazy">
+          <span class="badge-pct">55% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Suporte de Notebook Elements Onix — Preto</div>
+          <div class="pcard-old">R$ 222,22</div>
+          <div class="pcard-new">R$ 99,00</div>
+          <div class="pcard-pix">R$ 89,10 à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x de R$ 11,00 sem juros</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+      <a class="pcard" href="produto.html?id=onix-branco">
+        <div class="pcard-img">
+          <img src="https://loja.elements.com.br/cdn/shop/files/Suporte_ONIX_Branco-6.jpg?v=1772711236&width=400" alt="Onix Branco" loading="lazy">
+          <span class="badge-pct">55% OFF</span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">Suporte de Notebook Elements Onix — Branco</div>
+          <div class="pcard-old">R$ 222,22</div>
+          <div class="pcard-new">R$ 99,00</div>
+          <div class="pcard-pix">R$ 89,10 à vista no Pix com 10% OFF</div>
+          <div class="pcard-inst">ou 10x de R$ 11,00 sem juros</div>
+          <button class="pcard-btn" onclick="event.stopPropagation()">Comprar</button>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <div class="reviews-inner">
+    <div class="reviews-head">
+      <h2>O que nossos clientes dizem</h2>
+    </div>
+    <div class="reviews-grid">
+
+      <div class="rcard">
+        <div class="rcard-stars">★★★★★</div>
+        <p class="rcard-text">"Chegou rápido e a montagem foi simples. A cadeira é lindíssima e super confortável. Já recomendei pra dois colegas de trabalho."</p>
+        <div class="rcard-author">
+          <div class="rcard-avatar">👩</div>
+          <div>
+            <div class="rcard-name">Ana Carolina M.</div>
+            <div class="rcard-prod">Cadeira Serena</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rcard">
+        <div class="rcard-stars">★★★★★</div>
+        <p class="rcard-text">"Passo mais de 10h por dia no PC. Com a Galatea as dores nas costas sumiram. Melhor investimento do home office com certeza."</p>
+        <div class="rcard-author">
+          <div class="rcard-avatar">👨</div>
+          <div>
+            <div class="rcard-name">Rafael S.</div>
+            <div class="rcard-prod">Cadeira Galatea</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rcard">
+        <div class="rcard-stars">★★★★★</div>
+        <p class="rcard-text">"O braço articulado é incrível. Liberou minha mesa inteira e ainda ajudou na postura. Entrega rápida, produto de qualidade."</p>
+        <div class="rcard-author">
+          <div class="rcard-avatar">🧑</div>
+          <div>
+            <div class="rcard-name">Lucas T.</div>
+            <div class="rcard-prod">Braço Axion Duplo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rcard">
+        <div class="rcard-stars">★★★★★</div>
+        <p class="rcard-text">"Material excelente, acabamento impecável. A Niméa é robusta e bonita ao mesmo tempo. Atendimento pré-venda também foi ótimo."</p>
+        <div class="rcard-author">
+          <div class="rcard-avatar">👩‍⚕️</div>
+          <div>
+            <div class="rcard-name">Juliana F.</div>
+            <div class="rcard-prod">Cadeira Niméa</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-head">
+      <h2>Perguntas Frequentes</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Como eu sei qual cadeira é ideal para mim?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-a">
+          <p>Nós te ajudamos a escolher com base no seu tempo de uso, biotipo, rotina e objetivo. Acesse o Guia de Compras ou a página de comparação de modelos para descobrir o modelo mais indicado para você.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Essas cadeiras realmente ajudam na postura e nas dores?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-a">
+          <p>As cadeiras Elements foram projetadas para quem passa longas horas sentado. Ajustes ergonômicos corretos ajudam a manter a postura, reduzir tensões e aumentar o conforto ao longo do dia.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          E se eu não me adaptar à cadeira que comprei?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-a">
+          <p>Você compra com segurança. Caso precise de troca ou suporte, nosso time está disponível para te ajudar durante todo o processo pelos canais de atendimento.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          A Elements entrega para todo o Brasil?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-a">
+          <p>Entregamos para todo o Brasil, com <strong>Frete GRÁTIS</strong> para compras acima de R$500 no Sul, Sudeste e Brasília. Calcule prazos e frete automaticamente no site pelo seu CEP.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Posso falar com alguém antes de comprar?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-a">
+          <p>Sim! Nosso time está disponível via WhatsApp e chat de segunda à sexta, das 9h às 18h. Ligue também pelo 0800 067 0017.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Qual a garantia dos produtos?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-a">
+          <p>Nossos produtos possuem até 6 anos de garantia, dependendo do modelo. Consulte a página do produto específico para verificar o prazo de garantia detalhado.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Vocês têm showroom?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-a">
+          <p>Sim, temos showroom em Florianópolis com agendamento. Entre em contato pelo WhatsApp para marcar sua visita e experimentar os produtos pessoalmente.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="trust-strip-inner">
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip_frete)"> <circle cx="11.5674" cy="40.5" r="3.75" stroke="#1E1E1E" stroke-width="1.5"></circle> <circle cx="33.5674" cy="40.5" r="3.75" stroke="#1E1E1E" stroke-width="1.5"></circle> <path d="M3.49342 1.44445C3.49342 1.44445 5.27419 1.85266 5.98107 2.65511C6.82459 3.61266 6.72837 5.80064 6.72837 5.80064L6.68252 30.9624C6.68252 30.9624 6.94582 32.3869 7.48278 32.9941C8.01318 33.594 9.22229 33.8621 9.22229 33.8621L38.3235 33.8001C38.3235 33.8001 39.2972 33.9937 39.8148 34.3778C40.2777 34.7213 40.8076 35.5376 40.8076 35.5376" stroke="#1E1E1E" stroke-width="1.5" stroke-linecap="round"></path> <rect x="11.8174" y="2.75" width="25.5" height="27.5" rx="3.25" stroke="#1E1E1E" stroke-width="1.5"></rect> <mask id="mask_frete" fill="white"> <rect x="20.0674" y="2" width="9" height="8" rx="1"></rect> </mask> <rect x="20.0674" y="2" width="9" height="8" rx="1" stroke="#1E1E1E" stroke-width="3" mask="url(#mask_frete)"></rect> </g> <defs> <clipPath id="clip_frete"> <rect width="45" height="45" fill="white"></rect> </clipPath> </defs> </svg> </div>
+      <div class="ti-text"><strong>Frete Grátis</strong><span>Para todo o Brasil</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip_garantia)"> <path d="M20.7539 2.20215C21.462 0.965925 23.2451 0.965924 23.9531 2.20215C24.8731 3.80886 26.9494 4.32109 28.5107 3.32617C29.7123 2.56036 31.2914 3.38866 31.3438 4.8125C31.4117 6.66283 33.0124 8.08131 34.8574 7.92578C36.2772 7.80606 37.2902 9.2735 36.6748 10.5586C35.8752 12.2285 36.6339 14.2276 38.3398 14.9473C39.6523 15.5011 39.8671 17.271 38.7256 18.123C37.2415 19.23 36.9833 21.3531 38.1592 22.7832C39.0643 23.8837 38.4316 25.5519 37.0244 25.7754C35.1961 26.0661 33.9819 27.8251 34.3584 29.6377C34.6484 31.0326 33.3136 32.2154 31.9639 31.7598C30.2097 31.1672 28.3154 32.1611 27.8066 33.9414C27.415 35.3112 25.6835 35.7381 24.7002 34.707C23.4223 33.3672 21.2847 33.3672 20.0068 34.707C19.0235 35.7381 17.2921 35.3112 16.9004 33.9414C16.3916 32.1611 14.4974 31.1672 12.7432 31.7598C11.3934 32.2154 10.0587 31.0326 10.3486 29.6377C10.7252 27.8251 9.5109 26.0661 7.68262 25.7754C6.27541 25.5519 5.64277 23.8837 6.54785 22.7832C7.72378 21.3531 7.46558 19.23 5.98145 18.123C4.83997 17.271 5.05476 15.5011 6.36719 14.9473C8.07314 14.2276 8.83181 12.2285 8.03223 10.5586C7.41681 9.2735 8.4298 7.80606 9.84961 7.92578C11.6946 8.08131 13.2953 6.66282 13.3633 4.8125C13.4156 3.38866 14.9948 2.56036 16.1963 3.32617C17.7577 4.32109 19.8339 3.80886 20.7539 2.20215Z" stroke="#1E1E1E" stroke-width="1.4"></path> <path d="M31.757 32C31.757 32 31.9742 43.8492 31.757 43.9815C31.4905 44.1439 28.2535 42.1294 28.2535 42.1294L23.2135 39.1281L17.8135 42.1294C17.8135 42.1294 14.3942 44.2169 13.9995 43.9815C13.6711 43.7856 13.9995 32 13.9995 32" stroke="#1E1E1E" stroke-width="1.4"></path> <circle cx="22.3535" cy="18.5" r="11.8" fill="#FEFEFE" stroke="#1E1E1E" stroke-width="1.4"></circle> <path d="M18.5457 22.25V14.33L19.0617 14.894H16.6497V13.85H19.7337V22.25H18.5457ZM25.0031 22.346C24.3471 22.346 23.7591 22.178 23.2391 21.842C22.7271 21.506 22.3191 21.018 22.0151 20.378C21.7191 19.738 21.5711 18.962 21.5711 18.05C21.5711 17.138 21.7191 16.362 22.0151 15.722C22.3191 15.082 22.7271 14.594 23.2391 14.258C23.7591 13.922 24.3471 13.754 25.0031 13.754C25.6511 13.754 26.2351 13.922 26.7551 14.258C27.2751 14.594 27.6831 15.082 27.9791 15.722C28.2751 16.362 28.4231 17.138 28.4231 18.05C28.4231 18.962 28.2751 19.738 27.9791 20.378C27.6831 21.018 27.2751 21.506 26.7551 21.842C26.2351 22.178 25.6511 22.346 25.0031 22.346ZM25.0031 21.278C25.4431 21.278 25.8271 21.158 26.1551 20.918C26.4911 20.678 26.7511 20.318 26.9351 19.838C27.1271 19.358 27.2231 18.762 27.2231 18.05C27.2231 17.338 27.1271 16.742 26.9351 16.262C26.7511 15.782 26.4911 15.422 26.1551 15.182C25.8271 14.942 25.4431 14.822 25.0031 14.822C24.5631 14.822 24.1751 14.942 23.8391 15.182C23.5031 15.422 23.2391 15.782 23.0471 16.262C22.8631 16.742 22.7711 17.338 22.7711 18.05C22.7711 18.762 22.8631 19.358 23.0471 19.838C23.2391 20.318 23.5031 20.678 23.8391 20.918C24.1751 21.158 24.5631 21.278 25.0031 21.278Z" fill="#1E1E1E"></path> </g> <defs> <clipPath id="clip_garantia"> <rect width="45" height="45" fill="white"></rect> </clipPath> </defs> </svg> </div>
+      <div class="ti-text"><strong>Até 10 anos</strong><span>De garantia</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" stroke="#1E1E1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="39" height="27" rx="2.5"/><line x1="3" y1="19" x2="42" y2="19"/><rect x="9" y="28" width="11" height="5" rx="1"/></svg></div>
+      <div class="ti-text"><strong>Parcelamento</strong><span>Em até 10x sem juros</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M22.509 24.9976L31.7463 34.2349L27.0079 38.9734C24.5671 41.4141 20.6098 41.4141 18.169 38.9734L13.3512 34.1555L22.509 24.9976Z" stroke="#1E1E1E" stroke-width="1.5"></path> <path d="M22.509 19.4558L31.7463 10.2185L27.0079 5.48007C24.5671 3.0393 20.6098 3.03929 18.169 5.48007L13.3512 10.2979L22.509 19.4558Z" stroke="#1E1E1E" stroke-width="1.5"></path> <path d="M23.4721 22.1388L33.7058 32.3725L39.5201 26.5582C41.9608 24.1175 41.9606 20.1602 39.5201 17.7194L33.7058 11.9051L23.4721 22.1388Z" stroke="#1E1E1E" stroke-width="1.5"></path> <path d="M21.5279 22.1388L11.2942 32.3725L5.47989 26.5582C3.0392 24.1175 3.03937 20.1602 5.47989 17.7194L11.2942 11.9051L21.5279 22.1388Z" stroke="#1E1E1E" stroke-width="1.5"></path> </svg> </div>
+      <div class="ti-text"><strong>10% OFF</strong><span>Pagando no PIX</span></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="openbox.html">Open Box</a></li>
+          <li><a href="#">A Elements</a></li>
+          <li><a href="#">Venda Corporativa | Para Empresas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Políticas</h4>
+        <ul>
+          <li><a href="#">Política de Pontos</a></li>
+          <li><a href="#">Política de Indicação</a></li>
+          <li><a href="#">Política de Entrega</a></li>
+          <li><a href="#">Política de Cookies</a></li>
+          <li><a href="#">Política de Garantia</a></li>
+          <li><a href="#">Política de Pagamento</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Política de Entrega Expressa</a></li>
+          <li><a href="#">Política de Troca e Devolução</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">Comparar Modelos</a></li>
+          <li><a href="guia-de-compras.html">Guia de Compras</a></li>
+          <li><a href="#">Onde Comprar</a></li>
+          <li><a href="#">Central de Ajuda</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Fale conosco</h4>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          0800 067 0017
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          (48) 3374-6010
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          atendimento@elements.com.br
+        </div>
+        <div class="footer-hour-title">Horário de atendimento</div>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.7);margin-bottom:14px">Segunda à sexta das 09:00 às 18:00</p>
+        <a href="#" class="solicitar-btn">Solicitar Atendimento</a>
+      </div>
+      <div class="footer-col">
+        <h4>Baixe nosso aplicativo</h4>
+        <div class="app-badges">
+          <a href="#" class="app-badge"><span class="ab-icon"></span><span><small>Disponível na</small><strong>App Store</strong></span></a>
+          <a href="#" class="app-badge"><span class="ab-icon">▶</span><span><small>Disponível na</small><strong>Google Play</strong></span></a>
+        </div>
+        <div class="footer-pay-title">Pagamento</div>
+        <div class="pay-row">
+          <span class="pay-badge">AMEX</span>
+          <span class="pay-badge">ELO</span>
+          <span class="pay-badge">MASTER</span>
+          <span class="pay-badge">VISA</span>
+          <span class="pay-badge">PIX</span>
+        </div>
+        <div class="footer-cert-title">Certificados de segurança</div>
+        <div class="cert-row">
+          <span class="cert-badge">Shopify Secure</span>
+          <span class="cert-badge">GeoTrust</span>
+          <span class="cert-badge">PCI</span>
+          <span class="cert-badge">Google</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026, Centro de Tecnologia Elements - CNPJ 25.098.466/0001-00. Todos os direitos reservados.</p>
+    </div>
+    <div class="footer-tagline">Viva sem medo!</div>
+  </div>
+</footer>
+
+<div class="fab-wrap">
+  <a class="fab-wa" href="#" title="WhatsApp">💬</a>
+  <a id="btt" href="#" title="Topo">↑</a>
+</div>
+
+<script>
+  
+  const track = document.getElementById('heroTrack');
+  const snums = document.querySelectorAll('.snum');
+  const N = snums.length;
+  let idx = 0, timer;
+
+  function goSlide(n) {
+    idx = ((n % N) + N) % N;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    snums.forEach((s, i) => s.classList.toggle('active', i === idx));
+  }
+
+  function startTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => goSlide(idx + 1), 5000);
+  }
+
+  document.getElementById('slidePrev').onclick = () => { goSlide(idx - 1); startTimer(); };
+  document.getElementById('slideNext').onclick = () => { goSlide(idx + 1); startTimer(); };
+  document.querySelectorAll('.snum').forEach((s, i) => s.onclick = () => { goSlide(i); startTimer(); });
+
+  // Pause on hover
+  document.getElementById('hero').addEventListener('mouseenter', () => clearInterval(timer));
+  document.getElementById('hero').addEventListener('mouseleave', startTimer);
+
+  // Swipe
+  let tx = 0;
+  track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+  track.addEventListener('touchend', e => {
+    const d = tx - e.changedTouches[0].clientX;
+    if (Math.abs(d) > 40) { goSlide(idx + (d > 0 ? 1 : -1)); startTimer(); }
+  }, {passive:true});
+
+  startTimer();
+
+  document.querySelectorAll('.pcard').forEach(card => {
+    const badge = card.querySelector('.pcard-img .badge-pct');
+    const body = card.querySelector('.pcard-body');
+    if (badge && body) body.appendChild(badge);
+  });
+
+  document.querySelectorAll('.prod-shelf-wrap').forEach(wrap => {
+    const shelf = wrap.querySelector('.prod-shelf');
+    const prev = wrap.querySelector('.shelf-arrow.prev');
+    const next = wrap.querySelector('.shelf-arrow.next');
+    if (!shelf || !prev || !next) return;
+    const step = () => {
+      const card = shelf.querySelector('.pcard');
+      return card ? card.getBoundingClientRect().width + 20 : 0;
+    };
+    prev.onclick = () => shelf.scrollBy({ left: -step(), behavior: 'smooth' });
+    next.onclick = () => shelf.scrollBy({ left: step(), behavior: 'smooth' });
+    const update = () => {
+      prev.disabled = shelf.scrollLeft <= 2;
+      next.disabled = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 2;
+    };
+    shelf.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
+function openDrawer() {
+  document.getElementById('mobDrawer').classList.add('on');
+  document.getElementById('drawerOverlay').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+  document.getElementById('mobDrawer').classList.remove('on');
+  document.getElementById('drawerOverlay').classList.remove('on');
+  document.body.style.overflow = '';
+}
+function toggleSub(id) {
+  const sub = document.getElementById(id);
+  const isOpen = sub.classList.contains('on');
+  document.querySelectorAll('.drawer-sub').forEach(s => s.classList.remove('on'));
+  if (!isOpen) sub.classList.add('on');
+}
+
+function toggleNav(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    // close all
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+  // close on outside click
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.nav-item')) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('open'));
+    }
+  });
+
+function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  }
+
+const btt = document.getElementById('btt');
+  window.addEventListener('scroll', () => btt.classList.toggle('show', scrollY > 500));
+
+(function(){const c=JSON.parse(localStorage.getItem('elements_cart')||'[]');const n=c.reduce((s,i)=>s+i.qty,0);const el=document.getElementById('cartIconBadge');if(el)el.textContent=n;})();
+</script>
+<script src="pcard-hover.js?v=2" defer></script>
+<script src="mobile-menu.js?v=1" defer></script>
+</body>
+</html>
+
+
